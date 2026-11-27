@@ -696,7 +696,7 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
         <li>땅에서 <kbd>Shift</kbd>를 누르고 있으면 달려요. 휴대폰은 조이스틱을 끝까지 밀어요. 오리발을 신고 뛰면 꽈당 넘어져요!</li>
         <li>하늘 사진은 Poly Haven의 무료 공개(CC0) 사진이에요. 바다 지역마다 하늘이 달라요.</li>
         <li><kbd>X</kbd>(휴대폰은 놀기 → 물총)를 누르고 있으면 물총을 쏴요. 친구를 맞히면 친구가 깜짝 놀라요.</li>
-        <li>야비지 투어(미야코지마 바다 5곳): 해변의 야비지 투어 가이드(AI)에게 가면 준비물(구명조끼 · 마스크 · 스노클은 꼭)을 알려 주고, "준비물 챙기기"를 누르면 한 번에 챙겨 줘요. 지금은 <b>이벤트 기간</b>이라 시간 상관없이 올 때마다 몇 번이든 갈 수 있어요(원래는 매일 오전 9시 · 오후 2시 배, 하루 한 번). 초호화 요트 야비지 블루호를 타고 일본에서 가장 큰 산호초 야비지로 가요. 가는 길과 오는 길에는 요트 안을 돌아다니며 스낵바의 라면 · 간식(무료)을 먹고, 계단 위층 자쿠지에 들어가거나 키를 잡고 전속력을 내 봐요. 돌고래 떼도 따라와요! 도착하면 안전 브리핑을 듣고, 가이드를 따라 포인트 세 곳을 돌며 물속 · 드론 기념사진을 받아요.</li>
+        <li>파다 야비지 투어(미야코지마 바다 5곳 · 파다투어와 함께): 해변의 노란 파다 숍 앞 파다 가이드(AI)에게 가면 준비물(구명조끼 · 마스크 · 스노클은 꼭)을 알려 주고, "준비물 챙기기"를 누르면 한 번에 챙겨 줘요. 지금은 <b>이벤트 기간</b>이라 시간 상관없이 올 때마다 몇 번이든 갈 수 있어요(원래는 매일 오전 9시 · 오후 2시 배, 하루 한 번). 노란 PADA 요트를 타고 일본에서 가장 큰 산호초 야비지로 가요. 가는 길과 오는 길에는 요트 안을 돌아다니며 스낵바의 라면 · 간식(무료)을 먹고, 계단 위층 자쿠지에 들어가거나 키를 잡고 전속력을 내 봐요. 돌고래 떼도 따라와요! 가는 길에 파다 가이드가 장비 착용법과 손짓 신호를 알려 주고, 도착하면 가이드를 따라 포인트 세 곳을 돌며 파다 사진 틀이 붙은 수중 · 드론 기념사진을 받아요. 실제 투어는 결과 카드의 "파다투어" 버튼에서 볼 수 있어요.</li>
         <li>워터 슬라이드: 사다리 앞에서 타고 꼭대기에서 출발! 끝에서 날아가는 동안 <kbd>W</kbd> 앞구르기 · <kbd>S</kbd> 뒤구르기 · <kbd>A</kbd><kbd>D</kbd> 옆돌기 · <kbd>Space</kbd> 빙글 스핀(휴대폰은 조이스틱을 툭, 위로 버튼). 물에 닿기 전에 다 돌면 깔끔한 입수 점수예요.</li>
         <li>모래 놀이: 마른 모래 위에서 모래성 · 만리장성 쌓기 · 눕기 · 모래찜질. 모래성과 만리장성은 단단해서 못 지나가요. 점프로 넘거나, 가까이 가서 <kbd>E</kbd>(휴대폰은 주황 버튼) "쿵!"으로 와르르 부숴요. 만리장성은 쿵! 할 때마다 한 칸씩 무너져요. 한 칸 구멍은 좁아서 못 지나가고, 이웃한 두 칸을 부숴야 길이 나요. 친구 것을 부수면 친구 화면에서도 무너지고 친구에게 알려 줘요.</li>
         <li>파도: 몇 초마다 물가로 파도가 밀려왔다 빠지고, 지나간 모래는 잠깐 젖은 색이 돼요. 물가에 지은 모래성 · 만리장성은 파도가 닿을 때마다 아래부터 조금씩 깎이고(큰 파도면 스르르 한 번에), 다 깎이면 낮은 모래 더미만 남아요. 물에서 조금 떨어진 곳에 지으면 안전해요. 파도는 서버 시계로 움직여서 친구들도 같은 파도를 봐요.</li>
@@ -7964,6 +7964,9 @@ function trickLand(){
 /* ---------- 13. 야비지 투어: 미야코 바다 5곳 해변의 접수처에서 하루 한 번, 오전 · 오후 배(YB_SLOTS) 중 하나를 타요.
    가이드(AI)가 준비물을 알려 주고(바다 친구들도 거들어요) → 배 타고 야비지로(배 위 안전 브리핑) → 가이드를 따라 포인트 3곳(포인트마다 물속 사진 · 드론 사진) → 배로 돌아와 기념사진 ---------- */
 const YB_NAMES = ['하루', '나미', '소라', '유이'];
+/* 파다투어(PADA Tour)와 함께하는 야비지 투어: 노랑 · 검정 · 하양이 파다 색. 로고 그림은 그리지 않고 글자로만 PADA를 쓴다 */
+const PADA = { url: 'https://www.padatour.com/ko/product/1934773a-0ab7-4ce7-b14c-a0348db85f47', yel: '#ffd21f', ink: '#1c1c20' };
+function padaOpen(from){ track('pada_link'); try { window.open(PADA.url, '_blank', 'noopener'); } catch (e){} }
 const YB = { stage: '', drone: false, idx: 0, ptT: 0, gs: '', photos: [], warn: 0, warnT: 0, origin: '', prep: false, friendT: 12, greetT: 0, snap: false, card: false, t: 0, guide: null, boat: null, buoys: [], ring: null, tube: null, booth: null, poi: null, free: false };
 const YB_SLOTS = [{ m: 9 * 60, name: '오전 9시' }, { m: 14 * 60, name: '오후 2시' }], YB_WIN = 20;
 const ybNow = () => netNow() + (YB.clockOff || 0);
@@ -8001,19 +8004,19 @@ function ybPack(only){ const set = {}, got = [];
   ybSay(all ? '준비물 다 챙겼어요!\n이제 야비지로 출발해요' : `${got.join(' · ')} 챙겼어요!`, 'packed', 6);
   toast(`가이드가 챙겨 줬어요: ${got.join(' · ')}`, 'found'); YB.listSig = ''; ybRenderCard(); return true; }
 const ybReady = () => YB_ITEMS.every(i => !i.need || i.ok());
-const YB_NPC_SAY = [YB_EVENT ? '지금 이벤트라 야비지 배가 언제든 떠난대!' : '오전 9시랑 오후 2시에 야비지 배가 떠난대!', '오늘 야비지 투어 가 봤어?', '야비지는 일본에서 제일 큰 산호초래!', '해변 야비지 투어 가이드한테 가 봐!', '가이드가 물속 사진이랑 드론 사진도 찍어 준대~', '야비지에서 바다거북 보면 완전 운 좋은 거래!', '야비지 배에서 음료랑 간식도 준대!', '수영 잘 못해도 구명조끼 입고 가이드 따라가면 된대!'];
+const YB_NPC_SAY = [YB_EVENT ? '지금 이벤트라 야비지 배가 언제든 떠난대!' : '오전 9시랑 오후 2시에 야비지 배가 떠난대!', '오늘 야비지 투어 가 봤어?', '야비지는 일본에서 제일 큰 산호초래!', '해변 노란 파다 숍에 가이드가 있대!', '파다 가이드가 물속 사진이랑 드론 사진도 찍어 준대~', '야비지에서 바다거북 보면 완전 운 좋은 거래!', '파다 요트에서 음료랑 간식도 준대!', '수영 잘 못해도 구명조끼 입고 가이드 따라가면 된대!'];
 const YB_NPC_SAY_IN = ['산호 진짜 크다!', '물고기가 엄청 많아!', '가이드 옆에 있자~', '산호는 눈으로만 봐요!', '물빛 진짜 파랗다!'];
 function npcLine(){ if (SPOT?.tour) return pickOne(YB_NPC_SAY_IN); if (SPOT?.mr === 'miyako' && !ybUsed() && Math.random() < 0.5) return pickOne(YB_NPC_SAY); return NPC_SAY[(Math.random() * NPC_SAY.length) | 0]; }
 
 /* 가이드(AI): 바다를 옮겨도 한 명을 다시 쓴다. 구명조끼 · 모자, 물에서는 큰 주황 튜브를 끌고 다녀요 */
 function ybGuide(){
   if (!YB.guide){ const tag = makeTag(); tag.el.classList.add('npc'); YB.guide = { rig: makeRig(), tag, on: false, x: 0, y: 0, z: 0, yaw: 0, st: 'idle', wave: 0, sayT: 0, said: '', mv: false };
-    const gear = sanitizeGear(Object.assign({}, npcGear(mulberry32(0x7ab1)), { suit: '#1f8fd0', shorts: '#ffffff', cap: 'bucket', capColor: '#ffffff', vest: 'vest', vestColor: '#ff8a1f', mask: 'none', snorkel: 'off', fins: 'none', tube: 'none', board: 'none' }));
+    const gear = sanitizeGear(Object.assign({}, npcGear(mulberry32(0x7ab1)), { suit: '#ffffff', shorts: '#1c1c20', cap: 'bucket', capColor: '#ffd21f', vest: 'vest', vestColor: '#ffd21f', mask: 'none', snorkel: 'off', fins: 'none', tube: 'none', board: 'none' }));
     buildBabyInto(YB.guide.rig, gear); YB.guide.rig.tOff = 5.1; YB.guide.rig.root.scale.setScalar(1.15); }
   return YB.guide;
 }
 function ybGuideOn(on){ const g = ybGuide(); g.on = on; g.rig.root.visible = on; g.tag.b.classList.add('hidden'); g.tag.bT = 0; g.said = ''; if (!on){ g.tag.el.classList.add('hidden'); if (YB.tube) YB.tube.visible = false; }
-  else { let h = 7; for (const c of (YB.origin || SPOT.id)) h = (h * 31 + c.charCodeAt(0)) | 0; g.tag.n.textContent = `야비지 가이드 ${YB_NAMES[(h >>> 2) % YB_NAMES.length]} (AI)`; } }
+  else { let h = 7; for (const c of (YB.origin || SPOT.id)) h = (h * 31 + c.charCodeAt(0)) | 0; g.tag.n.textContent = `파다 가이드 ${YB_NAMES[(h >>> 2) % YB_NAMES.length]} (AI)`; } }
 const YB_TOAST = new Set(['hi', 'prep', 'arrive', 'home', 'coral', 'used']);
 function ybSay(text, key, hold = 7){ const g = YB.guide; if (!g?.on) return; if (key && g.said === key && time < g.sayT) return; g.said = key || text; g.sayT = time + hold; showBubble(g.tag, text); g.tag.bT = time + hold; g.wave = 1.4;
   if ((TOUCH || innerWidth < 700) && YB_TOAST.has(key)) toast('가이드: ' + text.replace(/\n/g, ' ')); }
@@ -8031,16 +8034,39 @@ function ybBuildBooth(){
       const sc = Math.abs(r - 8) + (gh > 2 ? 2 : 0) + Math.abs(gh - groundH(s.x, s.z)) * 0.3 + (z < s.z - 2 ? 4 : 0) + Math.abs(z - s.z) * 0.1; if (sc < bs){ bs = sc; best = { x, z, gh }; } } }
   if (!best) return;
   const { x, z, gh } = best, g = new THREE.Group(); g.position.set(x, gh, z); SEA.root.add(g);
-  for (const [lx, lz] of [[-1.5, -1.2], [1.5, -1.2], [-1.5, 1.2], [1.5, 1.2]]) mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.5, 6), white, g, lx, 1.25, lz);
-  const roof = mesh(new THREE.ConeGeometry(2.4, 0.9, 4), L('#0a7fd0'), g, 0, 2.9, 0); roof.rotation.y = Math.PI / 4;
-  mesh(new THREE.BoxGeometry(2.6, 0.85, 0.7), wood, g, 0, 0.43, 0.75); mesh(new THREE.BoxGeometry(2.7, 0.06, 0.8), L('#ffffff'), g, 0, 0.88, 0.75);
-  const sm = new THREE.MeshLambertMaterial({ map: textTex('야비지 투어', { bg: '#0a7fd0', fg: '#ffffff', size: 66, sub: YB_EVENT ? '이벤트 · 언제든 출발' : '八重干瀬 · 하루 한 번', subSize: 30, w: 512, h: 190 }) });
-  for (const zz of [1.26, -1.26]){ const pl = mesh(new THREE.PlaneGeometry(2.9, 1.08), sm, g, 0, 2.05, zz); if (zz < 0) pl.rotation.y = Math.PI; }
-  const bt = new THREE.Group(); bt.position.set(0.55, 0.92, 0.75); g.add(bt); mesh(new THREE.BoxGeometry(0.22, 0.1, 0.62), white, bt); mesh(new THREE.BoxGeometry(0.16, 0.1, 0.18), L('#0a7fd0'), bt, 0, 0.1, 0.02);
-  for (let k = 0; k < 3; k++) mesh(new THREE.BoxGeometry(0.22, 0.03, 0.3), L(['#2fd3b5', '#ff4f8b', '#ffd23a'][k]), g, -0.75 + k * 0.32, 0.93, 0.7);
-  addBlock(x, z + 0.75, 2.7, 0.8, gh + 0.95);
-  YB.booth = { x, z, gh, gx: x + 1.9, gz: z + 1.6 };
-  YB.poi = { sea: true, type: 'yabiji', x, z: z + 2.0, r: 3.0, label: YB_EVENT ? '야비지 투어 접수 (이벤트 · 언제든)' : '야비지 투어 접수', run: () => ybOpenCard(true) }; POIS.push(YB.poi);
+  /* 노란 파다 숍: 산호돌 받침 위 노란 건물 · 검정 'PADA' 글자 · 유리문과 계단 · 검은 차양 · 바구니 속 노란 오리발 · 펼쳐 둔 웻슈트 · 야자수 */
+  const yel = L(PADA.yel), ink = L(PADA.ink), stone = L('#e2dccb'), shut = L('#3a3a40'), gl = new THREE.MeshPhongMaterial({ color: '#233848', specular: '#b8e2ff', shininess: 80 });
+  mesh(new THREE.BoxGeometry(4.3, 0.42, 2.1), stone, g, 0, 0.21, -1.15);
+  mesh(new THREE.BoxGeometry(4.2, 2.35, 2.0), yel, g, 0, 1.58, -1.15); mesh(new THREE.BoxGeometry(4.36, 0.28, 2.16), yel, g, 0, 2.86, -1.15);
+  for (const lx of [-1.6, -0.9, 0.9, 1.6]) mesh(new THREE.BoxGeometry(0.22, 0.2, 0.22), shut, g, lx, 3.1, -1.4);
+  mesh(new THREE.BoxGeometry(0.95, 1.55, 0.05), gl, g, 1.25, 1.2, -0.13); mesh(new THREE.BoxGeometry(1.05, 0.06, 0.06), ink, g, 1.25, 2.0, -0.12);
+  for (let k = 0; k < 3; k++) mesh(new THREE.BoxGeometry(1.25, 0.14, 0.32), stone, g, 1.25, 0.07 + k * 0.14, 0.42 - k * 0.24);
+  mesh(new THREE.BoxGeometry(1.9, 1.3, 0.05), shut, g, -0.95, 1.1, -0.13); for (let k = 0; k < 6; k++) mesh(new THREE.BoxGeometry(1.9, 0.02, 0.06), L('#55555c'), g, -0.95, 0.55 + k * 0.22, -0.11);
+  mesh(new THREE.BoxGeometry(2.3, 0.06, 1.05), ink, g, -0.95, 2.05, 0.38); for (const lx of [-2.0, 0.1]) mesh(new THREE.BoxGeometry(0.08, 2.05, 0.08), ink, g, lx, 1.02, 0.86);
+  for (let k = 0; k < 7; k++) mesh(new THREE.BoxGeometry(0.05, 0.05, 1.0), L('#2a2a2e'), g, -1.95 + k * 0.33, 2.1, 0.38);
+  const sign = new THREE.MeshLambertMaterial({ map: textTex('PADA', { bg: PADA.yel, fg: PADA.ink, size: 104, sub: 'MIYAKOJIMA', subSize: 30, w: 512, h: 200 }) });
+  mesh(new THREE.PlaneGeometry(1.7, 0.66), sign, g, 1.25, 2.42, -0.14);
+  const side = new THREE.MeshLambertMaterial({ map: textTex('PADA', { bg: PADA.yel, fg: PADA.ink, size: 120, sub: '야비지 스노클링 투어', subSize: 34, w: 512, h: 260 }) });
+  for (const sx of [-1, 1]){ const pl = mesh(new THREE.PlaneGeometry(1.7, 0.86), side, g, sx * 2.105, 1.75, -1.15); pl.rotation.y = sx * Math.PI / 2; }
+  const back = mesh(new THREE.PlaneGeometry(2.2, 0.86), side, g, 0, 1.75, -2.16); back.rotation.y = Math.PI;
+  /* 앞마당: 접수 테이블 · 바구니(노란 오리발 · 마스크) · 펼쳐 둔 웻슈트 · 입간판 · 야자수 */
+  mesh(new THREE.BoxGeometry(1.5, 0.78, 0.55), L('#ffffff'), g, -0.6, 0.39, 1.0); mesh(new THREE.BoxGeometry(1.6, 0.06, 0.62), yel, g, -0.6, 0.81, 1.0);
+  const bt = new THREE.Group(); bt.position.set(-0.25, 0.84, 1.0); g.add(bt); mesh(new THREE.BoxGeometry(0.22, 0.1, 0.5), L('#ffffff'), bt); mesh(new THREE.BoxGeometry(0.16, 0.1, 0.16), yel, bt, 0, 0.1, 0.02);
+  for (let k = 0; k < 3; k++) mesh(new THREE.BoxGeometry(0.22, 0.03, 0.3), L(['#2fd3b5', '#ff4f8b', PADA.yel][k]), g, -1.15 + k * 0.3, 0.85, 0.95);
+  const bas = L('#2f7fd8'), fin = L(PADA.yel), msk = L('#ff6fa3');
+  for (let k = 0; k < 3; k++){ const bx = -1.85 + k * 0.62, bz = 1.85; mesh(new THREE.BoxGeometry(0.52, 0.26, 0.4), bas, g, bx, 0.13, bz);
+    for (let j = 0; j < 3; j++){ const f = mesh(new THREE.BoxGeometry(0.11, 0.03, 0.5), fin, g, bx - 0.15 + j * 0.15, 0.34, bz); f.rotation.x = -0.9; f.rotation.z = (j - 1) * 0.15; }
+    sph(msk, g, bx + 0.1, 0.3, bz + 0.12, 0.12, 0.07, 0.07); }
+  for (let k = 0; k < 3; k++){ const w = new THREE.Group(); w.position.set(0.75 + k * 0.55, 0.03, 1.75 + (k % 2) * 0.2); w.rotation.y = R(-0.25, 0.25); g.add(w);
+    mesh(new THREE.BoxGeometry(0.34, 0.04, 0.5), ink, w, 0, 0, 0); for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.1, 0.035, 0.42), ink, w, sx * 0.24, 0, -0.08); mesh(new THREE.BoxGeometry(0.3, 0.035, 0.55), ink, w, 0, 0, 0.5); }
+  const std = new THREE.MeshLambertMaterial({ map: textTex('야비지 투어', { bg: PADA.yel, fg: PADA.ink, size: 66, sub: YB_EVENT ? '파다와 함께 · 언제든 출발' : '파다와 함께 · 하루 한 번', subSize: 30, w: 512, h: 260 }), side: THREE.DoubleSide });
+  for (const sz of [-1, 1]){ const st = mesh(new THREE.PlaneGeometry(0.75, 0.95), std, g, 1.9, 0.48, 2.05 + sz * 0.12); st.rotation.x = sz * 0.22; if (sz < 0) st.rotation.y = Math.PI; }
+  { const pg = new THREE.Group(); pg.position.set(2.75, 0, 0.6); g.add(pg); let px = 0, py = 0; const lean = 0.18;
+    for (let k = 0; k < 6; k++){ const seg = mesh(new THREE.CylinderGeometry(0.15 - k * 0.01, 0.18 - k * 0.01, 0.7, 8), k % 2 ? woodD : wood, pg, px, py + 0.35, 0); seg.rotation.z = -lean; px += Math.sin(lean) * 0.7; py += Math.cos(lean) * 0.68; }
+    for (let k = 0; k < 8; k++){ const lf = new THREE.Group(); lf.position.set(px, py, 0); lf.rotation.y = k * Math.PI / 4; pg.add(lf); const leaf = mesh(new THREE.ConeGeometry(0.24, 2.0, 4), L(k % 2 ? '#3f8f4a' : '#4ea455'), lf, 0, 0, 0.85); leaf.rotation.x = Math.PI / 2 + 0.55; leaf.scale.set(1, 1, 0.22); } }
+  addBlock(x, z - 1.15, 4.4, 2.2, gh + 3.0); addBlock(x - 0.6, z + 1.0, 1.6, 0.6, gh + 0.86); addBlock(x + 2.75, z + 0.6, 0.5, 0.5, gh + 5);
+  YB.booth = { x, z, gh, gx: x + 0.5, gz: z + 1.75 };
+  YB.poi = { sea: true, type: 'yabiji', x, z: z + 2.0, r: 3.0, label: YB_EVENT ? '파다 야비지 투어 접수 (언제든)' : '파다 야비지 투어 접수', run: () => ybOpenCard(true) }; POIS.push(YB.poi);
   ybGuideOn(true); const G0 = ybGuide(); G0.x = YB.booth.gx; G0.z = YB.booth.gz; G0.y = gh + 0.4; G0.st = 'idle'; G0.yaw = 0;
 }
 
@@ -8072,11 +8098,14 @@ function ybBuildBoat(){
   { const g = new THREE.BoxGeometry(5.0, 2.0, 16.8, 2, 2, 20), p = g.attributes.position;
     for (let i = 0; i < p.count; i++){ let x = p.getX(i), y = p.getY(i); const z = p.getZ(i); if (z > 4.0){ const t = (z - 4.0) / 4.4; x *= Math.max(0.03, 1 - Math.pow(t, 1.4)); if (y > 0) y += t * 0.32; } if (y < 0) x *= 0.7; p.setXYZ(i, x, y, z); }
     g.computeVertexNormals(); mesh(g, navy, b, 0, D - 1.02, 0); }
-  for (const s of [-1, 1]){ mesh(new THREE.BoxGeometry(0.04, 0.16, 12.2), hullW, b, s * 2.505, 0.1, -2.2); mesh(new THREE.BoxGeometry(0.035, 0.4, 5.6), chrome, b, s * 2.5, 0.6, 0.6); mesh(new THREE.BoxGeometry(0.045, 0.32, 5.45), glass, b, s * 2.505, 0.6, 0.6); mesh(new THREE.BoxGeometry(0.03, 0.05, 12.2), gold, b, s * 2.51, 0.87, -2.2);
+  for (const s of [-1, 1]){ mesh(new THREE.BoxGeometry(0.04, 0.16, 12.2), hullW, b, s * 2.505, 0.1, -2.2); mesh(new THREE.BoxGeometry(0.035, 0.4, 5.6), chrome, b, s * 2.5, 0.6, 0.6); mesh(new THREE.BoxGeometry(0.045, 0.32, 5.45), glass, b, s * 2.505, 0.6, 0.6); mesh(new THREE.BoxGeometry(0.03, 0.12, 12.2), L(PADA.yel), b, s * 2.51, 0.86, -2.2);
     mesh(new THREE.BoxGeometry(0.14, 0.06, 12.4), hullW, b, s * 2.45, D - 0.0, -2.0);
     for (let k = 0; k < 4; k++){ const ph = mesh(new THREE.TorusGeometry(0.09, 0.022, 6, 14), chrome, b, s * 2.51, 0.55, -6.9 + k * 0.85); ph.rotation.y = Math.PI / 2; sph(glass, b, s * 2.5, 0.55, -6.9 + k * 0.85, 0.02, 0.08, 0.08); }
-    const nm = mesh(new THREE.PlaneGeometry(2.2, 0.4), new THREE.MeshLambertMaterial({ map: textTex('야비지 블루', { bg: '#14284a', fg: '#e2b04a', size: 70, w: 512, h: 96 }) }), b, s * 2.52, 0.32, 4.0); nm.rotation.y = s * Math.PI / 2; }
-  for (const [tx, tt] of [[1.45, '야비지 블루'], [-1.45, '미야코']]){ const tr = mesh(new THREE.PlaneGeometry(1.6, 0.36), new THREE.MeshLambertMaterial({ map: textTex(tt, { bg: '#14284a', fg: '#ffffff', size: 64, w: 512, h: 116 }) }), b, tx, 0.55, -8.42); tr.rotation.y = Math.PI; }
+    const nm = mesh(new THREE.PlaneGeometry(2.2, 0.4), new THREE.MeshLambertMaterial({ map: textTex('PADA', { bg: PADA.yel, fg: PADA.ink, size: 80, w: 512, h: 96 }) }), b, s * 2.52, 0.32, 4.0); nm.rotation.y = s * Math.PI / 2; }
+  for (const [tx, tt] of [[1.45, 'PADA'], [-1.45, '미야코']]){ const tr = mesh(new THREE.PlaneGeometry(1.6, 0.36), new THREE.MeshLambertMaterial({ map: textTex(tt, tt === 'PADA' ? { bg: PADA.yel, fg: PADA.ink, size: 72, w: 512, h: 116 } : { bg: '#14284a', fg: '#ffffff', size: 64, w: 512, h: 116 }) }), b, tx, 0.55, -8.42); tr.rotation.y = Math.PI; }
+  { const fp = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.7, 6), chrome, b, -1.9, D + 0.85, YC_STERN + 0.35); const fl = new THREE.Group(); fl.position.set(-1.9, D + 1.45, YC_STERN + 0.35); b.add(fl);
+    const fm = new THREE.MeshLambertMaterial({ map: textTex('PADA', { bg: PADA.yel, fg: PADA.ink, size: 96, w: 256, h: 160 }), side: THREE.DoubleSide }); const fq = mesh(new THREE.PlaneGeometry(0.62, 0.4), fm, fl, 0, 0, -0.33); fq.rotation.y = Math.PI / 2;
+    ANIM.push(() => { fl.rotation.y = Math.sin(time * 2.3) * 0.18; }); }
   /* 티크 갑판 */
   { const s = new THREE.Shape(), N = 10, zt = k => YC_TAPER + (YC_BOW + 0.35 - YC_TAPER) * k / N; s.moveTo(-YC_HW, -YC_STERN); s.lineTo(YC_HW, -YC_STERN);
     for (let k = 0; k <= N; k++) s.lineTo(ycHW(zt(k)), -zt(k)); for (let k = N; k >= 0; k--) s.lineTo(-ycHW(zt(k)), -zt(k)); s.closePath();
@@ -8227,8 +8256,8 @@ function ybRenderCard(){
   const tm = $('#ybTime'); tm.innerHTML = '';
   if (YB_EVENT){
     $('#ybSub').textContent = `이벤트 중 · 언제든 몇 번이든 · 준비물 ${got}/${YB_ITEMS.length}`; tm.classList.add('open', 'ev');
-    tm.appendChild(el('b', '', '이벤트 · 야비지 배 상시 운항')); tm.appendChild(el('span', '', '원래는 오전 9시 · 오후 2시에만 떠나는 배예요. 이벤트 기간에는 시간 상관없이, 올 때마다 바로 타요.'));
-    $('#ybLead').textContent = ready ? '준비 끝! 출발하면 초호화 요트 야비지 블루호를 타고 가요. 가는 동안 요트 안을 돌아다니며 라면 · 간식을 먹고, 위층 자쿠지에도 들어가 봐요. 도착하면 산호 포인트 세 곳을 돌며 물속 · 드론 사진을 찍어 드려요.' : '일본에서 가장 큰 산호초, 야비지로 가요! 구명조끼와 마스크 · 스노클은 꼭 있어야 해요. "준비물 챙기기"를 누르면 제가 한 번에 챙겨 드려요.';
+    tm.appendChild(el('b', '', '파다와 함께 · 게임 속 배는 언제든 출발')); tm.appendChild(el('span', '', '실제 파다 야비지 투어는 오전 7:40 · 오후 12:45에 떠나요(약 4시간 30분, 바다 · 날씨에 따라 바뀔 수 있어요). 게임에서는 올 때마다 바로 타요.'));
+    $('#ybLead').textContent = ready ? '준비 끝! 파다 요트를 타고 야비지로 가요. 가는 동안 파다 가이드가 장비 착용법을 알려 주고, 요트 안을 돌아다니며 간식도 먹어요. 도착하면 산호 포인트 세 곳을 돌며 수중 · 드론 사진을 찍어 드려요.' : '일본에서 가장 큰 산호초, 야비지로 가요! 구명조끼와 마스크 · 스노클은 꼭 있어야 해요. "준비물 챙기기"를 누르면 제가 한 번에 챙겨 드려요.';
     const go = $('#ybGo'); go.disabled = false; go.textContent = ready ? '출발!' : '챙기고 바로 출발!';
     later.textContent = ybMissing().length ? '준비물 챙기기' : '나중에 갈게요'; later.classList.toggle('pk', !!ybMissing().length); return; }
   later.textContent = '준비하러 가기'; later.classList.remove('pk'); tm.classList.remove('ev');
@@ -8245,7 +8274,7 @@ function ybDepart(force){
   if (!force && (ybUsed() || !ybReady() || !ybSlot().open)) return; if (switching) return; YB.resv = '';
   if (!YB.free && !YB_EVENT) saveLS('pp_yabiji_day', ybToday());
   YB.origin = SPOT.tour ? (YB.origin || 'yoshino') : SPOT.id; YB.stage = 'depart'; YB.prep = false; ybOpenCard(false); YB.photos = []; YB.warn = 0; YB.idx = 0;
-  switchSpot('yabiji'); $('#vSub').textContent = '이케마 항구에서 요트를 타요 · 야비지 블루호';
+  switchSpot('yabiji'); $('#vSub').textContent = '파다 가이드와 함께 · 이케마 항구에서 요트를 타요';
 }
 
 /* 바다를 지을 때마다 */
@@ -8262,7 +8291,7 @@ function ybStartCruise(){
 }
 function ybSeat(){ const q = ybLocal(0, -4.4); P.x = q.x; P.z = q.z; P.mode = 'land'; P.feet = YB_DECK; P.grounded = true; P.vy = 0; P.moving = false; P.yaw = YB.boat?.yaw || 0; }
 const YB_CRUISE = 45, YB_BACK = 20;
-const YB_BRIEF = [[1.5, '어서 오세요! 오늘은 초호화 요트\n야비지 블루호로 모실게요!'], [6, '도착할 때까지 요트 안을 마음껏\n돌아다녀요. 스낵바 라면은 무료!'], [12, '계단으로 위층에 올라가면 자쿠지랑\n키가 있어요. 키를 잡으면 전속력!'], [19, '구명조끼는 물에서도 벗지 않아요.\n힘들면 제 주황 튜브를 잡아요'], [26, '약속 하나! 산호는 밟지도 만지지도\n않아요. 산호 위에 서면 산호가 아파요'], [33, '오늘 바다를 보고 제일 예쁜 포인트\n세 곳으로 가요. 노란 부표를 따라와요'], [40, '멀미 나면 먼 수평선을 봐요.\n곧 도착해요!']];
+const YB_BRIEF = [[1.5, '안녕하세요! 파다 가이드예요 💛\n오늘 야비지까지 같이 가요!'], [6, '마스크는 끈을 귀 위로, 코까지\n꼭 덮어요. 습기 안 차게 침 한 번! 🤿'], [12, '구명조끼 버클 딸깍! 세 개 다\n잠겼는지 서로 확인해요 🦺'], [19, '물속에선 제 손짓을 봐요 👋\n엄지 위로 = 올라가요, OK = 괜찮아요'], [26, '산호는 눈으로만 💙\n밟거나 만지지 않기 약속!'], [33, '물속 · 드론 사진은 제가 찍어 드려요 📸\n노란 부표 1 · 2 · 3을 따라와요'], [40, '배 멀미 나면 먼 수평선을 봐요.\n스낵바 간식은 무료예요 🍪']];
 /* 요트 위(가는 길 · 오는 길): 걸어 다니고, 앉고, 먹을 수 있어요. 요트가 움직인 만큼 갑판 위의 나도 같이 옮겨 간다.
    위쪽 '빨리 도착하기'로 건너뛰고, 키를 잡으면 잠깐 전속력(3배)으로 달려요 */
 function ybRide(dt){
@@ -8303,7 +8332,7 @@ function ybSwim(dt){
     if (dT <= 1.2 && dMe < 9){ YB.gs = 'at'; YB.ptT = 22; YB.snapDone = false; ybSay(YB_POINTS[YB.idx].say, 'pt' + YB.idx, 8); surfPop(`포인트 ${YB.idx + 1} · ${YB_POINTS[YB.idx].name}`); AudioSys.blip(600, 900, 0.12, 'sine', 0.06); }
   } else if (YB.stage === 'swim' && YB.gs === 'at'){
     YB.ptT -= dt; G0.yaw = lerpAngle(G0.yaw, Math.atan2(me.x - G0.x, me.z - G0.z), 1 - Math.exp(-dt * 3));
-    if (YB.ptT < 13 && !YB.snapDone){ if (dMe < 12){ YB.snapDone = true; if (YB.idx === 1){ ybSay('이번엔 드론 사진! 하늘 보고\n손 흔들어요~', 'drone', 4); setTimeout(() => { YB.drone = true; ybPhoto(); }, 1400); } else { ybSay('물속 사진 찍어요! 하나, 둘, 셋~', 'snap', 4); setTimeout(() => ybPhoto(), 900); } } else if (time > (YB.waitT || 0)){ YB.waitT = time + 8; ybSay('사진 찍게 가까이 와요!', 'near', 5); YB.ptT = 13.5; } }
+    if (YB.ptT < 13 && !YB.snapDone){ if (dMe < 12){ YB.snapDone = true; if (YB.idx === 1){ ybSay('이번엔 파다 드론 촬영! 하늘 보고\n손 흔들어요~ 🚁', 'drone', 4); setTimeout(() => { YB.drone = true; ybPhoto(); }, 1400); } else { ybSay('파다 수중 촬영! 저 보고 하나, 둘, 셋~ 📸', 'snap', 4); setTimeout(() => ybPhoto(), 900); } } else if (time > (YB.waitT || 0)){ YB.waitT = time + 8; ybSay('사진 찍게 가까이 와요!', 'near', 5); YB.ptT = 13.5; } }
     if (YB.ptT <= 0 && YB.snapDone){ YB.idx++; if (YB.idx >= YB_POINTS.length){ YB.stage = 'home'; ybSay('오늘 투어 끝! 배로 돌아가요.\n사다리로 올라와요', 'home', 8); toast('투어 포인트 3곳을 다 돌았어요! 배로 돌아가요', 'found'); }
       else { YB.gs = 'go'; ybSay('다음 포인트로 가요!\n따라오세요~', 'next' + YB.idx, 5); } }
   } else if (YB.stage === 'home'){
@@ -8314,23 +8343,29 @@ function ybSwim(dt){
   /* 산호 지킴이: 바닥에 서면 가이드가 바로 알려 줘요 */
   if ((P.bed || (P.mode === 'land' && !ybOnBoat() && groundH(P.x, P.z) < -0.3)) && time > YB.warnT){ YB.warnT = time + 8; YB.warn++; ybSay('앗! 산호 위에 서면 안 돼요.\n둥실 떠서 위에서만 봐요', 'coral', 6); toast('산호 위에 서면 산호가 아파요. 물 위에 둥실 떠서 봐요'); }
 }
-function ybGoBack(){ YB.stage = 'back'; YB.t = 0; YB.prog = 0; YB.boostT = 0; YB.good = null; if (YB.ring) YB.ring.visible = false; ybSay('모두 탔죠? 스낵바에서 라면이랑\n간식 먹으면서 돌아가요!', 'back', 6); if (P.sit) standUp(); ybHorn(); }
+function ybGoBack(){ YB.stage = 'back'; YB.t = 0; YB.prog = 0; YB.boostT = 0; YB.good = null; if (YB.ring) YB.ring.visible = false; ybSay('모두 탔죠? 보트 간식 먹으면서 돌아가요 🍪\n도착하면 파다 샤워실에서 씻어요 🚿', 'back', 6); if (P.sit) standUp(); ybHorn(); }
 function ybEndEarly(){ if (YB.stage !== 'swim' || !ybOnBoat()) return; ybGoBack(); }
 
 /* 기념사진: 그 순간 화면을 작게 찍어 둔다 (렌더 직후에 찍어야 그림이 남아 있다) */
-function ybPhoto(){ if (!ybTouring()){ YB.drone = false; return; } YB.snap = true; const f = $('#ybFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); AudioSys.blip(1800, 1200, 0.06, 'square', 0.04); surfPop(YB.drone ? '드론 찰칵!' : '찰칵!'); }
+function ybPhoto(){ if (!ybTouring()){ YB.drone = false; return; } YB.snap = true; const f = $('#ybFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); AudioSys.blip(1800, 1200, 0.06, 'square', 0.04); surfPop(YB.drone ? '🚁 파다 드론 촬영!' : '📸 파다 수중 촬영 찰칵!'); }
 function ybCapture(){ YB.snap = false; try { const cam2 = YB.pcam || (YB.pcam = new THREE.PerspectiveCamera(52, 1, 0.05, 2600)), py = P.mode === 'land' ? P.feet + 0.4 : P.body, G0 = YB.guide; let tx = P.x, tz = P.z;
     if (G0?.on && Math.hypot(G0.x - P.x, G0.z - P.z) < 4){ tx = (P.x + G0.x) / 2; tz = (P.z + G0.z) / 2; } const fx = Math.sin(P.yaw), fz = Math.cos(P.yaw);
     cam2.aspect = canvas.width / Math.max(1, canvas.height); cam2.updateProjectionMatrix();
     if (YB.drone){ cam2.position.set(tx + fx * 2.4, py + 8, tz + fz * 2.4); cam2.lookAt(tx, py, tz); } else { cam2.position.set(tx + fx * 3.6, Math.max(0.45, py + 1.1), tz + fz * 3.6); cam2.lookAt(tx, py + 0.15, tz); }
     renderer.render(scene, cam2);
-    const W = 360, H = Math.round(W * canvas.height / Math.max(1, canvas.width)), c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(renderer.domElement, 0, 0, W, H); YB.photos.push(c.toDataURL('image/jpeg', 0.72)); if (YB.photos.length > 3) YB.photos.shift(); } catch (e){ console.warn('yb photo', e); } YB.drone = false; }
+    const W = 360, H = Math.round(W * canvas.height / Math.max(1, canvas.width)), c = document.createElement('canvas'); c.width = W; c.height = H; const x2 = c.getContext('2d'); x2.drawImage(renderer.domElement, 0, 0, W, H);
+    /* 파다 사진 틀: 노란 테두리 · 아래 노란 띠에 PADA · 촬영 종류 · 날짜 */
+    const fam = "Jua, 'Apple SD Gothic Neo', sans-serif";
+    x2.lineWidth = 10; x2.strokeStyle = PADA.yel; x2.strokeRect(5, 5, W - 10, H - 10); x2.fillStyle = PADA.yel; x2.fillRect(0, H - 42, W, 42);
+    x2.fillStyle = PADA.ink; x2.textBaseline = 'middle'; x2.font = `26px ${fam}`; x2.fillText('PADA', 14, H - 20); x2.font = `14px ${fam}`;
+    x2.fillText(`${YB.drone ? '드론 촬영' : '수중 촬영'} · 야비지 · ${ybToday().replace(/-/g, '.')}`, 98, H - 19);
+    YB.photos.push(c.toDataURL('image/jpeg', 0.78)); if (YB.photos.length > 3) YB.photos.shift(); } catch (e){ console.warn('yb photo', e); } YB.drone = false; }
 
 /* 다 돌고 배로 돌아오면: 결과 카드 → 원래 미야코 바다로 */
 function ybResult(){
   if (P.sit) standUp(); if (storeOpen) openStore(false); YB.stage = 'result'; const pts = Math.min(YB.idx, YB_POINTS.length), full = pts >= YB_POINTS.length, pearls = (full ? 5 : 2) + YB.photos.length + (YB.warn === 0 && full ? 3 : 0);
   addPearl(pearls); const c = $('#ybRes'); c.classList.remove('hidden');
-  $('#ybRT').textContent = full ? '야비지 투어 완주!' : '야비지 투어 끝!'; $('#ybRS').textContent = `${ybToday().replace(/-/g, '.')} · 가이드와 함께`;
+  $('#ybRT').textContent = full ? '야비지 투어 완주!' : '야비지 투어 끝!'; $('#ybRS').textContent = `${ybToday().replace(/-/g, '.')} · 파다 가이드와 함께`;
   const ph = $('#ybPh'); ph.innerHTML = ''; for (const u of YB.photos){ const im = document.createElement('img'); im.src = u; im.alt = '야비지 기념사진'; ph.appendChild(im); } ph.classList.toggle('hidden', !YB.photos.length);
   $('#ybR1').textContent = `${pts} / ${YB_POINTS.length}`; $('#ybR2').textContent = `${FOUND.size}종`; $('#ybR3').textContent = YB.warn === 0 ? '최고!' : `조심 ${YB.warn}번`;
   $('#ybRP').textContent = `진주 +${pearls}개 · 지금 ${PEARL}개`; AudioSys.chime?.();
@@ -8349,7 +8384,7 @@ function ybUpdate(dt){
     const B0 = YB.booth, d = Math.hypot(P.x - B0.gx, P.z - B0.gz);
     G0.x = B0.gx; G0.z = B0.gz; G0.y = B0.gh + 0.4; G0.st = 'idle'; G0.yaw = lerpAngle(G0.yaw, d < 14 ? Math.atan2(P.x - G0.x, P.z - G0.z) : 0, 1 - Math.exp(-dt * 4));
     if (YB.poi) YB.poi.label = YB_EVENT ? '야비지 투어 접수 (이벤트 · 언제든)' : ybUsed() ? '야비지 투어 · 오늘은 다녀왔어요' : '야비지 투어 접수';
-    if (started && d < 9 && time > YB.greetT){ YB.greetT = time + 40; { const sl = ybSlot(); ybSay(YB_EVENT ? '안녕하세요! 야비지 가이드예요.\n이벤트라 언제든 출발해요. 같이 갈래요?' : ybUsed() ? '오늘도 와 줬네요!\n야비지는 내일 또 가요' : sl.open ? `안녕하세요! 야비지 가이드예요.\n지금 ${sl.s.name} 배가 떠나요. 같이 갈래요?` : `안녕하세요! 야비지 가이드예요.\n배는 ${sl.tomorrow ? '내일 ' : ''}${sl.s.name}에 떠나요. 미리 준비해요!`, 'hi', 7); } }
+    if (started && d < 9 && time > YB.greetT){ YB.greetT = time + 40; { const sl = ybSlot(); ybSay(YB_EVENT ? '안녕하세요! 파다 가이드예요 💛\n노란 파다 요트가 언제든 출발해요. 같이 갈래요?' : ybUsed() ? '오늘도 와 줬네요!\n야비지는 내일 또 가요' : sl.open ? `안녕하세요! 파다 가이드예요 💛\n지금 ${sl.s.name} 배가 떠나요. 같이 갈래요?` : `안녕하세요! 파다 가이드예요 💛\n배는 ${sl.tomorrow ? '내일 ' : ''}${sl.s.name}에 떠나요. 미리 준비해요!`, 'hi', 7); } }
     if (started && !ybUsed() && time > 25){ YB.friendT -= dt;
       if (YB.friendT <= 0){ YB.friendT = YB.prep ? 15 : 45; const miss = ybMissing(), n = NPC.list.filter(q => q.rig && q.d < 24).sort((a, b) => a.d - b.d)[0];
         if (n){ const line = YB.prep && miss.length ? miss[0].friend : pickOne(YB_NPC_SAY); showBubble(n.tag, line); n.tag.bT = time + 7; if (YB.prep || !(loadLS('pp_yb_told', 0))){ saveLS('pp_yb_told', 1); toast(`${n.name}(AI 바다 친구): ${line}`); } } } }
@@ -8360,7 +8395,7 @@ function ybUpdate(dt){
   chip.classList.toggle('hidden', !showChip);
   if (SPOT.tour){ const sk = started && !seaPanel() && ((YB.stage === 'cruise' && YB.t > 3) || YB.stage === 'back'); chip.classList.toggle('hidden', !sk); if (sk){ const t = YB.stage === 'cruise' ? '빨리 도착하기 ›' : '빨리 돌아가기 ›'; if (chip.textContent !== t) chip.textContent = t; chip.classList.remove('ok'); } }
   if (showChip){ const miss = ybMissing(), need = miss.find(i => i.need), sl = ybSlot(), resv = YB.resv && YB.resv === sl.key;
-    const t = YB_EVENT ? (need ? (TOUCH ? `야비지 이벤트 · 준비물 챙기기 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length}` : `이벤트 · 야비지 투어 · 누르면 준비물 챙기기 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length}`) : (TOUCH ? '야비지 이벤트 · 바로 출발!' : '이벤트 · 야비지 투어 · 누르면 바로 출발!')) : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
+    const t = YB_EVENT ? (need ? (TOUCH ? `파다 야비지 · 준비물 챙기기 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length}` : `파다 야비지 투어 · 누르면 준비물 챙기기 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length}`) : (TOUCH ? '파다 야비지 · 바로 출발!' : '파다 야비지 투어 · 누르면 바로 출발!')) : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
     if (chip.textContent !== t) chip.textContent = t; chip.classList.toggle('ok', !need && sl.open); }
   /* 예약한 배 시간이 되면: 미야코 바다에 있고 준비가 끝났으면 바로 태운다 */
   if (YB.resv && !SPOT.tour && started && !ybUsed()){ const sl = ybSlot();
@@ -8397,6 +8432,9 @@ function ybInteract(){
 .ybi small{display:block;font-size:12px;color:#7a6f5c;line-height:1.35}
 .ybi em{font-style:normal;font-size:11.5px;font-family:var(--display);border-radius:999px;padding:1px 8px;background:#ffe3cc;color:#c45f12;white-space:nowrap}
 .ybi.opt em{background:#eef6f4;color:#127a6e}
+#ybCard .pdb,#ybRes .pdb{display:inline-block;background:#ffd21f;color:#1c1c20;border-radius:7px;padding:1px 7px 2px;margin-right:4px;font-size:.82em;letter-spacing:.5px}
+#ybCard .pdl,#ybRes .pdl{display:block;width:100%;border:0;border-radius:12px;background:#ffd21f;color:#1c1c20;text-align:left;padding:9px 12px 10px;font:inherit;cursor:pointer;box-shadow:0 3px 0 #c9a200}
+#ybCard .pdl b,#ybRes .pdl b{display:block;font-family:var(--display);font-weight:400;font-size:15px}#ybCard .pdl small,#ybRes .pdl small{display:block;font-size:12px;opacity:.8;margin-top:2px}
 #ybCard .safe,#ybRes .safe{margin:0;font-size:12.5px;line-height:1.5;background:#fff3e6;border-radius:12px;padding:8px 11px;color:#6b4a2a}
 #ybChip{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:calc(max(12px,env(safe-area-inset-top)) + 64px);border:0;border-radius:999px;background:#0a7fd0;color:#fff;font-family:var(--display);font-size:14px;padding:8px 14px;box-shadow:0 3px 0 rgba(36,36,42,.2);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ybChip.ok{background:var(--emerald);color:#06352f;animation:pulse .8s ease-in-out infinite alternate}
@@ -8417,13 +8455,13 @@ body.clean #ybChip{visibility:hidden}
 @keyframes ybf{0%{opacity:.9}100%{opacity:0}}`;
   document.head.appendChild(css);
   const card = document.createElement('section'); card.id = 'ybCard'; card.className = 'sheet hidden'; card.setAttribute('aria-label', '야비지 투어 접수');
-  card.innerHTML = '<header><h2>야비지 투어<small id="ybSub"></small></h2><button class="x" id="ybClose" type="button">닫기</button></header><div class="ybb"><p id="ybLead"></p><p id="ybTime"></p><div id="ybList"></div><p class="safe">실제 야비지는 꼭 투어 보트와 가이드와 함께, 구명조끼를 입고 가요. 장비는 투어에서 빌려주고, 수영복과 멀미약은 직접 챙겨요. 날씨와 파도가 나쁘면 당일에 취소될 수 있어요.</p></div><div class="gfoot"><button class="btn" id="ybLater" type="button">준비하러 가기</button><button class="btn primary" id="ybGo" type="button">출발!</button></div>';
+  card.innerHTML = '<header><h2><span class="pdb">PADA</span> 야비지 투어<small id="ybSub"></small></h2><button class="x" id="ybClose" type="button">닫기</button></header><div class="ybb"><p id="ybLead"></p><p id="ybTime"></p><div id="ybList"></div><p class="safe">실제 야비지는 꼭 투어 보트와 가이드와 함께, 구명조끼를 입고 가요. 파다 투어는 마스크 · 오리발 · 구명조끼(11~4월엔 웻슈트까지)를 빌려주고, 수영복과 멀미약은 직접 챙겨요. 날씨와 파도가 나쁘면 당일에 취소될 수 있어요.</p><button class="pdl" id="ybPada" type="button"><b>실제 파다 야비지 투어 보러 가기 ↗</b><small>한국어 가이드 · 수중 &amp; 드론 촬영 · 샤워실 · 보트 간식</small></button></div><div class="gfoot"><button class="btn" id="ybLater" type="button">준비하러 가기</button><button class="btn primary" id="ybGo" type="button">출발!</button></div>';
   document.body.appendChild(card);
-  card.querySelector('#ybClose').onclick = () => ybOpenCard(false); card.querySelector('#ybLater').onclick = () => { if (YB_EVENT && ybMissing().length){ ybPack(); return; } ybOpenCard(false); if (!ybUsed() && !ybReady()) toast('준비물을 챙기면 위쪽 파란 알림이 초록색으로 바뀌어요'); }; card.querySelector('#ybGo').onclick = () => ybGoBtn();
-  const chip = document.createElement('button'); chip.id = 'ybChip'; chip.type = 'button'; chip.className = 'hidden'; document.body.appendChild(chip); chip.onclick = () => { if (SPOT?.tour){ ybSkip(); return; } if (YB_EVENT){ if (!ybReady()){ ybPack(); return; } if (switching || seaPanel() || SEA.sl || P.surf){ toast('하던 놀이를 마치고 다시 눌러 주세요'); return; } toast('야비지 배가 떠나요! 출발~', 'found'); ybDepart(); return; } if (YB.booth && Math.hypot(P.x - YB.booth.x, P.z - YB.booth.z) < 12) ybOpenCard(true); else { const m = ybMissing().find(i => i.need); toast(m ? m.tip : '준비 끝! 해변의 야비지 투어 가이드에게 가요'); } };
+  card.querySelector('#ybClose').onclick = () => ybOpenCard(false); card.querySelector('#ybPada').onclick = () => padaOpen('card'); card.querySelector('#ybLater').onclick = () => { if (YB_EVENT && ybMissing().length){ ybPack(); return; } ybOpenCard(false); if (!ybUsed() && !ybReady()) toast('준비물을 챙기면 위쪽 파란 알림이 초록색으로 바뀌어요'); }; card.querySelector('#ybGo').onclick = () => ybGoBtn();
+  const chip = document.createElement('button'); chip.id = 'ybChip'; chip.type = 'button'; chip.className = 'hidden'; document.body.appendChild(chip); chip.onclick = () => { if (SPOT?.tour){ ybSkip(); return; } if (YB_EVENT){ if (!ybReady()){ ybPack(); return; } if (switching || seaPanel() || SEA.sl || P.surf){ toast('하던 놀이를 마치고 다시 눌러 주세요'); return; } toast('야비지 배가 떠나요! 출발~', 'found'); ybDepart(); return; } if (YB.booth && Math.hypot(P.x - YB.booth.x, P.z - YB.booth.z) < 12) ybOpenCard(true); else { const m = ybMissing().find(i => i.need); toast(m ? m.tip : '준비 끝! 해변의 노란 파다 숍 가이드에게 가요'); } };
   const res = document.createElement('section'); res.id = 'ybRes'; res.className = 'sheet hidden'; res.setAttribute('aria-label', '야비지 투어 결과');
-  res.innerHTML = '<header><h2><span id="ybRT">야비지 투어 완주!</span><small id="ybRS"></small></h2></header><div class="ybb"><div id="ybPh"></div><div class="ybg"><div><small>포인트</small><b id="ybR1"></b></div><div><small>만난 바다 친구</small><b id="ybR2"></b></div><div><small>산호 지킴이</small><b id="ybR3"></b></div></div><p id="ybRP"></p><p class="safe">기념사진은 가이드가 물속과 드론으로 찍어 줬어요. 실제 투어에서도 사진을 찍어 주는 곳이 많고, 돌아오면 샤워실에서 씻어요.</p></div><div class="gfoot"><button class="btn primary" id="ybHome" type="button">미야코 바다로 돌아가기</button></div>';
-  document.body.appendChild(res); res.querySelector('#ybHome').onclick = () => ybGoHome();
+  res.innerHTML = '<header><h2><span class="pdb">PADA</span> <span id="ybRT">야비지 투어 완주!</span><small id="ybRS"></small></h2></header><div class="ybb"><div id="ybPh"></div><div class="ybg"><div><small>포인트</small><b id="ybR1"></b></div><div><small>만난 바다 친구</small><b id="ybR2"></b></div><div><small>산호 지킴이</small><b id="ybR3"></b></div></div><p id="ybRP"></p><p class="safe">기념사진은 파다 가이드가 물속과 드론으로 찍어 줬어요. 실제 파다 투어에서도 수중 · 드론 사진을 찍어 주고, 돌아오면 샤워실에서 씻어요 🚿</p><button class="pdl" id="ybPada2" type="button"><b>진짜 야비지도 가 보고 싶다면 · 파다투어 ↗</b><small>미야코지마 야비지 스노클링 보트투어</small></button></div><div class="gfoot"><button class="btn primary" id="ybHome" type="button">미야코 바다로 돌아가기</button></div>';
+  document.body.appendChild(res); res.querySelector('#ybHome').onclick = () => ybGoHome(); res.querySelector('#ybPada2').onclick = () => padaOpen('result');
   const fl = document.createElement('div'); fl.id = 'ybFlash'; document.body.appendChild(fl);
 })();
 
@@ -8581,10 +8619,10 @@ function showUI(){
     if (vis){ const t = ph.on ? `고래 쇼 하는 중! 보러 가기 · ${mmss(ph.left)}` : `저녁 7시 고래 쇼 · ${mmss(ph.until)} 뒤`; if (chip.textContent !== t) chip.textContent = t;
       const yb = $('#ybChip'), tb = $('#topbar'), base = TOUCH ? 0 : Math.max(0, (tb?.getBoundingClientRect().bottom || 0) + 10 - 76); chip.style.marginTop = (base + (yb && !yb.classList.contains('hidden') ? 46 : 0)) + 'px'; } }
   const n = $('#sNote'); if (!n) return;
-  const lines = []; if (YB_EVENT && WORLD === 'sea') lines.push(['evt', '야비지 요트 타러 가기']); if (INV) lines.push(['inv', `${INV.from ? INV.from + ' 님이' : '친구가'} 같이 수영하자고 불렀어요! 시작하면 바로 옆으로 가요`]);
+  const lines = []; if (YB_EVENT && WORLD === 'sea') lines.push(['evt', '파다와 야비지 투어 가기']); if (INV) lines.push(['inv', `${INV.from ? INV.from + ' 님이' : '친구가'} 같이 수영하자고 불렀어요! 시작하면 바로 옆으로 가요`]);
   lines.push(['show', ph.on ? '지금 저녁 7시 고래 쇼 하는 중! 들어가서 위쪽 알림을 눌러요' : ph.until <= 3 * 3600e3 ? `오늘 저녁 7시 고래 쇼 · ${hmText(ph.until)} 뒤` : '매일 저녁 7시, 엄마 · 아기 혹등고래 쇼가 열려요']);
   const key = lines.map(l => l[1]).join('|') + (ph.on ? 1 : 0); if (key === SHOW.key) return; SHOW.key = key; n.innerHTML = '';
-  for (const [k, t] of lines){ if (k === 'evt'){ const b = el('button', 'evt'); b.type = 'button'; b.id = 'sEvt'; b.innerHTML = `<em>이벤트</em><span>${t}</span><i>›</i>`; b.onclick = sEvtGo; n.appendChild(b); continue; } const p = el('p', k + (k === 'show' && ph.on ? ' on' : ''), t); n.appendChild(p); } n.classList.remove('hidden');
+  for (const [k, t] of lines){ if (k === 'evt'){ const b = el('button', 'evt'); b.type = 'button'; b.id = 'sEvt'; b.innerHTML = `<em>with PADA</em><span>${t}</span><i>›</i>`; b.onclick = sEvtGo; n.appendChild(b); continue; } const p = el('p', k + (k === 'show' && ph.on ? ' on' : ''), t); n.appendChild(p); } n.classList.remove('hidden');
 }
 
 /* ---------- 도감 보상: 모든 바다 도감 종 수 → 진주 + 칭호 ---------- */
@@ -8693,7 +8731,7 @@ function q3Mark(i){ if (Q3.s[i] || Q3.done || Q3.off) return; Q3.s[i] = true; co
 body.touch #bDown.q3p{animation:q3p .8s ease-in-out infinite alternate}@keyframes q3p{from{box-shadow:inset 0 0 0 5px var(--hallabong),0 0 0 0 rgba(255,210,58,.95)}to{box-shadow:inset 0 0 0 5px var(--hallabong),0 0 0 12px rgba(255,210,58,0)}}
 body.clean #q3,body.skyw #q3{visibility:hidden!important}
 #sNote .evt{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:12px;padding:8px 11px;background:linear-gradient(90deg,#14284a,#1f5d9e);color:#fff;font:inherit;font-family:var(--display);font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 0 0 1.5px rgba(255,210,58,.75);cursor:pointer;text-align:left;text-shadow:none}
-#sNote .evt em{font-style:normal;font-size:11.5px;background:#ff8a2a;border-radius:999px;padding:2px 8px 3px;white-space:nowrap}#sNote .evt span{flex:1}#sNote .evt i{font-style:normal;opacity:.9;font-size:18px;line-height:1}
+#sNote .evt em{font-style:normal;font-size:11.5px;background:#ffd21f;color:#1c1c20;border-radius:999px;padding:2px 8px 3px;white-space:nowrap}#sNote .evt span{flex:1}#sNote .evt i{font-style:normal;opacity:.9;font-size:18px;line-height:1}
 #sNote .evt:active{transform:translateY(1px)}`; document.head.appendChild(st); })();
 function q3Build(){
   const w = el('div', 'hidden'); w.id = 'q3'; w.setAttribute('role', 'status');
