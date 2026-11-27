@@ -584,7 +584,7 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
   <button class="chip" id="bRank" title="잠수·서핑 순위 (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg><span class="lbl">순위</span><span class="n" id="rankN">도전</span></button>
   <button class="chip" id="bNote" title="여행 수첩: 오늘의 미션 · 명소 도장 · 사진첩 (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg><span class="lbl">수첩</span><span class="n" id="noteN">0/3</span></button>
   <button class="chip" id="bView" title="1인칭 시점 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="6" width="19" height="11" rx="5"/><path d="M12 17v-2"/></svg><span class="lbl">1인칭 시점</span></button>
-  <button class="chip" id="bTod" title="낮/노을"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 6v3M5.5 9.5l2 2M18.5 9.5l-2 2"/></svg><span class="lbl" id="todLbl">노을 보기</span></button>
+  <button class="chip" id="bTod" title="낮/노을/밤바다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 6v3M5.5 9.5l2 2M18.5 9.5l-2 2"/></svg><span class="lbl" id="todLbl">노을 보기</span></button>
   <button class="chip" id="bSnd" title="소리 켜기/끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="lbl" id="sndLbl">소리</span></button>
   <button class="chip" id="bFriends" title="같이 노는 친구"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-3.2 3-4.8 5.5-4.8s4.7 1.6 5.5 4.8M14.5 15.2c.6-.3 1.3-.4 2-.4 2.1 0 3.8 1.4 4.4 4.2"/></svg><span class="lbl" id="frLbl">연결 중</span><span class="n hidden" id="frN">0</span></button>
   <button class="chip" id="bChat" title="말하기 (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="lbl">말하기</span></button>
@@ -876,6 +876,7 @@ function sph(mat, parent, x, y, z, sx, sy, sz){ const m = mesh(UNIT_SPH, mat, pa
 /* ============================== 시간대(낮/노을) ============================== */
 const TOD = {
   day: { skyTop: '#4aaef4', skyHor: '#d3f0ff', sunC: '#fff2d8', sunI: 2.5, hemiS: '#d6f1ff', hemiG: '#ead9b2', hemiI: 1.55, shallow: '#4fe6cf', deep: '#0e83ab', sandT: '#e9f8e6', under: '#25a0ad', underTop: '#c4f6f0', underDeep: '#167a90', fogA: '#d0eefc', far: '#86a8bd', caus: 1.0, fogU: 0.055, sunDir: [0.35, 1.0, 0.45] },
+  night: { skyTop: '#050b22', skyHor: '#132a55', sunC: '#a9c4ff', sunI: 0.6, hemiS: '#5b7cc4', hemiG: '#1c2a4a', hemiI: 0.68, shallow: '#0d4a66', deep: '#03203d', sandT: '#4d6585', under: '#05263f', underTop: '#1b4f80', underDeep: '#03182c', fogA: '#0c1b3c', far: '#18294d', caus: 0.1, fogU: 0.07, sunDir: [-0.35, 0.42, 0.62] },
   sunset: { skyTop: '#39509e', skyHor: '#ffad78', sunC: '#ffb469', sunI: 1.65, hemiS: '#ffcaa8', hemiG: '#8d6c5c', hemiI: 1.05, shallow: '#52cfc2', deep: '#1a5a88', sandT: '#d8eadb', under: '#2a7590', underTop: '#ffd1a6', underDeep: '#1d5578', fogA: '#f7c6a4', far: '#8a7896', caus: 0.42, fogU: 0.06, sunDir: [-0.22, 0.13, 1.0] },
 };
 let todName = 'day';
@@ -885,18 +886,20 @@ const todTarget = {};
 const WATER_KEYS = ['shallow', 'deep', 'sandT', 'under', 'underTop', 'underDeep'];
 /* 낮에는 바다마다의 실제 물빛, 노을에는 그 물빛에 노을빛을 섞는다 */
 function todFor(name){ const T = Object.assign({}, TOD[name]); if (!SPOT) return T; const W = SPOT.water;
-  for (const k of WATER_KEYS) if (W[k]) T[k] = name === 'day' ? W[k] : '#' + new THREE.Color(W[k]).lerp(new THREE.Color(TOD.sunset[k]), 0.6).getHexString();
-  T.fogU = (W.fogUnder || 0.055) * (name === 'day' ? 1 : 1.1); return T; }
+  for (const k of WATER_KEYS) if (W[k]) T[k] = name === 'day' ? W[k] : '#' + new THREE.Color(W[k]).lerp(new THREE.Color(TOD[name][k]), name === 'night' ? 0.92 : 0.6).getHexString();
+  T.fogU = (W.fogUnder || 0.055) * (name === 'day' ? 1 : name === 'night' ? 1.25 : 1.1); return T; }
 function snapTOD(){ for (const k in todTarget){ const t = todTarget[k], c = cur[k]; if (c && (c.isColor || c.isVector3)) c.copy(t); else cur[k] = t; } }
 function setTOD(name){ todName = name; const T = todFor(name); for (const k in T){ const v = T[k]; todTarget[k] = typeof v === 'string' ? new THREE.Color(v) : Array.isArray(v) ? new V3(...v).normalize() : v; }
-  $('#todLbl').textContent = name === 'day' ? '노을 보기' : '낮으로'; $('#mTod').textContent = TOUCH ? (name === 'day' ? '노을' : '낮') : (name === 'day' ? '노을로 바꾸기' : '낮으로 바꾸기'); }
+  $('#todLbl').textContent = name === 'day' ? '노을 보기' : name === 'sunset' ? '밤바다 보기' : '낮으로'; $('#mTod').textContent = TOUCH ? (name === 'day' ? '노을' : name === 'sunset' ? '밤바다' : '낮') : (name === 'day' ? '노을로 바꾸기' : name === 'sunset' ? '밤바다로 바꾸기' : '낮으로 바꾸기'); }
+const todNext = () => todName === 'day' ? 'sunset' : todName === 'sunset' ? 'night' : 'day';
 setTOD('day');
 
 /* ============================== 하늘 ============================== */
 const skyMat = new THREE.ShaderMaterial({
-  uniforms: { uTop: { value: cur.skyTop }, uHor: { value: cur.skyHor }, uSunC: { value: cur.sunC }, uSunDir: { value: cur.sunDir }, uPhoto: { value: null }, uPK: { value: 0 }, uYaw: { value: 0 }, uWarm: { value: 0 } },
+  uniforms: { uTop: { value: cur.skyTop }, uHor: { value: cur.skyHor }, uSunC: { value: cur.sunC }, uSunDir: { value: cur.sunDir }, uPhoto: { value: null }, uPK: { value: 0 }, uYaw: { value: 0 }, uWarm: { value: 0 }, uNight: { value: 0 }, uT: { value: 0 } },
   vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-  fragmentShader: `uniform vec3 uTop,uHor,uSunC,uSunDir; uniform sampler2D uPhoto; uniform float uPK, uYaw, uWarm; varying vec3 vD;
+  fragmentShader: `uniform vec3 uTop,uHor,uSunC,uSunDir; uniform sampler2D uPhoto; uniform float uPK, uYaw, uWarm, uNight, uT; varying vec3 vD;
+    float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
     void main(){ vec3 d = normalize(vD); float h = d.y;
       vec3 col = mix(uHor, uTop, smoothstep(0.0, 0.55, h));
       col = mix(col, uHor * 0.9, smoothstep(0.0, -0.2, h));
@@ -905,6 +908,9 @@ const skyMat = new THREE.ShaderMaterial({
       if (uPK > 0.001 && h > 0.0){ float u = atan(d.z, d.x) * 0.15915494 + 0.5 + uYaw; float v = asin(clamp(h, 0.0, 1.0)) * 0.63661977;
         vec3 ph = texture2D(uPhoto, vec2(fract(u), clamp(v, 0.004, 0.996))).rgb; ph = mix(ph, ph * vec3(1.15, 0.7, 0.55), uWarm);
         col = mix(col, ph, smoothstep(0.02, 0.22, h) * uPK); }
+      if (uNight > 0.001 && h > 0.02){ vec3 q = d * 260.0; vec3 id = floor(q); float r = hash3(id);
+        if (r > 0.993){ float st = smoothstep(0.34, 0.0, length(fract(q) - 0.5)); float tw = 0.6 + 0.4 * sin(uT * (1.2 + r * 3.0) + r * 60.0);
+          col += vec3(0.85, 0.92, 1.0) * st * tw * uNight * smoothstep(0.02, 0.3, h) * (0.6 + (r - 0.993) * 120.0); } }
       gl_FragColor = vec4(col, 1.0);
       #include <colorspace_fragment>
     }`,
@@ -920,7 +926,7 @@ function skyPhotoUpdate(dt){
   SKYPH.k = lerp(SKYPH.k, on && ready ? 1 : 0, 1 - Math.exp(-dt * 1.6)); if (SKYPH.k < 0.003) SKYPH.k = 0;
   u.uWarm.value = lerp(u.uWarm.value, todName === 'sunset' ? 1 : 0, 1 - Math.exp(-dt * 1.4));
   if (ready){ u.uPhoto.value = t; const sd = cur.sunDir; u.uYaw.value = SKYPH.sunU[reg] - (Math.atan2(sd.z, sd.x) / (Math.PI * 2) + 0.5); }
-  u.uPK.value = ready ? SKYPH.k * (1 - 0.55 * u.uWarm.value) : 0;
+  u.uPK.value = ready ? SKYPH.k * (1 - 0.55 * u.uWarm.value) * (1 - NIGHT.k) : 0; u.uNight.value = NIGHT.k; u.uT.value = time;
   const hide = SKYPH.k > 0.35; if (hide){ for (const c of CLOUDS) if (c.visible) c.visible = false; } else if (SKYPH.hid){ for (const c of CLOUDS) c.visible = !isUnder; } SKYPH.hid = hide;
 }
 
@@ -984,7 +990,7 @@ const waterMat = SH(new THREE.ShaderMaterial({
   uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
     uTime: { value: 0 }, uDepth: { value: null }, uMap: { value: new THREE.Vector4(GRID.x0, GRID.z0, GRID.size, DMAX) },
     uShallow: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() }, uSand: { value: new THREE.Color() }, uSky: { value: new THREE.Color() },
-    uSun: { value: new THREE.Color() }, uSunDir: { value: new V3() }, uUTop: { value: new THREE.Color() }, uUDeep: { value: new THREE.Color() },
+    uSun: { value: new THREE.Color() }, uSunDir: { value: new V3() }, uUTop: { value: new THREE.Color() }, uUDeep: { value: new THREE.Color() }, uNight: { value: 0 },
   }]),
   vertexShader: `varying vec3 vW;
     #include <fog_pars_vertex>
@@ -992,7 +998,7 @@ const waterMat = SH(new THREE.ShaderMaterial({
       #include <fog_vertex>
     }`,
   fragmentShader: `uniform float uTime; uniform sampler2D uDepth; uniform vec4 uMap;
-    uniform vec3 uShallow, uDeep, uSand, uSky, uSun, uSunDir, uUTop, uUDeep; varying vec3 vW;
+    uniform vec3 uShallow, uDeep, uSand, uSky, uSun, uSunDir, uUTop, uUDeep; uniform float uNight; varying vec3 vW;
     #include <common>
     #include <fog_pars_fragment>
     vec3 waveN(vec2 p, float t){ vec2 g = vec2(0.0);
@@ -1014,7 +1020,8 @@ const waterMat = SH(new THREE.ShaderMaterial({
         vec3 Rf = reflect(-normalize(uSunDir), n);
         col += uSun * pow(max(dot(Rf, V), 0.0), 220.0) * 1.8;
         float foam = smoothstep(0.2, 0.0, d) * (0.55 + 0.45 * sin(uTime * 2.0 + vW.x * 1.3 + vW.z * 0.7));
-        col = mix(col, vec3(1.0), foam * 0.75);
+        col = mix(col, mix(vec3(1.0), vec3(0.3, 0.95, 1.0) * 1.8, uNight), foam * 0.75);
+        if (uNight > 0.001){ float tw = pow(max(0.0, sin(vW.x * 3.1 + uTime * 1.7) * sin(vW.z * 2.7 - uTime * 1.3) * sin(vW.x * 0.7 - vW.z * 0.9 + uTime * 0.6)), 14.0); col += uNight * vec3(0.15, 0.75, 1.0) * tw * 1.2; }
         float a = mix(0.4, 0.92, smoothstep(0.0, 4.2, d)); a = max(a, fres * 0.92); a = max(a, foam * 0.85);
         gl_FragColor = vec4(col, a);
       } else {
@@ -1229,7 +1236,7 @@ function benchSeat(x, z, y, yaw, exit){ const b = mesh(new THREE.BoxGeometry(0.5
 const waveMat = SH(new THREE.ShaderMaterial({
   uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
     uTime: { value: 0 }, uW: { value: [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)] }, uLane: { value: new THREE.Vector2(0, 1) },
-    uShallow: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() }, uSky: { value: new THREE.Color() }, uSun: { value: new THREE.Color() }, uSunDir: { value: new V3() },
+    uShallow: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() }, uSky: { value: new THREE.Color() }, uSun: { value: new THREE.Color() }, uSunDir: { value: new V3() }, uNight: { value: 0 },
   }]),
   vertexShader: `uniform vec4 uW[4]; uniform vec2 uLane; varying vec3 vW; varying float vH; varying float vAmp; varying float vFoam; varying vec3 vN;
     #include <fog_pars_vertex>
@@ -1243,7 +1250,7 @@ const waveMat = SH(new THREE.ShaderMaterial({
       vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;
       #include <fog_vertex>
     }`,
-  fragmentShader: `uniform float uTime; uniform vec3 uShallow, uDeep, uSky, uSun, uSunDir; varying vec3 vW; varying float vH; varying float vAmp; varying float vFoam; varying vec3 vN;
+  fragmentShader: `uniform float uTime, uNight; uniform vec3 uShallow, uDeep, uSky, uSun, uSunDir; varying vec3 vW; varying float vH; varying float vAmp; varying float vFoam; varying vec3 vN;
     #include <common>
     #include <fog_pars_fragment>
     float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -1255,7 +1262,7 @@ const waveMat = SH(new THREE.ShaderMaterial({
       float foam = smoothstep(0.8, 0.98, hr) * (0.55 + 0.45 * nz) + vFoam * smoothstep(0.25, 0.85, hr) * (0.5 + 0.5 * nz);
       float fres = pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 4.0); col = mix(col, uSky, fres * 0.5);
       col += uSun * pow(max(dot(reflect(-normalize(uSunDir), n), V), 0.0), 120.0) * 1.2;
-      col = mix(col, vec3(1.0), clamp(foam, 0.0, 1.0) * 0.9);
+      col = mix(col, mix(vec3(1.0), vec3(0.3, 0.95, 1.0) * 1.9, uNight), clamp(foam, 0.0, 1.0) * 0.9);
       gl_FragColor = vec4(col, smoothstep(0.015, 0.13, vH) * 0.94);
       #include <colorspace_fragment>
       #include <fog_fragment>
@@ -3827,7 +3834,7 @@ function updateTOD(dt){
   sun.position.copy(cur.sunDir).multiplyScalar(100); U.caus.value = cur.caus;
   const w = waterMat.uniforms; w.uShallow.value.copy(cur.shallow); w.uDeep.value.copy(cur.deep); w.uSand.value.copy(cur.sandT); w.uSky.value.copy(cur.skyHor); w.uSun.value.copy(cur.sunC); w.uSunDir.value.copy(cur.sunDir); w.uUTop.value.copy(cur.underTop); w.uUDeep.value.copy(cur.underDeep); w.uTime.value = time;
   farMat.color.copy(cur.far); farMat2.color.copy(cur.far).lerp(cur.skyHor, 0.45);
-  const wv = waveMat.uniforms; wv.uShallow.value.copy(cur.shallow); wv.uDeep.value.copy(cur.deep); wv.uSky.value.copy(cur.skyHor); wv.uSun.value.copy(cur.sunC); wv.uSunDir.value.copy(cur.sunDir);
+  w.uNight.value = NIGHT.k; const wv = waveMat.uniforms; wv.uNight.value = NIGHT.k; wv.uShallow.value.copy(cur.shallow); wv.uDeep.value.copy(cur.deep); wv.uSky.value.copy(cur.skyHor); wv.uSun.value.copy(cur.sunC); wv.uSunDir.value.copy(cur.sunDir);
 }
 
 /* ============================== 소리 (직접 합성) ============================== */
@@ -5292,7 +5299,7 @@ $('#bFart').onclick = () => fart();
 $('#bFp').onclick = () => setFP(!CAM.fp); $('#bView').onclick = () => setFP(!CAM.fp);
 $('#bGear').onclick = () => openGear(!gearOpen);
 $('#bDex').onclick = () => openDex(!dexOpen); $('#bHelp').onclick = () => openHelp(!helpOpen);
-$('#bTod').onclick = () => setTOD(todName === 'day' ? 'sunset' : 'day'); $('#mTod').onclick = () => setTOD(todName === 'day' ? 'sunset' : 'day');
+$('#bTod').onclick = () => { setTOD(todNext()); NIGHT.manual = true; }; $('#mTod').onclick = () => { setTOD(todNext()); NIGHT.manual = true; };
 $('#bSnd').onclick = () => { AudioSys.init(); AudioSys.toggle(); };
 $('#bSpot').onclick = () => openSpots(!spotsOpen); $('#spModeMap').onclick = () => setSpMode('map'); $('#spModeList').onclick = () => setSpMode('list'); $('#spClose').onclick = () => openSpots(false); $('#spotcard').onclick = () => openSpots(true);
 $('#act').onclick = () => interact();
@@ -8581,10 +8588,11 @@ function showUI(){
     if (vis){ const t = ph.on ? `고래 쇼 하는 중! 보러 가기 · ${mmss(ph.left)}` : `저녁 7시 고래 쇼 · ${mmss(ph.until)} 뒤`; if (chip.textContent !== t) chip.textContent = t;
       const yb = $('#ybChip'), tb = $('#topbar'), base = TOUCH ? 0 : Math.max(0, (tb?.getBoundingClientRect().bottom || 0) + 10 - 76); chip.style.marginTop = (base + (yb && !yb.classList.contains('hidden') ? 46 : 0)) + 'px'; } }
   const n = $('#sNote'); if (!n) return;
-  const lines = []; if (YB_EVENT && WORLD === 'sea') lines.push(['evt', '야비지 요트 타러 가기']); if (INV) lines.push(['inv', `${INV.from ? INV.from + ' 님이' : '친구가'} 같이 수영하자고 불렀어요! 시작하면 바로 옆으로 가요`]);
+  const lines = []; if (YB_EVENT && WORLD === 'sea') lines.push(['evt', '야비지 요트 타러 가기']); if (WORLD === 'sea') lines.push(['night', '밤바다 야광 스노클링']); if (INV) lines.push(['inv', `${INV.from ? INV.from + ' 님이' : '친구가'} 같이 수영하자고 불렀어요! 시작하면 바로 옆으로 가요`]);
   lines.push(['show', ph.on ? '지금 저녁 7시 고래 쇼 하는 중! 들어가서 위쪽 알림을 눌러요' : ph.until <= 3 * 3600e3 ? `오늘 저녁 7시 고래 쇼 · ${hmText(ph.until)} 뒤` : '매일 저녁 7시, 엄마 · 아기 혹등고래 쇼가 열려요']);
   const key = lines.map(l => l[1]).join('|') + (ph.on ? 1 : 0); if (key === SHOW.key) return; SHOW.key = key; n.innerHTML = '';
-  for (const [k, t] of lines){ if (k === 'evt'){ const b = el('button', 'evt'); b.type = 'button'; b.id = 'sEvt'; b.innerHTML = `<em>이벤트</em><span>${t}</span><i>›</i>`; b.onclick = sEvtGo; n.appendChild(b); continue; } const p = el('p', k + (k === 'show' && ph.on ? ' on' : ''), t); n.appendChild(p); } n.classList.remove('hidden');
+  for (const [k, t] of lines){ if (k === 'evt'){ const b = el('button', 'evt'); b.type = 'button'; b.id = 'sEvt'; b.innerHTML = `<em>이벤트</em><span>${t}</span><i>›</i>`; b.onclick = sEvtGo; n.appendChild(b); continue; }
+    if (k === 'night'){ const b = el('button', 'evt nt'); b.type = 'button'; b.id = 'sNight'; b.innerHTML = `<em>NEW</em><span>🌙 ${t}</span><i>›</i>`; b.onclick = nightGo; n.appendChild(b); continue; } const p = el('p', k + (k === 'show' && ph.on ? ' on' : ''), t); n.appendChild(p); } n.classList.remove('hidden');
 }
 
 /* ---------- 도감 보상: 모든 바다 도감 종 수 → 진주 + 칭호 ---------- */
@@ -8693,6 +8701,7 @@ function q3Mark(i){ if (Q3.s[i] || Q3.done || Q3.off) return; Q3.s[i] = true; co
 body.touch #bDown.q3p{animation:q3p .8s ease-in-out infinite alternate}@keyframes q3p{from{box-shadow:inset 0 0 0 5px var(--hallabong),0 0 0 0 rgba(255,210,58,.95)}to{box-shadow:inset 0 0 0 5px var(--hallabong),0 0 0 12px rgba(255,210,58,0)}}
 body.clean #q3,body.skyw #q3{visibility:hidden!important}
 #sNote .evt{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:12px;padding:8px 11px;background:linear-gradient(90deg,#14284a,#1f5d9e);color:#fff;font:inherit;font-family:var(--display);font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 0 0 1.5px rgba(255,210,58,.75);cursor:pointer;text-align:left;text-shadow:none}
+#sNote .evt.nt{margin-top:6px;background:linear-gradient(90deg,#060f2e,#203a8a);box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 0 0 1.5px rgba(95,233,255,.75)}
 #sNote .evt em{font-style:normal;font-size:11.5px;background:#ff8a2a;border-radius:999px;padding:2px 8px 3px;white-space:nowrap}#sNote .evt span{flex:1}#sNote .evt i{font-style:normal;opacity:.9;font-size:18px;line-height:1}
 #sNote .evt:active{transform:translateY(1px)}`; document.head.appendChild(st); })();
 function q3Build(){
@@ -8740,6 +8749,79 @@ function q3Tick(dt){
 /* 시작 화면 '지금 이벤트' 바로가기: 시작하자마자 준비물 챙겨서 야비지 요트로. 투어가 끝나면 미야코 해변(요시노)으로 돌아온다 */
 function sEvtGo(){ if (WORLD !== 'sea' || switching || started) return; EVT_GO = true; track('event_btn'); startWithNick(false); if (!started){ EVT_GO = false; return; }
   setTimeout(() => { if (SPOT?.tour) return; ybPack(); ybDepart(true); YB.origin = 'yoshino'; }, 350); }
+
+
+/* ============================== 밤바다 야광 스노클링 ==============================
+   시간대에 '밤'을 더했다(낮 → 노을 → 밤바다). 밤에는 헤엄친 자리 · 요트가 지나간 자리에 푸른 야광 플랑크톤이 번지고,
+   파도 거품이 파랗게 빛나며, 빛나는 해파리가 둥실 떠다닌다. 저녁 7시~새벽 6시에 들어오면 처음엔 밤바다로 시작한다(버튼으로 바꿀 수 있음). */
+const NIGHT = { k: 0, manual: false, autoDone: false, told: false, tracked: false, lx: 0, lz: 0, lm: '', acc: 0, jel: [], cloudMat: null, cC: null, cE: null };
+const GLOW_N = 1000, gPos = new Float32Array(GLOW_N * 3), gA = new Float32Array(GLOW_N), gS = new Float32Array(GLOW_N), gH = new Float32Array(GLOW_N), gV = new Float32Array(GLOW_N * 3), gL = new Float32Array(GLOW_N), gM = new Float32Array(GLOW_N);
+let gI = 0;
+const glowGeo = new THREE.BufferGeometry();
+glowGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3)); glowGeo.setAttribute('aA', new THREE.BufferAttribute(gA, 1)); glowGeo.setAttribute('aS', new THREE.BufferAttribute(gS, 1)); glowGeo.setAttribute('aH', new THREE.BufferAttribute(gH, 1));
+const glowMat = new THREE.ShaderMaterial({ uniforms: { uPR: { value: 1 } },
+  vertexShader: `uniform float uPR; attribute float aA, aS, aH; varying float vA, vH; void main(){ vA = aA; vH = aH; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aS * uPR * 230.0 / max(0.4, -mv.z); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying float vA, vH; void main(){ float d = length(gl_PointCoord - 0.5); float g = smoothstep(0.5, 0.0, d); g *= g; vec3 c = mix(vec3(0.22, 0.82, 1.0), vec3(0.35, 1.0, 0.78), vH); gl_FragColor = vec4(c * g * vA * 2.3, g * vA); }`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+const glowPts = new THREE.Points(glowGeo, glowMat); glowPts.frustumCulled = false; glowPts.renderOrder = 4; scene.add(glowPts);
+/* y가 수면 근처(-0.45 위)면 수면 바로 위(0.02~0.07)에 띄운다: 물 표면이 깊이를 써서, 물속 반짝임은 물 위에서 보이지 않기 때문 */
+const gSf = new Uint8Array(GLOW_N);
+function glowSpawn(x, y, z, n, sp, vx = 0, vz = 0){ const surf = y > -0.45; for (let k = 0; k < n; k++){ const i = gI; gI = (gI + 1) % GLOW_N;
+  gPos[i * 3] = x + R(-sp, sp); gPos[i * 3 + 1] = surf ? R(0.02, 0.07) : Math.min(-0.15, y + R(-sp * 0.6, sp * 0.4)); gPos[i * 3 + 2] = z + R(-sp, sp); gSf[i] = surf ? 1 : 0;
+  gV[i * 3] = vx + R(-0.18, 0.18); gV[i * 3 + 1] = surf ? 0 : R(-0.05, 0.08); gV[i * 3 + 2] = vz + R(-0.18, 0.18);
+  gM[i] = gL[i] = R(1.5, 3.2); gS[i] = R(0.07, 0.19); gH[i] = Math.random(); } }
+const JBELL = new THREE.SphereGeometry(0.32, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55);
+function jellyMake(){ const col = pickOne(['#ff7ad9', '#6fd6ff', '#b48cff', '#7affc8']), g = new THREE.Group();
+  const am = o => new THREE.MeshBasicMaterial(Object.assign({ color: col, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }, o));
+  const bell = new THREE.Mesh(JBELL, am({ opacity: 0.42, side: THREE.DoubleSide })); g.add(bell);
+  const core = new THREE.Mesh(UNIT_SPH, am({ opacity: 0.8 })); core.scale.set(0.13, 0.08, 0.13); core.position.y = 0.07; g.add(core);
+  const lm = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), tl = [];
+  for (let k = 0; k < 6; k++){ const a = k / 6 * Math.PI * 2, pts = []; for (let j = 0; j <= 6; j++) pts.push(new V3(Math.cos(a) * 0.2 * (1 - j * 0.08), -j * 0.13, Math.sin(a) * 0.2 * (1 - j * 0.08)));
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lm); g.add(ln); tl.push(ln); }
+  g.visible = false; scene.add(g); return { g, bell, core, tl, mats: [bell.material, core.material, lm], ph: R(0, 6), s: R(0.7, 1.15), x: 0, y: -1, z: 0, ok: false }; }
+function jellyPlace(J){ for (let t = 0; t < 14; t++){ const a = R(0, Math.PI * 2), r = R(5, 16), x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r, gh = groundH(x, z);
+    if (gh < -1.5){ J.x = x; J.z = z; J.y = R(Math.max(gh + 0.7, -3.2), -0.6); J.ok = true; return; } } J.ok = false; }
+function nightGo(){ if (WORLD !== 'sea' || switching || started) return; track('night_btn'); setTOD('night'); NIGHT.manual = true; startWithNick(false); }
+function nightTick(dt){
+  if (!NIGHT.autoDone){ NIGHT.autoDone = true; const h = new Date().getHours(); if ((h >= 19 || h < 6) && todName === 'day' && !NIGHT.manual) setTOD('night'); }
+  NIGHT.k = lerp(NIGHT.k, todName === 'night' ? 1 : 0, 1 - Math.exp(-dt * 1.4)); if (NIGHT.k < 0.002) NIGHT.k = 0; if (NIGHT.k > 0.998) NIGHT.k = 1;
+  const k = NIGHT.k;
+  /* 구름 · 빛줄기 · 바다 눈은 밤에 어둡게 · 푸르게 */
+  if (!NIGHT.cloudMat){ const m = CLOUDS[0]?.children[0]?.material; if (m){ NIGHT.cloudMat = m; NIGHT.cC = m.color.clone(); NIGHT.cE = m.emissive.clone(); } }
+  if (NIGHT.cloudMat){ NIGHT.cloudMat.color.copy(NIGHT.cC).lerp(JN_DARK.c, k); NIGHT.cloudMat.emissive.copy(NIGHT.cE).lerp(JN_DARK.e, k); }
+  rayMat.opacity = 0.13 * (1 - 0.85 * k);
+  snow.material.color.setRGB(1 - k * 0.45, 1 - k * 0.08, 1); snow.material.opacity = 0.55 + 0.3 * k; snow.material.size = 0.045 + 0.025 * k;
+  glowMat.uniforms.uPR.value = renderer.getPixelRatio();
+  /* 야광 플랑크톤: 나 · 친구 · 요트 · 보트가 지나간 자리 */
+  if (k > 0.25 && WORLD === 'sea'){
+    const wet = started && (P.mode === 'swim' || !!P.surf), vx = (P.x - NIGHT.lx) / Math.max(dt, 1e-3), vz = (P.z - NIGHT.lz) / Math.max(dt, 1e-3), sp = Math.hypot(vx, vz);
+    if (wet){ if (NIGHT.lm !== 'wet') glowSpawn(P.x, P.body ?? 0, P.z, 70, 0.7);
+      NIGHT.acc += dt * (sp > 0.3 ? 120 : 9) * k; const n = Math.floor(NIGHT.acc); NIGHT.acc -= n; if (n > 0 && sp < 30) glowSpawn(P.x, (P.body ?? 0) - 0.05, P.z, n, 0.42, -vx * 0.12, -vz * 0.12); }
+    NIGHT.lm = wet ? 'wet' : 'dry';
+    for (const Rm of NET.peers.values()){ if (!Rm.visible) continue; const r = Rm.rig.root.position; if (r.y > 0.25) continue; const q = Rm.gp || (Rm.gp = { x: r.x, z: r.z }), mv = Math.hypot(r.x - q.x, r.z - q.z) / Math.max(dt, 1e-3); q.x = r.x; q.z = r.z;
+      if (Math.random() < dt * (mv > 0.3 ? 40 : 4) * k) glowSpawn(r.x, r.y - 0.1, r.z, 2, 0.4); }
+    const B = YB.boat; if (B && (YB.stage === 'cruise' || YB.stage === 'back')){ const n = Math.floor(dt * 70 * k + Math.random()); for (let j = 0; j < n; j++){ const q = ybLocal(R(-1.8, 1.8), YC_STERN - R(0, 1.6)); glowSpawn(q.x, 0, q.z, 1, 0.35); } }
+    const sb = SEA.boat; if (sb?.on && sb.g){ const q = sb.g.position; if (Math.random() < dt * 30 * k) glowSpawn(q.x, 0, q.z, 2, 0.8); }
+    if (started && P.mode === 'swim' && !NIGHT.told){ NIGHT.told = true; toast('🌙 밤바다! 헤엄치면 바다가 반짝반짝 빛나요 ✨', 'found'); }
+    if (started && !NIGHT.tracked && k > 0.9){ NIGHT.tracked = true; track('night_on'); } }
+  NIGHT.lx = P.x; NIGHT.lz = P.z;
+  let any = false; const damp = Math.pow(0.94, dt * 60);
+  for (let i = 0; i < GLOW_N; i++){ if (gL[i] <= 0){ if (gA[i] !== 0){ gA[i] = 0; any = true; } continue; } any = true; gL[i] -= dt;
+    gPos[i * 3] += gV[i * 3] * dt; if (!gSf[i]) gPos[i * 3 + 1] = Math.min(-0.12, gPos[i * 3 + 1] + gV[i * 3 + 1] * dt); gPos[i * 3 + 2] += gV[i * 3 + 2] * dt; gV[i * 3] *= damp; gV[i * 3 + 2] *= damp;
+    const a = Math.max(0, gL[i] / gM[i]); gA[i] = a * a * (0.7 + 0.3 * Math.sin(time * 11 + i)) * Math.max(k, 0.0001); }
+  if (any){ glowGeo.attributes.position.needsUpdate = true; glowGeo.attributes.aA.needsUpdate = true; glowGeo.attributes.aS.needsUpdate = true; glowGeo.attributes.aH.needsUpdate = true; }
+  glowPts.visible = any;
+  /* 빛나는 해파리 */
+  if (k > 0.02 && WORLD === 'sea' && SEA.root){ if (!NIGHT.jel.length) for (let j = 0; j < 9; j++) NIGHT.jel.push(jellyMake());
+    for (const J of NIGHT.jel){ if (!J.ok || Math.hypot(J.x - P.x, J.z - P.z) > 26) jellyPlace(J);
+      J.g.visible = J.ok; if (!J.ok) continue; const pu = Math.sin(time * 2.1 + J.ph);
+      J.y = clamp(J.y + Math.sin(time * 0.5 + J.ph) * 0.004, Math.max(groundH(J.x, J.z) + 0.5, -3.4), -0.5); J.x += Math.sin(time * 0.21 + J.ph) * 0.004; J.z += Math.cos(time * 0.17 + J.ph) * 0.004;
+      J.g.position.set(J.x, J.y + pu * 0.05, J.z); J.g.scale.set(J.s * (1 - pu * 0.08), J.s * (1 + pu * 0.14), J.s * (1 - pu * 0.08));
+      J.tl.forEach((l, i) => { l.rotation.z = Math.sin(time * 1.6 + J.ph + i) * 0.18; l.rotation.x = Math.cos(time * 1.3 + J.ph + i) * 0.18; });
+      J.mats[0].opacity = 0.42 * k; J.mats[1].opacity = (0.65 + 0.25 * pu) * k; J.mats[2].opacity = 0.55 * k; } }
+  else for (const J of NIGHT.jel) J.g.visible = false;
+}
+const JN_DARK = { c: new THREE.Color('#2c3a60'), e: new THREE.Color('#141f3d') };
 
 /* ============================== 배 위 댄스 ==============================
    야비지 블루호(요트) 갑판 · 작은 보트 위에서만 춤춰요. 버튼을 또 누르면 다른 춤, 움직이면 멈춰요.
@@ -8850,7 +8932,7 @@ function seaFun(dt){
   { const tb = $('#tourBtn'), on = !!SEA.boat?.on && SEA.whales.length > 0 && !seaPanel(); tb.classList.toggle('hidden', !on); if (on){ const t = SEA.tour ? '투어 멈추기' : '고래 보러 가기'; if (tb.textContent !== t) tb.textContent = t; } }
   if (SEA.menu && (seaPanel() || !onSand() || P.sit || P.moving)) openSandMenu(false);
 }
-const SEATEST = { SEA, get Q3(){ return Q3; }, q3Mark, sEvtGo, BIGW, SMASH, LG, FW, SKYST, MARKS, STAMPS, PHOTO, SIDE, TRACK, get JN(){ jnEnsure(); return JN; }, jnDo, markHit, markCheck, photoSnap, sideOpen, sdPluck, sdHit, sdEffect, sdGeo, sdZone, sdCheek, sdFlickHit, sdPinchEnd, sdStrike, sideDraw, sideHairs, sideTick, sideTime, sdDown, sdMove, sdUp, openNote, renderNote, fwSim, fwPresence, setPeerFw(pid, fw){ const Rm = NET.peers.get(pid); if (Rm){ Rm.sea = Rm.sea || {}; Rm.sea.fw = fw; } }, fwUpdate, fwJoin, fwLeaveQueue, fwPrompt, fwPivot, fwT, get fw(){ return { on: FW.on, me: FW.me && { ...FW.me }, q: FW.q.map(e => e.kind === 'me' ? 'ME' : e.kind === 'peer' ? 'P:' + e.pid : e.names.join('+')), cab: FW.cab.map(c => c ? (c.npc ? c.npc.join('+') : c.real.join('+')) : null), staff: FW.staff.map(s => ({ name: s.rq.tag.n.textContent, vis: s.rq.rig.root.visible, x: s.x, z: s.z, bub: s.rq.tag.b.classList.contains('hidden') ? '' : s.rq.tag.b.textContent })), leave: FW.leave.length, th: FW.w?.rotation.z }; }, smashTarget, smashPrompt, doSmash, get lg(){ return LG.list.map(q => ({ x: q.rig.root.position.x, y: q.rig.root.position.y, z: q.rig.root.position.z, yaw: q.rig.root.rotation.y, name: q.tag.n.textContent, vis: q.rig.root.visible, bub: q.tag.b.classList.contains('hidden') ? '' : q.tag.b.textContent })); }, get cliffs(){ return SEA.cliffs.map(c => ({ x: c.sx, z: c.sz, h: c.top, a: c.a })); }, get sharks(){ return SEA.sharks.map(s => ({ x: s.x, z: s.z, y: s.y, st: s.st, c: s.c })); },
+const SEATEST = { SEA, get Q3(){ return Q3; }, get NIGHT(){ return NIGHT; }, setTOD, q3Mark, sEvtGo, BIGW, SMASH, LG, FW, SKYST, MARKS, STAMPS, PHOTO, SIDE, TRACK, get JN(){ jnEnsure(); return JN; }, jnDo, markHit, markCheck, photoSnap, sideOpen, sdPluck, sdHit, sdEffect, sdGeo, sdZone, sdCheek, sdFlickHit, sdPinchEnd, sdStrike, sideDraw, sideHairs, sideTick, sideTime, sdDown, sdMove, sdUp, openNote, renderNote, fwSim, fwPresence, setPeerFw(pid, fw){ const Rm = NET.peers.get(pid); if (Rm){ Rm.sea = Rm.sea || {}; Rm.sea.fw = fw; } }, fwUpdate, fwJoin, fwLeaveQueue, fwPrompt, fwPivot, fwT, get fw(){ return { on: FW.on, me: FW.me && { ...FW.me }, q: FW.q.map(e => e.kind === 'me' ? 'ME' : e.kind === 'peer' ? 'P:' + e.pid : e.names.join('+')), cab: FW.cab.map(c => c ? (c.npc ? c.npc.join('+') : c.real.join('+')) : null), staff: FW.staff.map(s => ({ name: s.rq.tag.n.textContent, vis: s.rq.rig.root.visible, x: s.x, z: s.z, bub: s.rq.tag.b.classList.contains('hidden') ? '' : s.rq.tag.b.textContent })), leave: FW.leave.length, th: FW.w?.rotation.z }; }, smashTarget, smashPrompt, doSmash, get lg(){ return LG.list.map(q => ({ x: q.rig.root.position.x, y: q.rig.root.position.y, z: q.rig.root.position.z, yaw: q.rig.root.rotation.y, name: q.tag.n.textContent, vis: q.rig.root.visible, bub: q.tag.b.classList.contains('hidden') ? '' : q.tag.b.textContent })); }, get cliffs(){ return SEA.cliffs.map(c => ({ x: c.sx, z: c.sz, h: c.top, a: c.a })); }, get sharks(){ return SEA.sharks.map(s => ({ x: s.x, z: s.z, y: s.y, st: s.st, c: s.c })); },
   get whales(){ return SEA.whales.map(a => ({ kind: a.kind, x: a.x, z: a.z, y: a.y, st: a.st })); }, boardRide, leaveRide, startTour, stopTour, startSlide, slideGo, slideCancel, structDist, get guard(){ const G0 = SLIDE.guard; return G0 && { on: G0.on, name: G0.tag.n.textContent, bub: G0.tag.b.classList.contains('hidden') ? '' : G0.tag.b.textContent, x: G0.rig.root.position.x, y: G0.rig.root.position.y, z: G0.rig.root.position.z, vis: G0.rig.root.visible }; }, get slide(){ const S0 = SEA.slide; return S0 && { x: S0.x, z: S0.z, lx: S0.lx, lz: S0.lz, len: S0.len, top: S0.top, lv: S0.lv, Lr: S0.Lr, float: S0.float, a: Math.atan2(S0.fx, S0.fz), sd: structDist(S0.x, S0.z) }; }, get slideDiag(){ return SLIDE.diag; }, timeFind(){ const t = performance.now(); findSlideSpot(); return performance.now() - t; }, get sl(){ return SEA.sl && { stage: SEA.sl.stage, d: SEA.sl.d, v: SEA.sl.v, lat: SEA.sl.lat, climb: SEA.sl.climb }; }, get yb(){ return { stage: YB.stage, idx: YB.idx, gs: YB.gs, ptT: YB.ptT, photos: YB.photos.length, warn: YB.warn, booth: YB.booth, used: ybUsed(), ready: ybReady(), card: YB.card, origin: YB.origin, guide: YB.guide && { on: YB.guide.on, x: YB.guide.x, z: YB.guide.z, name: YB.guide.tag.n.textContent, bub: YB.guide.tag.b.classList.contains('hidden') ? '' : YB.guide.tag.b.textContent }, boat: YB.boat && { x: YB.boat.x, z: YB.boat.z } }; }, ybReset(){ localStorage.removeItem('pp_yabiji_day'); YB.resv = ''; }, ybClock(ms){ YB.clockOff = ms; }, get ybSlot(){ return Object.assign(ybSlot(), { resv: YB.resv }); }, ybDiag(){ const s = SPOT.start, c = { n: 0, h: 0, ring: 0, struct: 0, poi: 0, slide: 0, ok: 0 }; for (let r = 4; r <= 18; r += 1.5) for (let a = 0; a < 28; a++){ const ang = a / 28 * Math.PI * 2, x = s.x + Math.sin(ang) * r, z = s.z + Math.cos(ang) * r, gh = groundH(x, z); c.n++; if (gh < 0.35 || gh > 4 || gh - terrainH(x, z) > 0.05 || rockAt(x, z) > 0.25){ c.h++; continue; } let bad = false; for (let k = 0; k < 8 && !bad; k++){ const qa = k * Math.PI / 4, q = groundH(x + Math.sin(qa) * 2.4, z + Math.cos(qa) * 2.4); if (Math.abs(q - gh) > 0.5 || q < 0.25 || rockAt(x + Math.sin(qa) * 2.4, z + Math.cos(qa) * 2.4) > 0.3) bad = true; } if (bad){ c.ring++; continue; } if (structDist(x, z) < 3.2){ c.struct++; continue; } if (POIS.some(p => Math.hypot(p.x - x, p.z - z) < 5) || SEATS.some(p => Math.hypot(p.x - x, p.z - z) < 3.2)){ c.poi++; continue; } if (SEA.slide && Math.hypot(SEA.slide.x - x, SEA.slide.z - z) < 8){ c.slide++; continue; } c.ok++; } return c; }, ybFree(v){ YB.free = !!v; }, ybSkip, ybHelm, ycInside, ybLocal, get YB(){ return YB; }, get yc(){ const B = YB.boat; return B && { x: B.x, z: B.z, v: B.v, boost: YB.boostT, prog: YB.prog, dol: YB.fx?.dol.filter(d => d.g.visible).length, gate: YC.gate?.top, seats: YC.seats.length }; }, ybDepart, ybSkip, ybOpenCard, ybWarp(){ const G0 = YB.guide; if (!G0) return; if (YB.stage === 'home'){ const q = ybLocal(0, YC_STERN - 1.4); G0.x = q.x; G0.z = q.z; return; } const p = YB_POINTS[YB.idx]; if (p){ G0.x = p.x + 0.5; G0.z = p.z + 0.5; } if (YB.gs === 'at') YB.ptT = Math.min(YB.ptT, YB.snapDone ? 0.2 : 13.2); }, ybPoints: YB_POINTS, ybOnBoat, ybGoHome, get trk(){ const T = SEA.trk; return T && { cur: T.cur, p: T.p, list: T.list.slice(), score: T.score }; }, trickPress(k){ const T = SEA.trk; if (!T) return false; if (!T.cur){ T.cur = k; T.p = 0; trickSend(k); } else if (!T.q) T.q = k; return true; }, get slEnd(){ return SEA.slEnd; }, get ride(){ const r = SEA.ride; return r && { kind: r.a.kind, x: r.a.x, z: r.a.z, v: r.a.v, y: r.a.y }; }, get tour(){ return SEA.tour && { arrived: SEA.tour.arrived }; }, get far(){ return FARN.body ? FARN.body.count : -1; },
   get walls(){ return SEA.walls.map(w => ({ id: w.id, n: w.pts.length, segs: w.segs.length, towers: w.towers.length, len: wallLen(w), broken: [...w.broken] })); }, get castles(){ return SEA.castles.map(c => ({ x: c.x, z: c.z, gh: c.gh, stage: c.stage, style: c.seed % 3, r: c.r, e: c.erode || 0, wet: c.wet || 0 })); }, SWASH, swashAt, swashUpdate, seaErode, seaCastles, get sw(){ return { on: SWASH.on, ok: SWASH.cols.filter(c => c.ok).length, n: SWASH.cols.length, cols: SWASH.cols.filter(c => c.ok).map(c => [c.x, Math.round(c.zw * 100) / 100]) }; }, SRV, startWall, stopWall, startCastle, seaSolidAt, seaWalls, seaSolid, slideDrive, seaSlide, slideAt,
   get boat(){ const b = SEA.boat; return b && { x: b.x, z: b.z, yaw: b.yaw, on: b.on, v: b.v }; }, tap: seaTap, startGoto, boardBoat, leaveBoat, sandChoose, openSandMenu, cliffJump: i => cliffJump(SEA.cliffs[i]), onSand, bigWaveH, shoreAt, seaScreen, seatTaken,
@@ -8863,7 +8945,7 @@ function frame(){
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05); time += dt; U.time.value = time;
   if (WORLD === 'sky' && SKYW?.active){ SKYW.frame(dt); sendPresence(dt); if (started){ lobbyTell(); updateZen(dt); } renderer.render(SKYW.scene, SKYW.camera); return; }
-  updateTOD(dt); SKYCLOUDS.rotation.y = time * 0.004; skyPhotoUpdate(dt);
+  nightTick(dt); updateTOD(dt); SKYCLOUDS.rotation.y = time * 0.004; skyPhotoUpdate(dt);
   updateSurfZone();
   if (started) updatePlayer(dt);
   seaFun(dt); fwUpdate(dt); markCheck();
