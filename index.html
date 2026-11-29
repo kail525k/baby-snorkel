@@ -696,7 +696,7 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
         <li>땅에서 <kbd>Shift</kbd>를 누르고 있으면 달려요. 휴대폰은 조이스틱을 끝까지 밀어요. 오리발을 신고 뛰면 꽈당 넘어져요!</li>
         <li>하늘 사진은 Poly Haven의 무료 공개(CC0) 사진이에요. 바다 지역마다 하늘이 달라요.</li>
         <li><kbd>X</kbd>(휴대폰은 놀기 → 물총)를 누르고 있으면 물총을 쏴요. 친구를 맞히면 친구가 깜짝 놀라요.</li>
-        <li>파다 야비지 투어(미야코지마 바다 5곳 · 파다투어와 함께): 해변의 노란 파다 숍 앞 파다 가이드(AI)에게 가면 준비물(구명조끼 · 마스크 · 스노클은 꼭)을 알려 주고, "준비물 챙기기"를 누르면 한 번에 챙겨 줘요. 지금은 <b>이벤트 기간</b>이라 시간 상관없이 올 때마다 몇 번이든 갈 수 있어요(원래는 매일 오전 9시 · 오후 2시 배, 하루 한 번). 노란 PADA 요트를 타고 일본에서 가장 큰 산호초 야비지로 가요. 가는 길과 오는 길에는 요트 안을 돌아다니며 스낵바의 라면 · 간식(무료)을 먹고, 계단 위층 자쿠지에 들어가거나 키를 잡고 전속력을 내 봐요. 돌고래 떼도 따라와요! 가는 길에 파다 가이드가 장비 착용법과 손짓 신호를 알려 주고, 도착하면 가이드를 따라 포인트 세 곳을 돌며 파다 사진 틀이 붙은 수중 · 드론 기념사진을 받아요. 실제 투어는 결과 카드의 "파다투어" 버튼에서 볼 수 있어요.</li>
+        <li>파다 야비지 투어(미야코지마 바다 5곳 · 파다투어와 함께): 실제 투어처럼 해변의 노란 파다 숍에서 접수부터 해요. 시작 화면의 "파다와 야비지 투어 가기"나 해변의 투어 버튼을 누르면 파다 숍 앞 모래사장으로 와요. 파다 가이드(AI)에게 가면 준비물(구명조끼 · 마스크 · 스노클은 꼭)을 알려 주고, "준비물 챙기기"를 누르면 한 번에 챙겨 줘요. 지금은 <b>이벤트 기간</b>이라 시간 상관없이 올 때마다 몇 번이든 갈 수 있어요(원래는 매일 오전 9시 · 오후 2시 배, 하루 한 번). 노란 PADA 요트를 타고 일본에서 가장 큰 산호초 야비지로 가요. 가는 길과 오는 길에는 요트 안을 돌아다니며 스낵바의 라면 · 간식(무료)을 먹고, 계단 위층 자쿠지에 들어가거나 키를 잡고 전속력을 내 봐요. 돌고래 떼도 따라와요! 가는 길에 파다 가이드가 장비 착용법과 손짓 신호를 알려 주고, 도착하면 가이드를 따라 포인트 세 곳을 돌며 파다 사진 틀이 붙은 수중 · 드론 기념사진을 받아요. 실제 투어는 결과 카드의 "파다투어" 버튼에서 볼 수 있어요.</li>
         <li>워터 슬라이드: 사다리 앞에서 타고 꼭대기에서 출발! 끝에서 날아가는 동안 <kbd>W</kbd> 앞구르기 · <kbd>S</kbd> 뒤구르기 · <kbd>A</kbd><kbd>D</kbd> 옆돌기 · <kbd>Space</kbd> 빙글 스핀(휴대폰은 조이스틱을 툭, 위로 버튼). 물에 닿기 전에 다 돌면 깔끔한 입수 점수예요.</li>
         <li>모래 놀이: 마른 모래 위에서 모래성 · 만리장성 쌓기 · 눕기 · 모래찜질. 모래성과 만리장성은 단단해서 못 지나가요. 점프로 넘거나, 가까이 가서 <kbd>E</kbd>(휴대폰은 주황 버튼) "쿵!"으로 와르르 부숴요. 만리장성은 쿵! 할 때마다 한 칸씩 무너져요. 한 칸 구멍은 좁아서 못 지나가고, 이웃한 두 칸을 부숴야 길이 나요. 친구 것을 부수면 친구 화면에서도 무너지고 친구에게 알려 줘요.</li>
         <li>파도: 몇 초마다 물가로 파도가 밀려왔다 빠지고, 지나간 모래는 잠깐 젖은 색이 돼요. 물가에 지은 모래성 · 만리장성은 파도가 닿을 때마다 아래부터 조금씩 깎이고(큰 파도면 스르르 한 번에), 다 깎이면 낮은 모래 더미만 남아요. 물에서 조금 떨어진 곳에 지으면 안전해요. 파도는 서버 시계로 움직여서 친구들도 같은 파도를 봐요.</li>
@@ -8001,7 +8001,7 @@ function ybPack(only){ const set = {}, got = [];
   if (Object.keys(set).length) applyGear(set); else attachCup(P.cup);
   AudioSys.blip(700, 1180, 0.12, 'sine', 0.07);
   const all = ybMissing().length === 0;
-  ybSay(all ? '준비물 다 챙겼어요!\n이제 야비지로 출발해요' : `${got.join(' · ')} 챙겼어요!`, 'packed', 6);
+  ybSay(all ? (YB_EVENT ? '접수 끝! 장비 다 받았어요 💛\n이제 파다 요트로 출발해요' : '준비물 다 챙겼어요!\n이제 야비지로 출발해요') : `${got.join(' · ')} 챙겼어요!`, 'packed', 6);
   toast(`가이드가 챙겨 줬어요: ${got.join(' · ')}`, 'found'); YB.listSig = ''; ybRenderCard(); return true; }
 const ybReady = () => YB_ITEMS.every(i => !i.need || i.ok());
 const YB_NPC_SAY = [YB_EVENT ? '지금 이벤트라 야비지 배가 언제든 떠난대!' : '오전 9시랑 오후 2시에 야비지 배가 떠난대!', '오늘 야비지 투어 가 봤어?', '야비지는 일본에서 제일 큰 산호초래!', '해변 노란 파다 숍에 가이드가 있대!', '파다 가이드가 물속 사진이랑 드론 사진도 찍어 준대~', '야비지에서 바다거북 보면 완전 운 좋은 거래!', '파다 요트에서 음료랑 간식도 준대!', '수영 잘 못해도 구명조끼 입고 가이드 따라가면 된대!'];
@@ -8240,8 +8240,8 @@ function ybOpenCard(on){
   const c = $('#ybCard'); YB.card = on; c.classList.toggle('hidden', !on); if (!on) return;
   if (!ybUsed()) YB.prep = true; ybRenderCard(); AudioSys.blip(560, 840, 0.1, 'sine', 0.06);
   if (ybUsed()) ybSay('오늘 야비지 투어는 다녀왔어요!\n내일 또 만나요', 'used');
-  else if (!ybReady()) ybSay(YB_EVENT ? '준비물부터 챙겨요!\n아래 버튼을 누르면 제가 챙겨 드려요' : `준비물부터 챙겨요!\n${ybMissing().find(i => i.need).tip}`, 'prep');
-  else if (YB_EVENT) ybSay('준비 끝! 이벤트 기간이라\n지금 바로 출발할 수 있어요', 'ready');
+  else if (!ybReady()) ybSay(YB_EVENT ? '파다 숍에 오신 걸 환영해요 💛\n접수하고 장비부터 받아요!' : `준비물부터 챙겨요!\n${ybMissing().find(i => i.need).tip}`, 'prep');
+  else if (YB_EVENT) ybSay('접수 끝! 장비도 다 챙겼어요.\n파다 요트 타러 가요 🚤', 'ready');
   else { const sl = ybSlot(); ybSay(sl.open ? `${sl.s.name} 배가 기다리고 있어요!\n출발 버튼을 누르면 바로 타요` : `배는 ${sl.s.name}에 떠나요.\n예약하면 시간 맞춰 태워 줄게요`, 'ready'); }
 }
 function ybRenderCard(){
@@ -8255,11 +8255,11 @@ function ybRenderCard(){
   const sl = ybSlot(), resv = YB.resv && YB.resv === sl.key, ready = ybReady(), later = $('#ybLater');
   const tm = $('#ybTime'); tm.innerHTML = '';
   if (YB_EVENT){
-    $('#ybSub').textContent = `이벤트 중 · 언제든 몇 번이든 · 준비물 ${got}/${YB_ITEMS.length}`; tm.classList.add('open', 'ev');
+    $('#ybSub').textContent = `파다 숍 접수 · 언제든 몇 번이든 · 장비 ${got}/${YB_ITEMS.length}`; tm.classList.add('open', 'ev');
     tm.appendChild(el('b', '', '파다와 함께 · 게임 속 배는 언제든 출발')); tm.appendChild(el('span', '', '실제 파다 야비지 투어는 오전 7:40 · 오후 12:45에 떠나요(약 4시간 30분, 바다 · 날씨에 따라 바뀔 수 있어요). 게임에서는 올 때마다 바로 타요.'));
-    $('#ybLead').textContent = ready ? '준비 끝! 파다 요트를 타고 야비지로 가요. 가는 동안 파다 가이드가 장비 착용법을 알려 주고, 요트 안을 돌아다니며 간식도 먹어요. 도착하면 산호 포인트 세 곳을 돌며 수중 · 드론 사진을 찍어 드려요.' : '일본에서 가장 큰 산호초, 야비지로 가요! 구명조끼와 마스크 · 스노클은 꼭 있어야 해요. "준비물 챙기기"를 누르면 제가 한 번에 챙겨 드려요.';
-    const go = $('#ybGo'); go.disabled = false; go.textContent = ready ? '출발!' : '챙기고 바로 출발!';
-    later.textContent = ybMissing().length ? '준비물 챙기기' : '나중에 갈게요'; later.classList.toggle('pk', !!ybMissing().length); return; }
+    $('#ybLead').textContent = ready ? '접수 끝! 장비도 다 받았어요. 이제 파다 요트를 타고 야비지로 가요. 가는 동안 파다 가이드가 장비 쓰는 법을 알려 주고, 요트 안을 돌아다니며 간식도 먹어요. 도착하면 산호 포인트 세 곳을 돌며 수중 · 드론 사진을 찍어 드려요.' : '파다 숍에 오신 걸 환영해요! 여기서 접수하고 장비를 받아 가요. 구명조끼와 마스크 · 스노클은 꼭 있어야 해요. "장비 받기"를 누르면 파다 가이드가 한 번에 챙겨 드려요.';
+    const go = $('#ybGo'); go.disabled = false; go.textContent = ready ? '파다 요트 타러 출발!' : '장비 받고 바로 출발!';
+    later.textContent = ybMissing().length ? '장비 받기' : '나중에 갈게요'; later.classList.toggle('pk', !!ybMissing().length); return; }
   later.textContent = '준비하러 가기'; later.classList.remove('pk'); tm.classList.remove('ev');
   $('#ybSub').textContent = used ? '오늘은 다녀왔어요 · 내일 또 열려요' : `하루 한 번 · 준비물 ${got}/${YB_ITEMS.length}`;
   tm.classList.toggle('open', sl.open && !used);
@@ -8267,6 +8267,16 @@ function ybRenderCard(){
   $('#ybLead').textContent = used ? '오늘 투어는 끝났어요. 야비지는 하루에 한 번만 갈 수 있어요. 내일 또 만나요!' : ready ? (sl.open ? '준비 끝! 출발하면 바로 배를 타고 야비지로 가요. 배에서 안전 브리핑을 듣고, 가이드를 따라 산호 포인트 세 곳을 돌아요. 포인트마다 물속 사진 · 드론 사진을 찍어 드려요.' : `준비 끝! 배는 ${sl.s.name}에 떠나요. 예약해 두면 그 시간에 이 바다에 있을 때 바로 태워 줄게요.`) : '일본에서 가장 큰 산호초, 야비지로 가요! 배는 매일 오전 9시와 오후 2시에 떠나요. 구명조끼와 마스크·스노클은 꼭 챙겨야 탈 수 있어요.';
   const go = $('#ybGo'); go.disabled = used || !ready || (!sl.open && resv); go.textContent = used ? '내일 또 만나요' : !ready ? '준비물을 챙겨요' : sl.open ? '출발!' : resv ? `${sl.s.name} 배 예약했어요` : `${sl.tomorrow ? '내일 ' : ''}${sl.s.name} 배 예약하기`;
 }
+/* 파다 숍 접수: 해변의 노란 파다 숍 앞(가이드 앞 모래사장)으로 와서 접수 카드를 연다. 장비를 받고 출발하면 파다 요트로 */
+function ybCheckIn(from){ const bt = YB.booth;
+  if (!bt || !SPOT || SPOT.tour || SPOT.mr !== 'miyako' || WORLD !== 'sea') return false;
+  if (Math.hypot(P.x - bt.gx, P.z - bt.gz) > 6){
+    if (P.sit) standUp(); if (SEA.boat?.on) leaveBoat(true); P.surf = null;
+    const x = bt.gx + 0.15, z = bt.gz + 2.4; P.x = x; P.z = z; P.mode = 'land'; P.feet = groundH(x, z); P.vy = 0; P.grounded = true; P.bed = false;
+    P.yaw = Math.atan2(bt.gx - x, bt.gz - z); CAM.yaw = P.yaw; camera.position.set(P.x - Math.sin(P.yaw) * 5, P.feet + 3, P.z - Math.cos(P.yaw) * 5); }
+  YB.greetT = time + 30; ybOpenCard(true); track('pada_checkin');
+  if (from === 'start') toast('파다 숍에 왔어요! 접수하고 장비를 받으면 파다 요트로 출발해요', 'found');
+  return true; }
 function ybGoBtn(){ if (YB_EVENT){ if (!ybReady()) ybPack(); if (ybReady()) ybDepart(); return; }
   const sl = ybSlot(); if (ybUsed() || !ybReady()) return; if (sl.open){ ybDepart(); return; } YB.resv = sl.key; ybRenderCard(); ybSay(`${sl.s.name} 배 예약 완료!\n시간이 되면 이 바다에서 바로 태워 줄게요`, 'resv', 7); toast(`${sl.tomorrow ? '내일 ' : ''}${sl.s.name} 야비지 배를 예약했어요 · ${ybWait(sl.wait)} 남았어요`, 'found'); }
 function ybDepart(force){
@@ -8383,7 +8393,7 @@ function ybUpdate(dt){
   } else if (YB.booth && G0?.on){
     const B0 = YB.booth, d = Math.hypot(P.x - B0.gx, P.z - B0.gz);
     G0.x = B0.gx; G0.z = B0.gz; G0.y = B0.gh + 0.4; G0.st = 'idle'; G0.yaw = lerpAngle(G0.yaw, d < 14 ? Math.atan2(P.x - G0.x, P.z - G0.z) : 0, 1 - Math.exp(-dt * 4));
-    if (YB.poi) YB.poi.label = YB_EVENT ? '야비지 투어 접수 (이벤트 · 언제든)' : ybUsed() ? '야비지 투어 · 오늘은 다녀왔어요' : '야비지 투어 접수';
+    if (YB.poi) YB.poi.label = YB_EVENT ? '파다 숍 접수 · 야비지 투어' : ybUsed() ? '야비지 투어 · 오늘은 다녀왔어요' : '파다 숍 접수 · 야비지 투어';
     if (started && d < 9 && time > YB.greetT){ YB.greetT = time + 40; { const sl = ybSlot(); ybSay(YB_EVENT ? '안녕하세요! 파다 가이드예요 💛\n노란 파다 요트가 언제든 출발해요. 같이 갈래요?' : ybUsed() ? '오늘도 와 줬네요!\n야비지는 내일 또 가요' : sl.open ? `안녕하세요! 파다 가이드예요 💛\n지금 ${sl.s.name} 배가 떠나요. 같이 갈래요?` : `안녕하세요! 파다 가이드예요 💛\n배는 ${sl.tomorrow ? '내일 ' : ''}${sl.s.name}에 떠나요. 미리 준비해요!`, 'hi', 7); } }
     if (started && !ybUsed() && time > 25){ YB.friendT -= dt;
       if (YB.friendT <= 0){ YB.friendT = YB.prep ? 15 : 45; const miss = ybMissing(), n = NPC.list.filter(q => q.rig && q.d < 24).sort((a, b) => a.d - b.d)[0];
@@ -8395,7 +8405,7 @@ function ybUpdate(dt){
   chip.classList.toggle('hidden', !showChip);
   if (SPOT.tour){ const sk = started && !seaPanel() && ((YB.stage === 'cruise' && YB.t > 3) || YB.stage === 'back'); chip.classList.toggle('hidden', !sk); if (sk){ const t = YB.stage === 'cruise' ? '빨리 도착하기 ›' : '빨리 돌아가기 ›'; if (chip.textContent !== t) chip.textContent = t; chip.classList.remove('ok'); } }
   if (showChip){ const miss = ybMissing(), need = miss.find(i => i.need), sl = ybSlot(), resv = YB.resv && YB.resv === sl.key;
-    const t = YB_EVENT ? (need ? (TOUCH ? `파다 야비지 · 준비물 챙기기 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length}` : `파다 야비지 투어 · 누르면 준비물 챙기기 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length}`) : (TOUCH ? '파다 야비지 · 바로 출발!' : '파다 야비지 투어 · 누르면 바로 출발!')) : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
+    const t = YB_EVENT ? (TOUCH ? '파다 야비지 · 숍에서 접수하기 ›' : '파다 야비지 투어 · 누르면 파다 숍에서 접수해요 ›') : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
     if (chip.textContent !== t) chip.textContent = t; chip.classList.toggle('ok', !need && sl.open); }
   /* 예약한 배 시간이 되면: 미야코 바다에 있고 준비가 끝났으면 바로 태운다 */
   if (YB.resv && !SPOT.tour && started && !ybUsed()){ const sl = ybSlot();
@@ -8458,7 +8468,7 @@ body.clean #ybChip{visibility:hidden}
   card.innerHTML = '<header><h2><span class="pdb">PADA</span> 야비지 투어<small id="ybSub"></small></h2><button class="x" id="ybClose" type="button">닫기</button></header><div class="ybb"><p id="ybLead"></p><p id="ybTime"></p><div id="ybList"></div><p class="safe">실제 야비지는 꼭 투어 보트와 가이드와 함께, 구명조끼를 입고 가요. 파다 투어는 마스크 · 오리발 · 구명조끼(11~4월엔 웻슈트까지)를 빌려주고, 수영복과 멀미약은 직접 챙겨요. 날씨와 파도가 나쁘면 당일에 취소될 수 있어요.</p><button class="pdl" id="ybPada" type="button"><b>실제 파다 야비지 투어 보러 가기 ↗</b><small>한국어 가이드 · 수중 &amp; 드론 촬영 · 샤워실 · 보트 간식</small></button></div><div class="gfoot"><button class="btn" id="ybLater" type="button">준비하러 가기</button><button class="btn primary" id="ybGo" type="button">출발!</button></div>';
   document.body.appendChild(card);
   card.querySelector('#ybClose').onclick = () => ybOpenCard(false); card.querySelector('#ybPada').onclick = () => padaOpen('card'); card.querySelector('#ybLater').onclick = () => { if (YB_EVENT && ybMissing().length){ ybPack(); return; } ybOpenCard(false); if (!ybUsed() && !ybReady()) toast('준비물을 챙기면 위쪽 파란 알림이 초록색으로 바뀌어요'); }; card.querySelector('#ybGo').onclick = () => ybGoBtn();
-  const chip = document.createElement('button'); chip.id = 'ybChip'; chip.type = 'button'; chip.className = 'hidden'; document.body.appendChild(chip); chip.onclick = () => { if (SPOT?.tour){ ybSkip(); return; } if (YB_EVENT){ if (!ybReady()){ ybPack(); return; } if (switching || seaPanel() || SEA.sl || P.surf){ toast('하던 놀이를 마치고 다시 눌러 주세요'); return; } toast('야비지 배가 떠나요! 출발~', 'found'); ybDepart(); return; } if (YB.booth && Math.hypot(P.x - YB.booth.x, P.z - YB.booth.z) < 12) ybOpenCard(true); else { const m = ybMissing().find(i => i.need); toast(m ? m.tip : '준비 끝! 해변의 노란 파다 숍 가이드에게 가요'); } };
+  const chip = document.createElement('button'); chip.id = 'ybChip'; chip.type = 'button'; chip.className = 'hidden'; document.body.appendChild(chip); chip.onclick = () => { if (SPOT?.tour){ ybSkip(); return; } if (YB_EVENT){ if (switching || seaPanel() || SEA.sl || P.surf){ toast('하던 놀이를 마치고 다시 눌러 주세요'); return; } const far = YB.booth && Math.hypot(P.x - YB.booth.gx, P.z - YB.booth.gz) > 6; if (ybCheckIn('chip') && far) toast('노란 파다 숍에 왔어요! 접수하고 장비를 받아요', 'found'); return; } if (YB.booth && Math.hypot(P.x - YB.booth.x, P.z - YB.booth.z) < 12) ybOpenCard(true); else { const m = ybMissing().find(i => i.need); toast(m ? m.tip : '준비 끝! 해변의 노란 파다 숍 가이드에게 가요'); } };
   const res = document.createElement('section'); res.id = 'ybRes'; res.className = 'sheet hidden'; res.setAttribute('aria-label', '야비지 투어 결과');
   res.innerHTML = '<header><h2><span class="pdb">PADA</span> <span id="ybRT">야비지 투어 완주!</span><small id="ybRS"></small></h2></header><div class="ybb"><div id="ybPh"></div><div class="ybg"><div><small>포인트</small><b id="ybR1"></b></div><div><small>만난 바다 친구</small><b id="ybR2"></b></div><div><small>산호 지킴이</small><b id="ybR3"></b></div></div><p id="ybRP"></p><p class="safe">기념사진은 파다 가이드가 물속과 드론으로 찍어 줬어요. 실제 파다 투어에서도 수중 · 드론 사진을 찍어 주고, 돌아오면 샤워실에서 씻어요 🚿</p><button class="pdl" id="ybPada2" type="button"><b>진짜 야비지도 가 보고 싶다면 · 파다투어 ↗</b><small>미야코지마 야비지 스노클링 보트투어</small></button></div><div class="gfoot"><button class="btn primary" id="ybHome" type="button">미야코 바다로 돌아가기</button></div>';
   document.body.appendChild(res); res.querySelector('#ybHome').onclick = () => ybGoHome(); res.querySelector('#ybPada2').onclick = () => padaOpen('result');
@@ -8775,9 +8785,13 @@ function q3Tick(dt){
   w.querySelector('.q3t').textContent = title; w.querySelector('.q3s').textContent = sub; w.querySelector('.q3go').classList.toggle('hidden', cur !== 2);
   w.querySelectorAll('.q3d i').forEach((e, i) => { e.className = Q3.s[i] ? 'ok' : i === cur ? 'cur' : ''; });
 }
-/* 시작 화면 '지금 이벤트' 바로가기: 시작하자마자 준비물 챙겨서 야비지 요트로. 투어가 끝나면 미야코 해변(요시노)으로 돌아온다 */
-function sEvtGo(){ if (WORLD !== 'sea' || switching || started) return; EVT_GO = true; track('event_btn'); startWithNick(false); if (!started){ EVT_GO = false; return; }
-  setTimeout(() => { if (SPOT?.tour) return; ybPack(); ybDepart(true); YB.origin = 'yoshino'; }, 350); }
+/* 시작 화면 '파다와 야비지 투어 가기': 실제 투어처럼 먼저 미야코 해변의 노란 파다 숍 앞 모래사장에서 시작해 접수(장비 받기)부터 한다.
+   고른 바다가 미야코가 아니면 요시노 해안으로 옮긴 뒤 시작. 출발은 접수 카드에서, 투어가 끝나면 그 해변으로 돌아온다 */
+function sEvtGo(){ if (WORLD !== 'sea' || switching || started) return; EVT_GO = true; track('event_btn');
+  const begin = () => { if (started) return; startWithNick(false); if (!started){ EVT_GO = false; return; }
+    setTimeout(() => { if (!ybCheckIn('start')){ ybPack(); ybDepart(true); } }, 380); };
+  if (SPOT?.mr === 'miyako' && !SPOT.tour) begin();
+  else { switchSpot('yoshino'); let n = 0; const wait = () => { if ((switching || SPOT?.id !== 'yoshino') && n++ < 60) setTimeout(wait, 120); else begin(); }; setTimeout(wait, 150); } }
 
 /* ============================== 배 위 댄스 ==============================
    야비지 블루호(요트) 갑판 · 작은 보트 위에서만 춤춰요. 버튼을 또 누르면 다른 춤, 움직이면 멈춰요.
