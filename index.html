@@ -1488,7 +1488,7 @@ function sampleZone(zone, home, rng){
   }
   return _z.set(home ? home.x : (A.x0 + A.x1) / 2, -1.2, home ? home.z : (A.z0 + A.z1) / 2);
 }
-const SW = { fin: [0.875, 0.875], eyew: [0.875, 0.625], pupil: [0.875, 0.375], tail: [0.875, 0.125] };
+const SW = { fin: [0.8125, 0.875], eyew: [0.8125, 0.625], pupil: [0.8125, 0.375], tail: [0.8125, 0.125], blush: [0.9375, 0.875] };
 function tri(pts){ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(pts.length * 2).fill(0), 2)); g.computeVertexNormals(); return g; }
 function setUV(g, u, v){ const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, u, v); return g; }
 /* 몸통 무늬 캔버스: 위 = 머리, 아래 = 꼬리, 왼·오른 끝 = 등, 가운데 = 배 */
@@ -1511,42 +1511,56 @@ function fishTexture(sp){
   if (p === 'scales'){ x.strokeStyle = sp.stripe; x.lineWidth = 1.5; for (let yy = 4; yy < 128; yy += 9) for (let xx = (yy / 9 % 2) * 6; xx < 192; xx += 12){ x.beginPath(); x.arc(xx, yy, 5, 0.2, Math.PI - 0.2); x.stroke(); } x.fillStyle = '#e07fb0'; x.fillRect(0, 0, 192, 7); }
   if (p === 'picasso'){ x.fillStyle = '#1d1d22'; x.beginPath(); x.moveTo(40, 30); x.lineTo(70, 30); x.lineTo(56, 110); x.lineTo(36, 110); x.fill(); x.beginPath(); x.moveTo(152, 30); x.lineTo(122, 30); x.lineTo(136, 110); x.lineTo(156, 110); x.fill();
     x.strokeStyle = sp.stripe; x.lineWidth = 3; for (const yy of [8, 14, 20]){ x.beginPath(); x.moveTo(0, yy); x.lineTo(192, yy); x.stroke(); } x.fillStyle = '#ff9a3a'; x.fillRect(80, 0, 32, 6); }
-  [sp.fin, '#ffffff', '#15161a', sp.tail].forEach((col, i) => { x.fillStyle = col; x.fillRect(192, i * 32, 64, 32); });
+  x.fillStyle = 'rgba(255,255,255,0.1)'; x.fillRect(0, 0, 192, 128);   /* 살짝 파스텔 톤으로 */
+  [sp.fin, '#ffffff', '#15161a', sp.tail].forEach((col, i) => { x.fillStyle = col; x.fillRect(192, i * 32, 32, 32); });
+  ['#ff8fae', '#ffffff', '#15161a', '#ffffff'].forEach((col, i) => { x.fillStyle = col; x.fillRect(224, i * 32, 32, 32); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+/* 귀여운 물고기: 통통하고 짧은 몸, 둥근 머리, 크고 반짝이는 눈, 분홍 볼터치, 부채 모양 둥근 꼬리 · 지느러미.
+   종마다 색 · 무늬 · 몸 모양(높이 · 두께 · 상자형 · 혹)은 그대로 살려 도감 속 진짜 물고기를 알아볼 수 있게 */
 function fishGeometry(sp){
-  const H = sp.h, W = sp.w;
-  const body = new THREE.SphereGeometry(0.5, 18, 12); body.rotateZ(-Math.PI / 2);
+  const H = sp.h * 1.14, W = sp.w * 1.2, box = sp.shape === 'box';
+  const tpOf = x => box ? (x < 0 ? 1 + x * 0.5 : 1) : (x < 0 ? 1 + x * 0.82 : 1 - x * x * 0.42);
+  const body = new THREE.SphereGeometry(0.5, 20, 14); body.rotateZ(-Math.PI / 2);
   const p = body.attributes.position;
   for (let i = 0; i < p.count; i++){
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    if (sp.shape === 'box'){ const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) / 0.5 + 1e-6; x = lerp(x, x / m, 0.5); y = lerp(y, y / m, 0.5); z = lerp(z, z / m, 0.5); }
-    const tp = sp.shape === 'box' ? (x < 0 ? 1 + x * 0.5 : 1) : (x < 0 ? 1 + x * 1.05 : 1 - x * x * 0.7);
-    y *= H * tp; z *= W * tp;
-    if (sp.hump && x > 0.1 && y > 0) y += (x - 0.1) * 0.9 * H * Math.min(1, y / (0.2 * H));
+    if (box){ const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) / 0.5 + 1e-6; x = lerp(x, x / m, 0.45); y = lerp(y, y / m, 0.45); z = lerp(z, z / m, 0.45); }
+    const tp = tpOf(x); y *= H * tp; z *= W * tp;
+    if (sp.hump && x > 0.1 && y > 0) y += (x - 0.1) * 0.7 * H * Math.min(1, y / (0.2 * H));
     p.setXYZ(i, x, y, z);
   }
   body.computeVertexNormals(); { const uv = body.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 0.75); }
   const parts = [body];
-  const th = sp.lion ? 0.22 : Math.max(0.15, H * 0.62), b = H * 0.1;
-  parts.push(setUV(tri([[-0.45, b, 0], [-0.8, th, 0], [-0.67, 0, 0], [-0.45, -b, 0], [-0.67, 0, 0], [-0.8, -th, 0], [-0.45, b, 0], [-0.67, 0, 0], [-0.45, -b, 0]]), ...SW.tail));
+  /* 몸 겉면의 z(옆면) 위치: 볼터치 · 지느러미를 몸에 딱 붙이려고 */
+  const zAt = (x, y) => { const tp = tpOf(x); return W * tp * Math.sqrt(Math.max(0, 0.25 - x * x - (y / (H * tp)) ** 2)); };
+  const disc = (r, a0, a1, seg) => new THREE.CircleGeometry(r, seg, a0, a1 - a0);
+  /* 꼬리: 동글동글한 잎 두 장(살짝 갈라진 하트 모양) */
+  const th = sp.lion ? 0.22 : Math.max(0.15, H * 0.42);
+  { const root = disc(th * 0.34, 0, Math.PI * 2, 12); root.translate(-0.44, 0, 0); parts.push(setUV(root, ...SW.tail));
+    for (const s of [1, -1]){ const l = disc(th * 0.56, 0, Math.PI * 2, 16); l.scale(1.15, 0.85, 1); l.rotateZ(s * 0.5); l.translate(-0.56, s * th * 0.36, 0); parts.push(setUV(l, ...SW.tail)); } }
   if (sp.lion){
-    for (let k = 0; k < 7; k++){ const bx = 0.25 - k * 0.09, by = H * 0.38 * (1 - Math.abs(bx) * 0.6); parts.push(setUV(tri([[bx + 0.025, by, 0], [bx - 0.025, by, 0], [bx - 0.07, by + 0.3 + 0.06 * Math.sin(k * 1.7), 0]]), ...SW.fin)); }
-    for (const s of [1, -1]) for (let k = 0; k < 5; k++){ const a0 = -0.6 + k * 0.32, a1 = a0 + 0.28, r = 0.48; parts.push(setUV(tri([[0.1, -0.04, s * W * 0.3], [0.1 - Math.cos(a0) * r, -0.04 + Math.sin(a0) * r * 0.7, s * (W * 0.3 + 0.3)], [0.1 - Math.cos(a1) * r, -0.04 + Math.sin(a1) * r * 0.7, s * (W * 0.3 + 0.3)]]), ...(k % 2 ? SW.fin : SW.tail))); }
+    for (let k = 0; k < 7; k++){ const bx = 0.25 - k * 0.09, by = H * 0.38 * (1 - Math.abs(bx) * 0.6); parts.push(setUV(tri([[bx + 0.025, by, 0], [bx - 0.025, by, 0], [bx - 0.07, by + 0.28 + 0.05 * Math.sin(k * 1.7), 0]]), ...SW.fin)); }
+    for (const s of [1, -1]) for (let k = 0; k < 5; k++){ const a0 = -0.6 + k * 0.32, a1 = a0 + 0.28, r = 0.46; parts.push(setUV(tri([[0.1, -0.04, s * W * 0.3], [0.1 - Math.cos(a0) * r, -0.04 + Math.sin(a0) * r * 0.7, s * (W * 0.3 + 0.3)], [0.1 - Math.cos(a1) * r, -0.04 + Math.sin(a1) * r * 0.7, s * (W * 0.3 + 0.3)]]), ...(k % 2 ? SW.fin : SW.eyew))); }
   } else {
-    const dh = sp.shape === 'box' ? 0.06 : sp.id === 'nabi' ? 0.22 : 0.14;
-    parts.push(setUV(tri([[0.2, H * 0.42, 0], [-0.3, H * 0.34, 0], [-0.06, H * 0.42 + dh, 0]]), ...SW.fin));
-    if (sp.idol){ parts.push(setUV(tri([[0.16, H * 0.42, 0], [-0.04, H * 0.42, 0], [-0.58, H * 0.42 + 0.62, 0]]), ...SW.eyew)); parts.push(setUV(tri([[-0.02, -H * 0.4, 0], [-0.3, -H * 0.32, 0], [-0.2, -H * 0.4 - 0.32, 0]]), ...SW.fin)); }
-    parts.push(setUV(tri([[-0.05, -H * 0.4, 0], [-0.32, -H * 0.3, 0], [-0.22, -H * 0.4 - dh * 0.6, 0]]), ...SW.fin));
-    for (const s of [1, -1]) parts.push(setUV(tri([[0.18, -H * 0.1, s * W * 0.42], [0.02, -H * 0.02, s * (W * 0.42 + 0.06)], [0.04, -H * 0.28, s * (W * 0.42 + 0.1)]]), ...SW.fin));
+    /* 등 · 배 지느러미: 반달 모양 */
+    const dh = box ? 0.07 : sp.id === 'nabi' ? 0.2 : 0.13;
+    { const d = disc(0.2, 0, Math.PI, 14); d.scale(1.25, dh / 0.2 * 1.15, 1); d.translate(-0.05, H * 0.36, 0); parts.push(setUV(d, ...SW.fin)); }
+    if (sp.idol){ parts.push(setUV(tri([[0.16, H * 0.4, 0], [-0.04, H * 0.4, 0], [-0.58, H * 0.4 + 0.6, 0]]), ...SW.eyew)); }
+    { const a = disc(0.13, Math.PI, Math.PI * 2, 12); a.scale(1.2, dh / 0.13 * 0.75, 1); a.translate(-0.14, -H * 0.36, 0); parts.push(setUV(a, ...SW.fin)); }
+    /* 가슴 지느러미: 몸 옆에 붙은 작은 손 같은 타원 */
+    for (const s of [1, -1]){ const f = disc(0.075, 0, Math.PI * 2, 12); f.scale(1.35, 0.8, 1); f.rotateZ(-0.5); f.rotateY(s * 0.55); const fy = -H * 0.12, fx = 0.06; f.translate(fx - 0.06, fy, s * (zAt(fx, fy) + 0.03)); parts.push(setUV(f, ...SW.fin)); }
   }
-  if (sp.id === 'jwichi') parts.push(setUV(tri([[0.26, H * 0.4, 0.006], [0.2, H * 0.4, -0.006], [0.27, H * 0.4 + 0.2, 0]]), ...SW.pupil));
-  if (sp.beak) parts.push(setUV(tri([[0.46, -0.025, 0.016], [0.46, -0.025, -0.016], [0.8, -0.035, 0], [0.46, -0.045, 0], [0.46, -0.025, 0.016], [0.8, -0.035, 0]]), ...SW.pupil));
-  const er = sp.eye || Math.min(0.09, 0.05 + H * 0.06);
-  for (const s of [1, -1]){ const ex = 0.3, ey = H * 0.1, ez = s * (W * 0.36 + er * 0.3);
-    const e = new THREE.SphereGeometry(er, 10, 8); e.translate(ex, ey, ez); parts.push(setUV(e, ...SW.eyew));
-    const pu = new THREE.SphereGeometry(er * 0.62, 10, 8); pu.translate(ex + er * 0.12, ey, ez + s * er * 0.5); parts.push(setUV(pu, ...SW.pupil));
-    const hl = new THREE.SphereGeometry(er * 0.22, 6, 5); hl.translate(ex + er * 0.32, ey + er * 0.3, ez + s * er * 0.85); parts.push(setUV(hl, ...SW.eyew)); }
+  if (sp.id === 'jwichi') parts.push(setUV(tri([[0.26, H * 0.38, 0.006], [0.2, H * 0.38, -0.006], [0.27, H * 0.38 + 0.18, 0]]), ...SW.pupil));
+  if (sp.beak) parts.push(setUV(tri([[0.46, -0.025, 0.016], [0.46, -0.025, -0.016], [0.78, -0.035, 0], [0.46, -0.045, 0], [0.46, -0.025, 0.016], [0.78, -0.035, 0]]), ...SW.pupil));
+  /* 큰 눈: 흰자 + 큰 검은 눈동자 + 반짝이 두 개, 그 아래 분홍 볼터치 */
+  const er = Math.min(0.16, (sp.eye || Math.min(0.09, 0.05 + H * 0.05)) * 1.75);
+  for (const s of [1, -1]){ const ex = 0.24, ey = H * 0.1, ez = s * (zAt(ex, ey) + er * 0.05);
+    const e = new THREE.SphereGeometry(er, 14, 10); e.scale(1, 1, 0.75); e.translate(ex, ey, ez); parts.push(setUV(e, ...SW.eyew));
+    const pu = new THREE.SphereGeometry(er * 0.72, 14, 10); pu.scale(1, 1, 0.6); pu.translate(ex + er * 0.1, ey - er * 0.04, ez + s * er * 0.42); parts.push(setUV(pu, ...SW.pupil));
+    const h1 = new THREE.SphereGeometry(er * 0.26, 8, 6); h1.translate(ex + er * 0.3, ey + er * 0.3, ez + s * er * 0.78); parts.push(setUV(h1, ...SW.eyew));
+    const h2 = new THREE.SphereGeometry(er * 0.12, 6, 5); h2.translate(ex - er * 0.12, ey - er * 0.28, ez + s * er * 0.8); parts.push(setUV(h2, ...SW.eyew));
+    if (!sp.lion){ const by = ey - er * 1.15, bx = ex - 0.01, bl = new THREE.SphereGeometry(er * 0.5, 10, 6); bl.scale(1.25, 0.6, 0.2); bl.translate(bx, by, s * (zAt(bx, by) + 0.004)); parts.push(setUV(bl, ...SW.blush)); } }
   return mergeGeos(parts);
 }
 const FISH = [];
@@ -1557,7 +1571,7 @@ function buildFish(def){
   def.fish.forEach(([id, groups, size, zone], si) => {
     const sp = Object.assign({}, SPEC[id], { zone: zone || SPEC[id].zone }), n = groups * size, geo = fishGeometry(sp);
     const wag = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); wag.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aWag', wag);
-    const mat = new THREE.MeshLambertMaterial({ map: fishTexture(sp), side: THREE.DoubleSide }); mat.onBeforeCompile = wagPatch; mat.customProgramCacheKey = () => 'fishwag';
+    const tex = fishTexture(sp), mat = new THREE.MeshLambertMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.2, side: THREE.DoubleSide }); mat.onBeforeCompile = wagPatch; mat.customProgramCacheKey = () => 'fishwag';
     const im = new THREE.InstancedMesh(geo, mat, n); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; BUILD.parent.add(im);
     const F = { sp, im, wag, n, p: [], v: [], hd: [], off: [], g: [], sc: [], puff: new Float32Array(n), groups: [] };
     const Z = ZONES[sp.zone] || {}, list = Z.near === 'R' ? ROCKSPOTS : Z.near === 'C' ? CORALSPOTS : Z.near === 'A' ? ANEMS : null;
@@ -1575,6 +1589,7 @@ function buildFish(def){
 const tmpV = new V3(), tmpV2 = new V3(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpM = new THREE.Matrix4(), tmpS = new V3(), prevP = new V3();
 const headW = new V3();
 function updateFish(dt){
+  { const ei = 0.2 * (1 - 0.8 * (typeof NIGHT !== 'undefined' ? NIGHT.k : 0)); for (const F of FISH) F.im.material.emissiveIntensity = ei; }
   /* 물고기 반응: 움직이며 다가가면 재빨리 흩어지고, 가만히 있으면(누워서 물멍 포함) 궁금해서 슬금슬금 다가온다 */
   const inW = P.mode === 'swim' || (P.mode === 'land' && P.feet < -0.25) || P.sit?.kind === 'float', A = SPOT.area, mv = P.moving && !P.sit;
   for (const F of FISH){
