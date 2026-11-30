@@ -2582,9 +2582,9 @@ SPOTS.sort((a, b) => SPOT_ORDER.indexOf(a.id) - SPOT_ORDER.indexOf(b.id));
 /* ===== 야비지 (八重干瀬): 목록에는 없고, 미야코 바다 해변 투어 접수처에서 배를 타야만 가는 바다 =====
    일본에서 가장 큰 산호초 무리. 넓은 산호 평원(얕은 곳 약 2m)과 그 사이 파란 물길(약 10m), 북쪽은 깊은 낭떠러지 */
 const YB_POINTS = [
-  { x: -16, z: 4, name: '테이블 산호 정원', say: '여기가 테이블 산호 정원! 야비지는\n일본에서 테이블 산호가 제일 많아요' },
-  { x: 15, z: 14, name: '물고기 아파트', say: '큰 산호 바위에 물고기가\n층층이 살아요. 꼭 아파트 같죠?' },
-  { x: -3, z: 31, name: '파란 낭떠러지', say: '이 파란 물빛이 야비지 블루예요!\n여기부터 깊어지니 저랑 꼭 붙어 있어요' }];
+  { x: -16, z: 4, name: '테이블 산호 정원', say: '여기가 테이블 산호 정원! 🪸\n야비지는 일본에서 테이블 산호가 제일 많아요' },
+  { x: 15, z: 14, name: '물고기 아파트', say: '여기는 물고기 아파트! 🐠\n큰 산호 바위에 물고기가 층층이 살아요' },
+  { x: -3, z: 31, name: '파란 낭떠러지', say: '이게 야비지 블루예요! 💙\n여기부터 깊어지니 저랑 꼭 붙어 있어요' }];
 const YB_REEF = [{ x: -17, z: 5, r: 12 }, { x: 15, z: 15, r: 10 }, { x: -3, z: 29, r: 9 }, { x: 32, z: -8, r: 8 }, { x: -36, z: -18, r: 9 }, { x: 36, z: 28, r: 8 }, { x: -38, z: 22, r: 8 }];
 const YB_CORAL = scatterRocks(18, 60, -48, 48, -30, 40, 1.2, 2.6, 0.5, 1.2, 3.6).filter(c => !(Math.abs(c.x) < 6.5 && c.z > -26 && c.z < -2));
 const YB_MOOR = { x: 0, z: -14 }, YB_DECK = 1.0, YB_FROM = { x: 0, z: -56 };
@@ -4204,7 +4204,8 @@ function placeTag(tag, obj, show, label, maxD = 45){
   const dist = tagV.distanceTo(camera.position); tagV.project(camera);
   if (tagV.z > 1 || tagV.z < -1 || dist > maxD){ tag.el.classList.add('hidden'); return; }
   tag.el.classList.remove('hidden'); const s = clamp(6 / dist, 0.6, 1.1);
-  tag.el.style.transform = `translate(${(tagV.x + 1) / 2 * innerWidth}px, ${(1 - tagV.y) / 2 * innerHeight}px) translate(-50%, -100%) scale(${s.toFixed(3)})`;
+  let px = (tagV.x + 1) / 2 * innerWidth; if (tag.bT){ const hw = tag.el.offsetWidth * s / 2 + 6; if (hw * 2 < innerWidth) px = clamp(px, hw, innerWidth - hw); }
+  tag.el.style.transform = `translate(${px}px, ${(1 - tagV.y) / 2 * innerHeight}px) translate(-50%, -100%) scale(${s.toFixed(3)})`;
   if (label !== undefined) tag.n.classList.toggle('hidden', !label);
   if (tag.bT && time > tag.bT){ tag.b.classList.add('hidden'); tag.bT = 0; }
   if (tag.eT && time > tag.eT){ tag.e.classList.add('hidden'); tag.eT = 0; }
@@ -5316,7 +5317,7 @@ function startGame(withGear){
 }
 function startWithNick(gear){ const inp = $('#sNick'), msg = $('#sNickMsg'), c = setNick(inp.value, true);
   if (!c.ok){ msg.textContent = c.why; msg.classList.add('bad'); inp.focus(); inp.select(); return; }
-  inp.value = NICK; startGame(gear); if (NICK) setTimeout(() => toast(`${NICK} 님, 바다에 온 걸 환영해요!`), 1500); }
+  inp.value = NICK; startGame(gear); if (NICK && !EVT_GO) setTimeout(() => toast(`${NICK} 님, 바다에 온 걸 환영해요!`), 1500); }
 $('#sGo').onclick = () => startWithNick(false); $('#sGear').onclick = () => startWithNick(true);
 /* 폰: 바다 고르기 창 작게 ↔ 크게. 버튼을 누르거나 제목 줄을 위로 밀면 크게, 아래로 밀면 작게. 고른 상태는 기억 */
 (function pickSheetInit(){
@@ -8018,8 +8019,9 @@ function ybGuide(){
 function ybGuideOn(on){ const g = ybGuide(); g.on = on; g.rig.root.visible = on; g.tag.b.classList.add('hidden'); g.tag.bT = 0; g.said = ''; if (!on){ g.tag.el.classList.add('hidden'); if (YB.tube) YB.tube.visible = false; }
   else { let h = 7; for (const c of (YB.origin || SPOT.id)) h = (h * 31 + c.charCodeAt(0)) | 0; g.tag.n.textContent = `파다 가이드 ${YB_NAMES[(h >>> 2) % YB_NAMES.length]} (AI)`; } }
 const YB_TOAST = new Set(['hi', 'prep', 'arrive', 'home', 'coral', 'used']);
-function ybSay(text, key, hold = 7){ const g = YB.guide; if (!g?.on) return; if (key && g.said === key && time < g.sayT) return; g.said = key || text; g.sayT = time + hold; showBubble(g.tag, text); g.tag.bT = time + hold; g.wave = 1.4;
-  if ((TOUCH || innerWidth < 700) && YB_TOAST.has(key)) toast('가이드: ' + text.replace(/\n/g, ' ')); }
+function ybSay(text, key, hold = 7){ const g = YB.guide; if (!g?.on) return; if (key && g.said === key && time < g.sayT) return; g.said = key || text; g.sayT = time + hold;
+  const short = (TOUCH || innerWidth < 700) ? text.split('\n')[0] : text; showBubble(g.tag, short); g.tag.bT = time + hold; g.wave = 1.4;
+  if ((TOUCH || innerWidth < 700) && YB_TOAST.has(key) && g.tag.el.classList.contains('hidden')) toast('가이드: ' + short); }
 
 /* 미야코 바다 해변: 시작 자리 가까운 평평한 모래에 접수처를 찾아 세운다 */
 function ybBuildBooth(){
@@ -8241,8 +8243,8 @@ function ybOpenCard(on){
   c.classList.toggle('ev', !!YB_EVENT); c.querySelectorAll('.fold').forEach(e => e.classList.remove('open')); c.querySelectorAll('.ybtg .tg').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); });
   if (!ybUsed()) YB.prep = true; ybRenderCard(); AudioSys.blip(560, 840, 0.1, 'sine', 0.06);
   if (ybUsed()) ybSay('오늘 야비지 투어는 다녀왔어요!\n내일 또 만나요', 'used');
-  else if (!ybReady()) ybSay(YB_EVENT ? '파다 숍에 오신 걸 환영해요 💛\n접수하고 장비부터 받아요!' : `준비물부터 챙겨요!\n${ybMissing().find(i => i.need).tip}`, 'prep');
-  else if (YB_EVENT) ybSay('접수 끝! 장비도 다 챙겼어요.\n파다 요트 타러 가요 🚤', 'ready');
+  else if (!ybReady()) ybSay(YB_EVENT ? '어서 와요! 장비부터 받아요 💛\n아래 "장비 받기"를 누르면 한 번에 챙겨 드려요' : `준비물부터 챙겨요!\n${ybMissing().find(i => i.need).tip}`, 'prep');
+  else if (YB_EVENT) ybSay('접수 끝! 파다 요트 타러 가요 🚤\n장비도 다 챙겼어요', 'ready');
   else { const sl = ybSlot(); ybSay(sl.open ? `${sl.s.name} 배가 기다리고 있어요!\n출발 버튼을 누르면 바로 타요` : `배는 ${sl.s.name}에 떠나요.\n예약하면 시간 맞춰 태워 줄게요`, 'ready'); }
 }
 function ybRenderCard(){
@@ -8256,7 +8258,7 @@ function ybRenderCard(){
   const sl = ybSlot(), resv = YB.resv && YB.resv === sl.key, ready = ybReady(), later = $('#ybLater');
   const tm = $('#ybTime'); tm.innerHTML = '';
   if (YB_EVENT){
-    $('#ybSub').textContent = `파다 숍 접수 · 언제든 몇 번이든 · 장비 ${got}/${YB_ITEMS.length}`; tm.classList.add('open', 'ev');
+    $('#ybSub').textContent = TOUCH ? `파다 숍 접수 · 장비 ${got}/${YB_ITEMS.length}` : `파다 숍 접수 · 언제든 몇 번이든 · 장비 ${got}/${YB_ITEMS.length}`; tm.classList.add('open', 'ev');
     tm.appendChild(el('b', '', '파다와 함께 · 게임 속 배는 언제든 출발')); tm.appendChild(el('span', '', '실제 파다 야비지 투어는 오전 7:40 · 오후 12:45에 떠나요(약 4시간 30분, 바다 · 날씨에 따라 바뀔 수 있어요). 게임에서는 올 때마다 바로 타요.'));
     $('#ybLead').textContent = ready ? '접수 끝! 장비도 다 받았어요. 이제 파다 요트를 타고 야비지로 가요. 가는 동안 파다 가이드가 장비 쓰는 법을 알려 주고, 요트 안을 돌아다니며 간식도 먹어요. 도착하면 산호 포인트 세 곳을 돌며 수중 · 드론 사진을 찍어 드려요.' : '파다 숍에 오신 걸 환영해요! 여기서 접수하고 장비를 받아 가요. 구명조끼와 마스크 · 스노클은 꼭 있어야 해요. "장비 받기"를 누르면 파다 가이드가 한 번에 챙겨 드려요.';
     const go = $('#ybGo'); go.disabled = false; go.textContent = ready ? '파다 요트 타러 출발!' : '장비 받고 바로 출발!';
@@ -8276,7 +8278,7 @@ function ybCheckIn(from){ const bt = YB.booth;
     const x = bt.gx + 0.15, z = bt.gz + 2.4; P.x = x; P.z = z; P.mode = 'land'; P.feet = groundH(x, z); P.vy = 0; P.grounded = true; P.bed = false;
     P.yaw = Math.atan2(bt.gx - x, bt.gz - z); CAM.yaw = P.yaw; camera.position.set(P.x - Math.sin(P.yaw) * 5, P.feet + 3, P.z - Math.cos(P.yaw) * 5); }
   YB.greetT = time + 30; ybOpenCard(true); track('pada_checkin');
-  if (from === 'start') toast('파다 숍에 왔어요! 접수하고 장비를 받으면 파다 요트로 출발해요', 'found');
+  if (from === 'start' && !TOUCH) toast('파다 숍에 왔어요! 접수하고 장비를 받으면 파다 요트로 출발해요', 'found');
   return true; }
 /* 어디서든 파다 숍 접수로: 미야코 바다가 아니면 요시노 해안으로 옮긴 뒤 접수 */
 function ybGoCheckIn(from){ if (switching || !SPOT || SPOT.tour || WORLD !== 'sea') return;
@@ -8306,7 +8308,7 @@ function ybStartCruise(){
 }
 function ybSeat(){ const q = ybLocal(0, -4.4); P.x = q.x; P.z = q.z; P.mode = 'land'; P.feet = YB_DECK; P.grounded = true; P.vy = 0; P.moving = false; P.yaw = YB.boat?.yaw || 0; }
 const YB_CRUISE = 45, YB_BACK = 20;
-const YB_BRIEF = [[1.5, '안녕하세요! 파다 가이드예요 💛\n오늘 야비지까지 같이 가요!'], [6, '마스크는 끈을 귀 위로, 코까지\n꼭 덮어요. 습기 안 차게 침 한 번! 🤿'], [12, '구명조끼 버클 딸깍! 세 개 다\n잠겼는지 서로 확인해요 🦺'], [19, '물속에선 제 손짓을 봐요 👋\n엄지 위로 = 올라가요, OK = 괜찮아요'], [26, '산호는 눈으로만 💙\n밟거나 만지지 않기 약속!'], [33, '물속 · 드론 사진은 제가 찍어 드려요 📸\n노란 부표 1 · 2 · 3을 따라와요'], [40, '배 멀미 나면 먼 수평선을 봐요.\n스낵바 간식은 무료예요 🍪']];
+const YB_BRIEF = [[1.5, '안녕하세요! 파다 가이드예요 💛\n오늘 야비지까지 같이 가요!'], [6, '마스크는 코까지 꼭 덮어요 🤿\n끈은 귀 위로, 습기 안 차게 침 한 번!'], [12, '구명조끼 버클 딸깍! 🦺\n세 개 다 잠겼는지 서로 확인해요'], [19, '물속에선 제 손짓을 봐요 👋\n엄지 위로 = 올라가요, OK = 괜찮아요'], [26, '산호는 눈으로만 봐요 💙\n밟거나 만지지 않기 약속!'], [33, '사진은 제가 찍어 드려요 📸\n노란 부표 1 · 2 · 3을 따라와요'], [40, '멀미 나면 먼 수평선을 봐요 🌊\n스낵바 간식은 무료예요 🍪']];
 /* 요트 위(가는 길 · 오는 길): 걸어 다니고, 앉고, 먹을 수 있어요. 요트가 움직인 만큼 갑판 위의 나도 같이 옮겨 간다.
    위쪽 '빨리 도착하기'로 건너뛰고, 키를 잡으면 잠깐 전속력(3배)으로 달려요 */
 function ybRide(dt){
@@ -8331,7 +8333,7 @@ function ybArrive(){ YB.stage = 'swim'; YB.t = 0; YB.prog = 0; YB.wet = false; Y
   const z0 = YB.boat.z, on = !P.sit && ybOnBoat(); ybBoatPlace(YB_MOOR.x, YB_MOOR.z, 0); if (on) P.z += YB.boat.z - z0; else if (!P.sit && !ybOnBoat()) ybSeat();
   if (YC.gate) YC.gate.top = -9; if (YC.gateM) YC.gateM.visible = false; if (YC.helm) YC.helm.label = '뱃고동 울리기';
   const q = ybLocal(0, YC_STERN - 1.6), G0 = ybGuide(); G0.x = q.x; G0.z = q.z; G0.y = -0.35; G0.st = 'tread';
-  ybSay(TOUCH ? '도착! 요트 뒤쪽 사다리로 천천히\n들어가요. 저를 따라오세요!' : '도착! 요트 뒤쪽 사다리로 천천히\n들어가요. 저를 따라오세요!', 'arrive', 8); surfPop('야비지 도착!', true); AudioSys.blip(520, 900, 0.2, 'sine', 0.08); ybHorn();
+  ybSay('도착! 뒤쪽 사다리로 들어가요 🪜\n천천히 저를 따라오세요!', 'arrive', 8); surfPop('야비지 도착!', true); AudioSys.blip(520, 900, 0.2, 'sine', 0.08); ybHorn();
   setTimeout(() => toast('야비지에 도착했어요! 요트 뒤쪽 사다리로 내려가 가이드를 따라 노란 번호 부표 1 · 2 · 3을 돌아요', 'found'), 600); }
 function ybSkip(){ if (YB.stage === 'cruise' && YB.t > 3) YB.prog = YB_CRUISE; else if (YB.stage === 'back') YB.prog = YB_BACK; }
 
@@ -8347,7 +8349,7 @@ function ybSwim(dt){
     if (dT <= 1.2 && dMe < 9){ YB.gs = 'at'; YB.ptT = 22; YB.snapDone = false; ybSay(YB_POINTS[YB.idx].say, 'pt' + YB.idx, 8); surfPop(`포인트 ${YB.idx + 1} · ${YB_POINTS[YB.idx].name}`); AudioSys.blip(600, 900, 0.12, 'sine', 0.06); }
   } else if (YB.stage === 'swim' && YB.gs === 'at'){
     YB.ptT -= dt; G0.yaw = lerpAngle(G0.yaw, Math.atan2(me.x - G0.x, me.z - G0.z), 1 - Math.exp(-dt * 3));
-    if (YB.ptT < 13 && !YB.snapDone){ if (dMe < 12){ YB.snapDone = true; if (YB.idx === 1){ ybSay('이번엔 파다 드론 촬영! 하늘 보고\n손 흔들어요~ 🚁', 'drone', 4); setTimeout(() => { YB.drone = true; ybPhoto(); }, 1400); } else { ybSay('파다 수중 촬영! 저 보고 하나, 둘, 셋~ 📸', 'snap', 4); setTimeout(() => ybPhoto(), 900); } } else if (time > (YB.waitT || 0)){ YB.waitT = time + 8; ybSay('사진 찍게 가까이 와요!', 'near', 5); YB.ptT = 13.5; } }
+    if (YB.ptT < 13 && !YB.snapDone){ if (dMe < 12){ YB.snapDone = true; if (YB.idx === 1){ ybSay('드론 촬영! 하늘에 손 흔들어요 🚁', 'drone', 4); setTimeout(() => { YB.drone = true; ybPhoto(); }, 1400); } else { ybSay('수중 촬영! 하나, 둘, 셋~ 📸', 'snap', 4); setTimeout(() => ybPhoto(), 900); } } else if (time > (YB.waitT || 0)){ YB.waitT = time + 8; ybSay('사진 찍게 가까이 와요!', 'near', 5); YB.ptT = 13.5; } }
     if (YB.ptT <= 0 && YB.snapDone){ YB.idx++; if (YB.idx >= YB_POINTS.length){ YB.stage = 'home'; ybSay('오늘 투어 끝! 배로 돌아가요.\n사다리로 올라와요', 'home', 8); toast('투어 포인트 3곳을 다 돌았어요! 배로 돌아가요', 'found'); }
       else { YB.gs = 'go'; ybSay('다음 포인트로 가요!\n따라오세요~', 'next' + YB.idx, 5); } }
   } else if (YB.stage === 'home'){
@@ -8358,7 +8360,7 @@ function ybSwim(dt){
   /* 산호 지킴이: 바닥에 서면 가이드가 바로 알려 줘요 */
   if ((P.bed || (P.mode === 'land' && !ybOnBoat() && groundH(P.x, P.z) < -0.3)) && time > YB.warnT){ YB.warnT = time + 8; YB.warn++; ybSay('앗! 산호 위에 서면 안 돼요.\n둥실 떠서 위에서만 봐요', 'coral', 6); toast('산호 위에 서면 산호가 아파요. 물 위에 둥실 떠서 봐요'); }
 }
-function ybGoBack(){ YB.stage = 'back'; YB.t = 0; YB.prog = 0; YB.boostT = 0; YB.good = null; if (YB.ring) YB.ring.visible = false; ybSay('모두 탔죠? 보트 간식 먹으면서 돌아가요 🍪\n도착하면 파다 샤워실에서 씻어요 🚿', 'back', 6); if (P.sit) standUp(); ybHorn(); }
+function ybGoBack(){ YB.stage = 'back'; YB.t = 0; YB.prog = 0; YB.boostT = 0; YB.good = null; if (YB.ring) YB.ring.visible = false; ybSay('간식 먹으면서 돌아가요 🍪\n도착하면 파다 샤워실에서 씻어요 🚿', 'back', 6); if (P.sit) standUp(); ybHorn(); }
 function ybEndEarly(){ if (YB.stage !== 'swim' || !ybOnBoat()) return; ybGoBack(); }
 
 /* 기념사진: 그 순간 화면을 작게 찍어 둔다 (렌더 직후에 찍어야 그림이 남아 있다) */
@@ -8436,6 +8438,7 @@ body.touch #ybCard{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transfor
 #ybCard .ybtg .tg::after{content:' ▾';opacity:.7}#ybCard .ybtg .tg.on{background:#fff7d1;box-shadow:inset 0 0 0 2px #ffd21f}#ybCard .ybtg .tg.on::after{content:' ▴'}
 #ybCard .fold{display:none}#ybCard #ybLead.fold.open{display:block}#ybCard #ybInfo.fold.open{display:grid;gap:8px}
 #ybCard.ev #ybList{grid-template-columns:1fr 1fr}#ybCard.ev .ybi{grid-template-columns:20px minmax(0,1fr) auto;gap:6px;padding:6px 8px}#ybCard.ev .ybi i{width:20px;height:20px}#ybCard.ev .ybi b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ybCard.ev .ybi small{display:none}
+body.touch #ybCard.ev .ybi.opt em,body.touch #ybCard .pdl small,body.touch #ybRes .pdl small,body.touch #ybRes .safe{display:none}
 #ybCard h2 small{display:block;margin:3px 0 0}
 #ybCard .ybb{overflow-y:auto;padding:10px 16px 12px;display:grid;gap:8px}
 #ybLead{margin:0;background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;box-shadow:inset 0 0 0 2px #eadcc0}
