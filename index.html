@@ -2571,16 +2571,16 @@ SPOTS.push(
 {
   /* 히라라 항구 · 파다 숍: 실제 지도(구글 지도 PADA MIYAKOJIMA 24.8052, 125.2743) 그대로 —
      북서쪽 히라라항(평량항) 시모자토 배 대는 곳의 넓은 콘크리트 부두와 왼쪽 긴 방파제, 오른쪽 다라마 페리 매표소 부두,
-     부두 앞 항구 길 모퉁이에 노란 파다 숍, 왼쪽 옆 호텔 · 해산물 식당, 오른쪽 골목 건너 크루즈 회사 건물, 뒤로 390번 국도와 시내.
+     바다에서 육지를 볼 때 왼쪽 부두 뿌리 앞 모퉁이에 노란 파다 숍, 숍 왼쪽으로 올라가는 골목과 그 건너 히라라항 터미널, 숍 오른쪽으로 호텔 · 해산물 식당, 왼쪽 부두 위 다라마 페리 매표소, 뒤로 390번 국도와 시내.
      해변이 아니라 투어 출발지라 파다 야비지 투어는 여기서만 접수하고, 어느 바다에서든 '파다 숍으로'를 누르면 숍 앞으로 온다 */
   id: 'hirara', short: '히라라 항구 · 파다 숍', label: '미야코지마 히라라 항구 · 파다 숍', country: '일본', region: '미야코섬 히라라 시내', mr: 'miyako', type: '투어 출발지 · 항구', drinks: 'oki', ll: [24.8052, 125.2743],
-  pada: { x: 0, z: -40 }, noSlide: true,
+  pada: { x: -30, z: -40 }, noSlide: true,
   eyebrow: '아기 스노클링 · 일본 미야코지마', addr: '沖縄県 宮古島市 平良 · 히라라항 앞 · 390번 국도 · PADA MIYAKOJIMA',
   lead: '미야코지마 시내(히라라) 히라라항 바로 앞, 실제 파다 숍(PADA MIYAKOJIMA)이 있는 자리예요. 노란 파다 숍에서 접수하고 장비를 받은 뒤 앞 항구에서 배를 타고 야비지로 가요. 파이나가마 비치는 남서쪽으로 걸어서 몇 분이에요.',
   facts: ['실제 파다 숍 자리', '히라라항 바로 앞', '야비지 투어 출발지', '390번 국도 옆'],
   tips: ['파다 야비지 투어는 여기 노란 파다 숍에서만 접수해요.', '항구는 배가 드나들어요. 부두 가장자리는 조심하고, 물에 빠지면 사다리로 올라와요.', '실제 투어는 전날 카카오톡으로 모이는 시간을 알려 줘요.'],
   edgeMsg: '항구 밖은 배가 다니는 길이에요',
-  area: { x0: -32, x1: 26, z0: -16, z1: 30 }, bounds: { minX: -46, maxX: 46, minZ: -70, maxZ: 38 }, start: { x: 0.5, z: -34, yaw: Math.PI }, cine: { c: [-30, 22, 20], r: [12, 3], look: [0, 0, -38] },
+  area: { x0: -32, x1: 26, z0: -16, z1: 30 }, bounds: { minX: -46, maxX: 46, minZ: -70, maxZ: 38 }, start: { x: -29.5, z: -34, yaw: Math.PI }, cine: { c: [-6, 22, 20], r: [12, 3], look: [-22, 0, -38] },
   colors: C_OKI, water: { shallow: '#3fc7e6', deep: '#0a5fc4', sandT: '#e6f6f4', under: '#2a9fd8', underTop: '#d4f6ff', underDeep: '#0c5aa8', fogUnder: 0.04 }, seaName: '히라라 블루',
   terrain(x, z, T){
     const top = 1.4;
@@ -2597,24 +2597,25 @@ SPOTS.push(
     for (const z of [-10, 4, 18]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, -35.4, top + 0.25, z);
     ladder(-12, -20, 'z', 1, top); ladder(14, -20, 'z', 1, top); ladder(-36, 8, 'x', 1, top);
     fishingBoat(-29, -10, 0, '#ffffff'); fishingBoat(-29, 6, 0, '#2f6fb5'); fishingBoat(24, -10, Math.PI, '#2a9d8f'); fishingBoat(4, -13.5, Math.PI / 2, '#ffd21f');
-    hut(38, -12, '#ffffff', '#2f6fb5', '다라마 페리 매표소');
-    signBoard(-24, -27.6, top, 0, '히라라항', '平良港 · 시모자토 배 대는 곳', '#3a3a40');
-    /* 항구 길(부두 앞) · 파다 숍 오른쪽 골목 · 뒤쪽 390번 국도 */
+    hut(-41, -12, '#ffffff', '#2f6fb5', '다라마 페리 매표소', { rot: Math.PI / 2 });   /* 실제처럼 왼쪽 부두 위 */
+    signBoard(-12, -27.6, top, 0, '히라라항', '平良港 · 시모자토 배 대는 곳', '#3a3a40');
+    /* 바다에서 육지를 볼 때: 항구 길(부두 앞) · 파다 숍 왼쪽으로 올라가는 골목 · 오른쪽 끝 골목 · 뒤쪽 390번 국도 */
     const asA = texMat('asphalt', 2, 1.15, '#e2e2e2'), asB = texMat('asphalt', 2, 1.35, '#e2e2e2'), asC = texMat('asphalt', 1.1, 4.9, '#e2e2e2');
     const road = (cx, cz, w, d, m = asA) => mesh(new THREE.BoxGeometry(w, 0.12, d), m, null, cx, top + 0.04, cz);
     for (let x = -46; x < 46; x += 8){ road(x + 4, -32.3, 8.05, 4.6); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -32.3); road(x + 4, -56, 8.05, 5.4, asB); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -56); }
-    road(10, -44.2, 4.4, 19.6, asC);
+    road(-35.5, -44.2, 4.4, 19.6, asC); road(36, -44.2, 4.4, 19.6, asC);
     signBoard(20, -58.8, top, 0, '390', '국도 · 히라라 시내', '#1f5fae', '#ffffff', 2.2);
-    /* 파다 숍 왼쪽: 호텔 · 해산물 식당 / 오른쪽 골목 건너: 크루즈 회사 큰 건물 */
+    /* 파다 숍(왼쪽 부두 뿌리 앞 모퉁이) 오른쪽으로: 호텔 · 해산물 식당 · 식당 / 왼쪽 골목 건너: 히라라항 터미널 */
     const bld = (x, z, w, d, hgt, col, rows) => { mesh(new THREE.BoxGeometry(w, hgt, d), col, null, x, top + hgt / 2, z); addBlock(x, z, w, d, top + hgt);
       for (let r = 0; r < rows; r++) mesh(new THREE.BoxGeometry(w * 0.86, 0.5, 0.06), glass, null, x, top + 1.6 + r * (hgt - 1.2) / rows, z + d / 2 + 0.03); };
-    { const f = texMat('facade', 1, 1.33), fs = texMat('facade', 0.78, 1.33); bld(-12.5, -42, 9, 7, 11, [fs, fs, wall, wall, f, f], 0); } signBoard(-12.5, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
-    bld(-25, -41, 7, 6, 3.4, L('#e8dcc8'), 1); signBoard(-25, -37.4, top, 0, '해산물 식당', '海の幸', '#c94a3a', '#ffffff', 2.2);
-    { const f = texMat('facade', 2.3, 1, '#fff6e2'), fs = texMat('facade', 1.7, 1, '#fff6e2'); bld(25, -44, 16, 12, 6.5, [fs, fs, L('#efe3c4'), L('#efe3c4'), f, f], 0); } signBoard(19, -37.4, top, 0, '크루즈 회사', '미야코지마 크루즈', '#0b4f6c', '#ffffff', 2.4);
-    houses([[-38, -64, '#e9e4d8'], [-28, -65, '#f2d9b8'], [-18, -64, '#cfe3e8'], [-8, -65, '#e9e4d8'], [2, -64, '#f2d9b8'], [12, -65, '#cfe3e8'], [22, -64, '#e9e4d8'], [32, -65, '#f2d9b8'], [-40, -46, '#e9e4d8']]);
-    for (const [x, z] of [[-6, -36.6], [6.2, -36.6], [-19, -36.6], [-33, -36.6], [34, -36.6], [-30, -50], [30, -52]]) palm(x, z);
+    { const f = texMat('facade', 0.9, 1.33), fs = texMat('facade', 0.78, 1.33); bld(-18, -42.5, 8, 7, 11, [fs, fs, wall, wall, f, f], 0); } signBoard(-18, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
+    bld(-5, -41, 7, 6, 3.4, L('#e8dcc8'), 1); signBoard(-5, -37.4, top, 0, '해산물 식당', '海の幸', '#c94a3a', '#ffffff', 2.2);
+    bld(10, -41.5, 8, 6, 4, L('#f2e6d0'), 1); signBoard(10, -37.6, top, 0, '식당', '食堂', '#d0802a', '#ffffff', 1.6);
+    { const f = texMat('facade', 0.8, 0.7, '#fff6e2'), fs = texMat('facade', 1.1, 0.7, '#fff6e2'); bld(-42, -45, 7, 10, 5, [fs, fs, L('#efe3c4'), L('#efe3c4'), f, f], 0); } signBoard(-42, -38.8, top, 0, '히라라항 터미널', '平良港ターミナル', '#0b4f6c', '#ffffff', 2.4);
+    houses([[-38, -64, '#e9e4d8'], [-28, -65, '#f2d9b8'], [-18, -64, '#cfe3e8'], [-8, -65, '#e9e4d8'], [2, -64, '#f2d9b8'], [12, -65, '#cfe3e8'], [22, -64, '#e9e4d8'], [32, -65, '#f2d9b8'], [24, -44, '#e9e4d8'], [26, -52, '#cfe3e8']]);
+    for (const [x, z] of [[-24, -36.6], [-11.5, -36.6], [3, -36.6], [18, -36.6], [31, -36.6], [-26, -50], [30, -50]]) palm(x, z);
     /* 남서쪽 파이나가마 비치 가는 길 안내 */
-    signBoard(-42, -36.4, top, Math.PI / 2, '← 파이나가마 비치', '걸어서 약 5분', '#0a5cb4', '#ffffff', 2.4);
+    signBoard(-44.5, -35.6, top, Math.PI / 2, '← 파이나가마 비치', '걸어서 약 5분', '#0a5cb4', '#ffffff', 2.4);
     farHill(-80, 560, 420, 16, 0.22); farBridge(260, 520, 120, 900, 4, 7); farHill(-700, 300, 120, 12, 0.3);
   },
   decor: OKI_DECOR(60), fish: OKI_FISH.slice(0, 6),
