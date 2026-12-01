@@ -2596,7 +2596,7 @@ SPOTS.push(
     for (const x of [-30, -18, -6, 8, 20]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, x, top + 0.25, -20.6);
     for (const z of [-10, 4, 18]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, -35.4, top + 0.25, z);
     ladder(-12, -20, 'z', 1, top); ladder(14, -20, 'z', 1, top); ladder(-36, 8, 'x', 1, top);
-    fishingBoat(-29, -10, 0, '#ffffff'); fishingBoat(-29, 6, 0, '#2f6fb5'); fishingBoat(24, -10, Math.PI, '#2a9d8f'); fishingBoat(4, -13.5, Math.PI / 2, '#ffd21f');
+    fishingBoat(-30, 2, 0, '#ffffff'); fishingBoat(-29, 16, 0, '#2f6fb5'); hrPadaBoat(); fishingBoat(24, -10, Math.PI, '#2a9d8f'); fishingBoat(4, -13.5, Math.PI / 2, '#ffd21f');
     hut(-41, -12, '#ffffff', '#2f6fb5', '다라마 페리 매표소', { rot: Math.PI / 2 });   /* 실제처럼 왼쪽 부두 위 */
     signBoard(-12, -27.6, top, 0, '히라라항', '平良港 · 시모자토 배 대는 곳', '#3a3a40');
     /* 바다에서 육지를 볼 때: 항구 길(부두 앞) · 파다 숍 왼쪽으로 올라가는 골목 · 오른쪽 끝 골목 · 뒤쪽 390번 국도 */
@@ -2655,6 +2655,28 @@ SPOTS.push(
 );
 /* 기존 6곳에 지도 정보 */
 for (const [id, mr, region, ll] of [['panpo', 'jeju', '제주시 한경', [33.3667, 126.1987]], ['geumneung', 'jeju', '제주시 한림', [33.3897, 126.2353]], ['munseom', 'jeju', '서귀포', [33.2281, 126.5674]], ['jangho', 'gangwon', '삼척', [37.287, 129.315]], ['jukdo', 'gangwon', '양양', [37.9715, 128.761]], ['yoshino', 'miyako', '미야코섬 동쪽', [24.7462, 125.445]]]) Object.assign(SPOTS.find(s => s.id === id), { mr, region, ll });
+/* 히라라 항구: 파다 숍 바로 앞 부두에 매여 있는 노란 파다 배(옆으로 대고, 건널판으로 타요). 접수하고 출발하면 가이드를 따라 걸어가 배에 타고 항구를 빠져나간다 */
+let HRB = null;
+const HRB_PATH = [[-28, -18], [-18, -18], [-8, -6], [-2, 22]], HRB_DECK = 0.9, HRB_PLANK = { x: -30.6, z0: -20.6, z1: -19.0 };
+function hrPadaBoat(){
+  const g = new THREE.Group(); BUILD.parent.add(g); const yel = L(PADA.yel), wh = L('#fbfbf8'), ink = L(PADA.ink), deck = L('#c8a070'), gl = new THREE.MeshPhongMaterial({ color: '#233848', specular: '#b8e2ff', shininess: 80 });
+  mesh(new THREE.BoxGeometry(3.2, 1.3, 7.6), wh, g, 0, 0.25, -0.4); { const bow = mesh(new THREE.CylinderGeometry(0.01, 1.6, 2.2, 3, 1), wh, g, 0, 0.25, 4.4); bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI; bow.scale.set(1, 1, 0.55); }
+  mesh(new THREE.BoxGeometry(3.26, 0.26, 7.66), yel, g, 0, 0.55, -0.4); mesh(new THREE.BoxGeometry(3.0, 0.06, 7.4), deck, g, 0, HRB_DECK - 0.03, -0.4);
+  for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.08, 0.5, 7.2), wh, g, sx * 1.55, HRB_DECK + 0.25, -0.4);
+  mesh(new THREE.BoxGeometry(2.2, 1.3, 2.4), wh, g, 0, HRB_DECK + 0.65, 1.3); mesh(new THREE.BoxGeometry(2.3, 0.12, 2.6), yel, g, 0, HRB_DECK + 1.36, 1.3); mesh(new THREE.BoxGeometry(2.0, 0.5, 0.05), gl, g, 0, HRB_DECK + 0.9, 2.52);
+  for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.05, 0.5, 2.0), gl, g, sx * 1.11, HRB_DECK + 0.9, 1.3);
+  mesh(new THREE.BoxGeometry(2.4, 0.4, 0.6), L('#2f7fd8'), g, 0, HRB_DECK + 0.2, -3.6);
+  const name = new THREE.MeshLambertMaterial({ map: textTex('PADA', { bg: PADA.yel, fg: PADA.ink, size: 110, w: 512, h: 160 }) });
+  for (const sx of [-1, 1]){ const pl = mesh(new THREE.PlaneGeometry(2.4, 0.55), name, g, sx * 1.62, 0.2, 0.4); pl.rotation.y = sx * Math.PI / 2; }
+  const fl = mesh(new THREE.PlaneGeometry(0.7, 0.45), yel, g, 0.35, HRB_DECK + 2.3, 1.0); fl.material = new THREE.MeshLambertMaterial({ color: PADA.yel, side: THREE.DoubleSide }); mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 6), ink, g, 0, HRB_DECK + 1.9, 1.0);
+  /* 건널판: 부두 → 배 */
+  const pk = mesh(new THREE.BoxGeometry(0.9, 0.08, HRB_PLANK.z1 - HRB_PLANK.z0 + 0.3), L('#b07a48'), null, HRB_PLANK.x, (1.4 + HRB_DECK) / 2, (HRB_PLANK.z0 + HRB_PLANK.z1) / 2); pk.rotation.x = Math.atan2(1.4 - HRB_DECK, HRB_PLANK.z1 - HRB_PLANK.z0);
+  HRB = { g, plank: pk, x: 0, z: 0, yaw: 0, curve: new THREE.CatmullRomCurve3(HRB_PATH.map(([x, z]) => new THREE.Vector3(x, 0, z))) };
+  hrBoatAt(0); }
+function hrBoatAt(u){ const c = HRB.curve, p = c.getPointAt(u), t = c.getTangentAt(Math.min(0.999, Math.max(0.001, u))); HRB.x = p.x; HRB.z = p.z; HRB.yaw = Math.atan2(t.x, t.z);
+  HRB.g.position.set(p.x, Math.sin(time * 1.6) * 0.05, p.z); HRB.g.rotation.set(Math.sin(time * 1.3) * 0.02, HRB.yaw, Math.sin(time * 1.1) * 0.025); }
+/* 배 기준 자리(lx: 왼쪽(-)/오른쪽(+), lz: 고물(-)/이물(+)) → 바다 위 자리 */
+function hrLocal(lx, lz){ const c = Math.cos(HRB.yaw), sn = Math.sin(HRB.yaw); return { x: HRB.x + lx * c + lz * sn, z: HRB.z - lx * sn + lz * c }; }
 /* 지역 순서: 제주 → 강원(북→남) → 미야코지마 */
 const SPOT_ORDER = ['panpo', 'geumneung', 'iho', 'jungmun', 'munseom', 'baekseom', 'cheonjin', 'sokcho', 'surfyy', 'hajodae', 'jukdo', 'jangho', 'galnam', 'aragusuku', 'yoshino', 'sunayama', 'hirara', 'nakanoshima', 'maehama'];
 SPOTS.sort((a, b) => SPOT_ORDER.indexOf(a.id) - SPOT_ORDER.indexOf(b.id));
@@ -3514,6 +3536,7 @@ function updatePlayer(dt){
   const want = Math.hypot(dx, dz) > 0.05;
   const up = !locked && (keys.Space || BTN.up), down = !locked && (keys.ShiftLeft || keys.ShiftRight || keys.KeyC || keys.KeyQ || BTN.down);
   if (SPOT.tour && YB.stage === 'result'){ ybSeat(); return; }
+  if (!SPOT.tour && YB.stage === 'board'){ ybBoardStep(dt); return; }
   if (SPOT.tour && (YB.stage === 'cruise' || YB.stage === 'back')){ ybRide(dt); if (YB.stage === 'result'){ ybSeat(); return; } }
   if (SEA.boat?.on){ boatDrive(dt, dx, dz, want); return; }
   if (SEA.ride){ rideDrive(dt, dx, dz, want, up); return; }
@@ -8375,12 +8398,44 @@ function ybDepart(force){
   if (!force && (ybUsed() || !ybReady() || !ybSlot().open)) return; if (switching) return; YB.resv = '';
   if (!YB.free && !YB_EVENT) saveLS('pp_yabiji_day', ybToday());
   YB.origin = SPOT.tour ? (YB.origin || PADA_SPOT) : SPOT.id; YB.stage = 'depart'; YB.prep = false; ybOpenCard(false); YB.photos = []; YB.warn = 0; YB.idx = 0;
+  if (!SPOT.tour && SPOT.id === PADA_SPOT && HRB && YB.booth){ ybBoardStart(); return; }
   switchSpot('yabiji'); $('#vSub').textContent = '파다 가이드와 함께 · 파다 숍 앞 항구에서 배를 타요';
 }
+/* 배 타러 가기: 파다 숍 → 항구 길 건너 → 부두 끝 건널판 → 배 뒤쪽 자리. 다 타면 배가 항구를 빠져나가고, 바다 너머로 야비지 바다에 들어간다 */
+function ybBoardStart(){
+  if (P.sit) standUp(); P.surf = null; YB.stage = 'board'; ybOpenCard(false);
+  const X = HRB_PLANK.x, G0 = ybGuide(), route = [[X, -33.2, 'g'], [X, HRB_PLANK.z0, 'g'], [X, HRB_PLANK.z1, 'p'], [X, -18.4, 'd']];
+  YB.bd = { ph: 'walk', t: 0, u: 0, me: { x: P.x, z: P.z, pts: route.concat([['seat', -0.5, -3.3]]), i: 0 }, gd: { x: G0.x, z: G0.z, pts: route.concat([['seat', 0.6, -3.3]]), i: 0 } };
+  hrBoatAt(0); ybSay(TOUCH ? '배는 숍 앞 부두에 있어요! 따라와요 💛' : '배는 숍 바로 앞 부두에 있어요! 저 따라와요 💛\n건널판은 천천히 건너요', 'board', 6);
+}
+function ybBoardDone(){ if (YB.stage !== 'board') return; YB.stage = 'depart'; YB.bd = null; switchSpot('yabiji'); $('#vSub').textContent = '파다 가이드와 함께 · 히라라항을 떠나 야비지로 가는 중'; }
+/* 걷는 자리 높이: 땅 · 건널판 · 배 위 */
+function ybBoardY(x, z, m){ if (m === 'g') return groundH(x, z); if (m === 'p') return lerp(1.4, HRB_DECK, Math.min(1, Math.max(0, (z - HRB_PLANK.z0) / (HRB_PLANK.z1 - HRB_PLANK.z0)))); return HRB_DECK + HRB.g.position.y; }
+function ybBoardWalk(o, dt, sp){ let left = sp * dt;
+  while (o.i < o.pts.length && left > 0){ let q = o.pts[o.i], tx, tz; if (q[0] === 'seat'){ const w = hrLocal(q[1], q[2]); tx = w.x; tz = w.z; } else { tx = q[0]; tz = q[1]; }
+    const dx = tx - o.x, dz = tz - o.z, d = Math.hypot(dx, dz); o.yaw = d > 0.02 ? Math.atan2(dx, dz) : o.yaw;
+    if (d <= left){ o.x = tx; o.z = tz; left -= d; o.i++; } else { o.x += dx / d * left; o.z += dz / d * left; left = 0; } }
+  o.m = o.z <= HRB_PLANK.z0 ? 'g' : o.z < HRB_PLANK.z1 ? 'p' : 'd';
+  return o.i >= o.pts.length; }
+function ybBoardStep(dt){ const B = YB.bd, G0 = ybGuide(); if (!B || !HRB){ YB.stage = ''; return; } B.t += dt; hrBoatAt(B.u);
+  if (B.ph === 'walk'){
+    const gDone = ybBoardWalk(B.gd, dt, B.t < 0.6 ? 0 : 3.3), mDone = ybBoardWalk(B.me, dt, B.t < 1.2 ? 0 : 3.1);
+    P.x = B.me.x; P.z = B.me.z; P.feet = ybBoardY(P.x, P.z, B.me.m); P.mode = 'land'; P.grounded = true; P.vy = 0; P.moving = !mDone && B.t >= 1.2; if (B.me.yaw != null) P.yaw = lerpAngle(P.yaw, mDone ? HRB.yaw : B.me.yaw, 1 - Math.exp(-dt * 10));
+    if (P.moving) CAM.yaw = lerpAngle(CAM.yaw, P.yaw, 1 - Math.exp(-dt * 2.5));
+    G0.x = B.gd.x; G0.z = B.gd.z; G0.y = ybBoardY(G0.x, G0.z, B.gd.m) + 0.4; G0.mv = !gDone && B.t >= 0.6; G0.st = G0.mv ? 'walk' : 'idle'; if (B.gd.yaw != null) G0.yaw = gDone ? lerpAngle(G0.yaw, HRB.yaw + Math.PI, 1 - Math.exp(-dt * 6)) : B.gd.yaw;
+    if (mDone && gDone){ B.ph = 'sail'; B.st = B.t; HRB.plank.visible = false; G0.wave = 2; ybSay(TOUCH ? '출발해요! 야비지까지 가요 🚤' : '모두 탔어요! 출발해요 🚤\n항구를 빠져나가면 바다 저 멀리 야비지예요', 'sail', 6); toast('파다 배를 탔어요! 히라라항을 떠나요', 'found'); }
+    else if (B.t > 40){ B.me.i = B.me.pts.length; B.gd.i = B.gd.pts.length; }
+    return; }
+  /* 배가 천천히 출발해 점점 빨라지며 항구 입구로 */
+  const k = B.t - B.st; B.u = Math.min(1, k < 1 ? 0 : 0.012 * (k - 1) * (k - 1) + 0.02 * (k - 1)); hrBoatAt(B.u);
+  const me = hrLocal(-0.5, -3.3), gd = hrLocal(0.6, -3.3); P.x = me.x; P.z = me.z; P.feet = HRB_DECK + HRB.g.position.y; P.yaw = HRB.yaw; P.moving = false; P.mode = 'land'; P.vy = 0;
+  G0.x = gd.x; G0.z = gd.z; G0.y = P.feet + 0.4; G0.mv = false; G0.st = 'idle'; G0.yaw = HRB.yaw;
+  CAM.yaw = lerpAngle(CAM.yaw, HRB.yaw + 0.55, 1 - Math.exp(-dt * 1.5)); CAM.dist = lerp(CAM.dist, 7.5, 1 - Math.exp(-dt)); CAM.pitch = lerp(CAM.pitch, 0.38, 1 - Math.exp(-dt));
+  if (B.u > 0.82 || k > 9) ybBoardDone(); }
 
 /* 바다를 지을 때마다 */
 function ybSpotBuilt(){
-  ybGuideOn(false); if (!SPOT.tour){ YB.ring = null; YB.tube = null; YB.boat = null; YB.buoys = []; } YB.booth = null; YB.poi = null;
+  if (SPOT.id !== 'hirara') HRB = null; ybGuideOn(false); if (!SPOT.tour){ YB.ring = null; YB.tube = null; YB.boat = null; YB.buoys = []; } YB.booth = null; YB.poi = null;
   if (!SPOT.tour){ if (YB.stage && YB.stage !== 'result') YB.stage = ''; ybBuildBooth(); return; }
   if (YB.stage === 'depart' || YB.stage === 'result' || !YB.stage){ ybStartCruise(); }
 }
@@ -8481,7 +8536,7 @@ function ybUpdate(dt){
     if (YB.stage === 'swim' || YB.stage === 'home') ybSwim(dt);
     if (YB.ring){ const on = YB.stage === 'swim' && YB.idx < YB_POINTS.length; YB.ring.visible = on; if (on){ const p = YB_POINTS[YB.idx]; YB.ring.position.set(p.x, 0.04 + waveH(p.x, p.z), p.z); YB.ring.material.opacity = 0.45 + Math.sin(time * 3) * 0.25; } }
     if (YB.tube){ const on = !!G0?.on && (YB.stage === 'swim' || YB.stage === 'home'); YB.tube.visible = on; if (on){ const fx = Math.sin(G0.yaw), fz = Math.cos(G0.yaw); YB.tube.position.set(G0.x - fx * 1.0, -0.05 + waveH(G0.x, G0.z), G0.z - fz * 1.0); } }
-  } else if (YB.booth && G0?.on){
+  } else if (YB.booth && G0?.on && YB.stage !== 'board'){
     const B0 = YB.booth, d = Math.hypot(P.x - B0.gx, P.z - B0.gz);
     G0.x = B0.gx; G0.z = B0.gz; G0.y = B0.gh + 0.4; G0.st = 'idle'; G0.yaw = lerpAngle(G0.yaw, d < 14 ? Math.atan2(P.x - G0.x, P.z - G0.z) : 0, 1 - Math.exp(-dt * 4));
     if (YB.poi) YB.poi.label = YB_EVENT ? '파다 숍 접수 · 야비지 투어' : ybUsed() ? '야비지 투어 · 오늘은 다녀왔어요' : '파다 숍 접수 · 야비지 투어';
@@ -8495,7 +8550,8 @@ function ybUpdate(dt){
   const chip = $('#ybChip'), showChip = (YB.prep || YB_EVENT) && !YB.card && !SPOT.tour && SPOT.mr === 'miyako' && !ybUsed() && started && !seaPanel();
   chip.classList.toggle('hidden', !showChip);
   if (SPOT.tour){ const sk = started && !seaPanel() && ((YB.stage === 'cruise' && YB.t > 3) || YB.stage === 'back'); chip.classList.toggle('hidden', !sk); if (sk){ const t = YB.stage === 'cruise' ? '빨리 도착하기 ›' : '빨리 돌아가기 ›'; if (chip.textContent !== t) chip.textContent = t; chip.classList.remove('ok'); } }
-  if (showChip){ const miss = ybMissing(), need = miss.find(i => i.need), sl = ybSlot(), resv = YB.resv && YB.resv === sl.key;
+  if (!SPOT.tour && YB.stage === 'board' && started){ chip.classList.remove('hidden'); const t = '바로 출발 ›'; if (chip.textContent !== t) chip.textContent = t; }
+  if (showChip && YB.stage !== 'board'){ const miss = ybMissing(), need = miss.find(i => i.need), sl = ybSlot(), resv = YB.resv && YB.resv === sl.key;
     const here = SPOT.id === PADA_SPOT, t = YB_EVENT ? (here ? (TOUCH ? '파다 숍 접수 ›' : '파다 야비지 투어 · 누르면 파다 숍에서 접수해요 ›') : (TOUCH ? '파다 숍으로 ›' : '파다 야비지 투어 · 누르면 히라라 항구 파다 숍 앞으로 가요 ›')) : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
     if (chip.textContent !== t) chip.textContent = t; chip.classList.toggle('ok', !need && sl.open); }
   /* 예약한 배 시간이 되면: 미야코 바다에 있고 준비가 끝났으면 바로 태운다 */
@@ -8569,7 +8625,7 @@ body.clean #ybChip{visibility:hidden}
   document.body.appendChild(card);
   card.querySelector('#ybClose').onclick = () => ybOpenCard(false);
   for (const [b, f] of [['#ybTgG', '#ybLead'], ['#ybTgT', '#ybInfo']]){ const btn = card.querySelector(b); btn.onclick = () => { const on = card.querySelector(f).classList.toggle('open'); btn.classList.toggle('on', on); btn.setAttribute('aria-expanded', String(on)); if (on) track('yb_fold'); }; } card.querySelector('#ybPada').onclick = () => track('pada_link'); card.querySelector('#ybLater').onclick = () => { if (YB_EVENT && ybMissing().length){ ybPack(); return; } ybOpenCard(false); if (!ybUsed() && !ybReady()) toast('준비물을 챙기면 위쪽 파란 알림이 초록색으로 바뀌어요'); }; card.querySelector('#ybGo').onclick = () => ybGoBtn();
-  const chip = document.createElement('button'); chip.id = 'ybChip'; chip.type = 'button'; chip.className = 'hidden'; document.body.appendChild(chip); chip.onclick = () => { if (SPOT?.tour){ ybSkip(); return; } if (YB_EVENT){ if (switching || seaPanel() || SEA.sl || P.surf){ toast('하던 놀이를 마치고 다시 눌러 주세요'); return; } if (SPOT.id !== PADA_SPOT){ ybGoCheckIn('chip'); return; } const far = YB.booth && Math.hypot(P.x - YB.booth.gx, P.z - YB.booth.gz) > 6; if (ybCheckIn('chip') && far) toast('노란 파다 숍에 왔어요! 접수하고 장비를 받아요', 'found'); return; } if (YB.booth && Math.hypot(P.x - YB.booth.x, P.z - YB.booth.z) < 12) ybOpenCard(true); else { const m = ybMissing().find(i => i.need); toast(m ? m.tip : '준비 끝! 해변의 노란 파다 숍 가이드에게 가요'); } };
+  const chip = document.createElement('button'); chip.id = 'ybChip'; chip.type = 'button'; chip.className = 'hidden'; document.body.appendChild(chip); chip.onclick = () => { if (YB.stage === 'board'){ ybBoardDone(); return; } if (SPOT?.tour){ ybSkip(); return; } if (YB_EVENT){ if (switching || seaPanel() || SEA.sl || P.surf){ toast('하던 놀이를 마치고 다시 눌러 주세요'); return; } if (SPOT.id !== PADA_SPOT){ ybGoCheckIn('chip'); return; } const far = YB.booth && Math.hypot(P.x - YB.booth.gx, P.z - YB.booth.gz) > 6; if (ybCheckIn('chip') && far) toast('노란 파다 숍에 왔어요! 접수하고 장비를 받아요', 'found'); return; } if (YB.booth && Math.hypot(P.x - YB.booth.x, P.z - YB.booth.z) < 12) ybOpenCard(true); else { const m = ybMissing().find(i => i.need); toast(m ? m.tip : '준비 끝! 해변의 노란 파다 숍 가이드에게 가요'); } };
   const res = document.createElement('section'); res.id = 'ybRes'; res.className = 'sheet hidden'; res.setAttribute('aria-label', '야비지 투어 결과');
   res.innerHTML = '<header><h2><span class="pdb">PADA</span> <span id="ybRT">야비지 투어 완주!</span><small id="ybRS"></small></h2></header><div class="ybb"><div id="ybPh"></div><div class="ybg"><div><small>포인트</small><b id="ybR1"></b></div><div><small>만난 바다 친구</small><b id="ybR2"></b></div><div><small>산호 지킴이</small><b id="ybR3"></b></div></div><p id="ybRP"></p><p class="safe">기념사진은 파다 가이드가 물속과 드론으로 찍어 줬어요. 실제 파다 투어에서도 수중 · 드론 사진을 찍어 주고, 돌아오면 샤워실에서 씻어요 🚿</p>' + padaLink('pdl', 'ybPada2', '진짜 야비지도 가 보고 싶다면 · 파다투어 ↗', '미야코지마 야비지 스노클링 보트투어') + '</div><div class="gfoot"><button class="btn primary" id="ybHome" type="button">미야코 바다로 돌아가기</button></div>';
   document.body.appendChild(res); res.querySelector('#ybHome').onclick = () => ybGoHome(); res.querySelector('#ybPada2').onclick = () => track('pada_link');
