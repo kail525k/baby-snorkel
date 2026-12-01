@@ -1082,6 +1082,10 @@ function textTex(text, o){
   return t;
 }
 function stripeTex(c1, c2 = '#ffffff', n = 8){ const c = document.createElement('canvas'); c.width = 256; c.height = 16; const x = c.getContext('2d'); for (let i = 0; i < n; i++){ x.fillStyle = i % 2 ? c2 : c1; x.fillRect(i * 256 / n, 0, 256 / n + 1, 16); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+/* AI로 만든 사진 질감(tex/*.jpg): 불러오기 전엔 색만 보이고, 다 불러오면 무늬가 입혀진다(실패해도 색은 그대로) */
+function texMat(name, rx, ry, tint = '#ffffff'){ const m = L(tint);
+  new THREE.TextureLoader().load(`tex/${name}.jpg`, t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; m.map = t; m.needsUpdate = true; }, undefined, () => {});
+  return m; }
 function slab(x0, x1, z0, z1, top, mat = concrete, bottom = -7){ COL.blocks.push({ x0, x1, z0, z1, top }); return mesh(new THREE.BoxGeometry(x1 - x0, top - bottom, z1 - z0), mat, null, (x0 + x1) / 2, (top + bottom) / 2, (z0 + z1) / 2); }
 function roundHead(x, z, r, top, mat = concrete){ COL.circles.push({ x, z, r, top }); return mesh(new THREE.CylinderGeometry(r, r, top + 7, 40), mat, null, x, (top - 7) / 2, z); }
 function lighthouse(x, z, base, color = '#e2382f'){
@@ -2588,7 +2592,7 @@ SPOTS.push(
   build(){
     const top = 1.4, pave = L('#c9c6bd'), wall = L('#f4f1ea'), glass = L('#5b7f95');
     /* 히라라항: 넓은 콘크리트 부두(시모자토 배 대는 곳) · 왼쪽 긴 방파제 · 오른쪽 페리 부두 */
-    slab(-46, 46, -30, -20, top); slab(-46, -36, -20, 34, top); slab(30, 46, -20, 6, top); roundHead(-41, 34, 5, top);
+    slab(-46, 46, -30, -20, top, texMat('quay', 11.5, 1.25, '#f4f1ea')); slab(-46, -36, -20, 34, top, texMat('quay', 1.25, 6.75, '#f4f1ea')); slab(30, 46, -20, 6, top, texMat('quay', 2, 3.25, '#f4f1ea')); roundHead(-41, 34, 5, top);
     for (const x of [-30, -18, -6, 8, 20]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, x, top + 0.25, -20.6);
     for (const z of [-10, 4, 18]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, -35.4, top + 0.25, z);
     ladder(-12, -20, 'z', 1, top); ladder(14, -20, 'z', 1, top); ladder(-36, 8, 'x', 1, top);
@@ -2596,16 +2600,17 @@ SPOTS.push(
     hut(38, -12, '#ffffff', '#2f6fb5', '다라마 페리 매표소');
     signBoard(-24, -27.6, top, 0, '히라라항', '平良港 · 시모자토 배 대는 곳', '#3a3a40');
     /* 항구 길(부두 앞) · 파다 숍 오른쪽 골목 · 뒤쪽 390번 국도 */
-    const road = (cx, cz, w, d) => mesh(new THREE.BoxGeometry(w, 0.12, d), L('#55595e'), null, cx, top + 0.04, cz);
-    for (let x = -46; x < 46; x += 8){ road(x + 4, -32.3, 8.05, 4.6); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -32.3); road(x + 4, -56, 8.05, 5.4); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -56); }
-    road(10, -44.2, 4.4, 19.6);
+    const asA = texMat('asphalt', 2, 1.15, '#e2e2e2'), asB = texMat('asphalt', 2, 1.35, '#e2e2e2'), asC = texMat('asphalt', 1.1, 4.9, '#e2e2e2');
+    const road = (cx, cz, w, d, m = asA) => mesh(new THREE.BoxGeometry(w, 0.12, d), m, null, cx, top + 0.04, cz);
+    for (let x = -46; x < 46; x += 8){ road(x + 4, -32.3, 8.05, 4.6); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -32.3); road(x + 4, -56, 8.05, 5.4, asB); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -56); }
+    road(10, -44.2, 4.4, 19.6, asC);
     signBoard(20, -58.8, top, 0, '390', '국도 · 히라라 시내', '#1f5fae', '#ffffff', 2.2);
     /* 파다 숍 왼쪽: 호텔 · 해산물 식당 / 오른쪽 골목 건너: 크루즈 회사 큰 건물 */
     const bld = (x, z, w, d, hgt, col, rows) => { mesh(new THREE.BoxGeometry(w, hgt, d), col, null, x, top + hgt / 2, z); addBlock(x, z, w, d, top + hgt);
       for (let r = 0; r < rows; r++) mesh(new THREE.BoxGeometry(w * 0.86, 0.5, 0.06), glass, null, x, top + 1.6 + r * (hgt - 1.2) / rows, z + d / 2 + 0.03); };
-    bld(-12.5, -42, 9, 7, 11, wall, 4); signBoard(-12.5, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
+    { const f = texMat('facade', 1, 1.33), fs = texMat('facade', 0.78, 1.33); bld(-12.5, -42, 9, 7, 11, [fs, fs, wall, wall, f, f], 0); } signBoard(-12.5, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
     bld(-25, -41, 7, 6, 3.4, L('#e8dcc8'), 1); signBoard(-25, -37.4, top, 0, '해산물 식당', '海の幸', '#c94a3a', '#ffffff', 2.2);
-    bld(25, -44, 16, 12, 6.5, L('#efe3c4'), 2); signBoard(19, -37.4, top, 0, '크루즈 회사', '미야코지마 크루즈', '#0b4f6c', '#ffffff', 2.4);
+    { const f = texMat('facade', 2.3, 1, '#fff6e2'), fs = texMat('facade', 1.7, 1, '#fff6e2'); bld(25, -44, 16, 12, 6.5, [fs, fs, L('#efe3c4'), L('#efe3c4'), f, f], 0); } signBoard(19, -37.4, top, 0, '크루즈 회사', '미야코지마 크루즈', '#0b4f6c', '#ffffff', 2.4);
     houses([[-38, -64, '#e9e4d8'], [-28, -65, '#f2d9b8'], [-18, -64, '#cfe3e8'], [-8, -65, '#e9e4d8'], [2, -64, '#f2d9b8'], [12, -65, '#cfe3e8'], [22, -64, '#e9e4d8'], [32, -65, '#f2d9b8'], [-40, -46, '#e9e4d8']]);
     for (const [x, z] of [[-6, -36.6], [6.2, -36.6], [-19, -36.6], [-33, -36.6], [34, -36.6], [-30, -50], [30, -52]]) palm(x, z);
     /* 남서쪽 파이나가마 비치 가는 길 안내 */
@@ -8113,13 +8118,14 @@ function ybBuildBooth(){
   if (!best) return;
   const { x, z, gh } = best, g = new THREE.Group(); g.position.set(x, gh, z); SEA.root.add(g);
   /* 노란 파다 숍: 산호돌 받침 위 노란 건물 · 검정 'PADA' 글자 · 유리문과 계단 · 검은 차양 · 바구니 속 노란 오리발 · 펼쳐 둔 웻슈트 · 야자수 */
-  const yel = L(PADA.yel), ink = L(PADA.ink), stone = L('#e2dccb'), shut = L('#3a3a40'), gl = new THREE.MeshPhongMaterial({ color: '#233848', specular: '#b8e2ff', shininess: 80 });
+  const yel = SPOT.id === 'hirara' ? texMat('stucco', 2, 1.2, PADA.yel) : L(PADA.yel), ink = L(PADA.ink), stone = L('#e2dccb'), shut = L('#3a3a40'), gl = new THREE.MeshPhongMaterial({ color: '#233848', specular: '#b8e2ff', shininess: 80 });
   mesh(new THREE.BoxGeometry(4.3, 0.42, 2.1), stone, g, 0, 0.21, -1.15);
   mesh(new THREE.BoxGeometry(4.2, 2.35, 2.0), yel, g, 0, 1.58, -1.15); mesh(new THREE.BoxGeometry(4.36, 0.28, 2.16), yel, g, 0, 2.86, -1.15);
   for (const lx of [-1.6, -0.9, 0.9, 1.6]) mesh(new THREE.BoxGeometry(0.22, 0.2, 0.22), shut, g, lx, 3.1, -1.4);
   mesh(new THREE.BoxGeometry(0.95, 1.55, 0.05), gl, g, 1.25, 1.2, -0.13); mesh(new THREE.BoxGeometry(1.05, 0.06, 0.06), ink, g, 1.25, 2.0, -0.12);
   for (let k = 0; k < 3; k++) mesh(new THREE.BoxGeometry(1.25, 0.14, 0.32), stone, g, 1.25, 0.07 + k * 0.14, 0.42 - k * 0.24);
-  mesh(new THREE.BoxGeometry(1.9, 1.3, 0.05), shut, g, -0.95, 1.1, -0.13); for (let k = 0; k < 6; k++) mesh(new THREE.BoxGeometry(1.9, 0.02, 0.06), L('#55555c'), g, -0.95, 0.55 + k * 0.22, -0.11);
+  /* 셔터 대신 진열창: 유리 너머로 마스크 · 오리발이 보이는 AI 그림 */
+  mesh(new THREE.PlaneGeometry(1.9, 1.5), texMat('pada_window', 1, 1), g, -0.95, 1.18, -0.12);
   mesh(new THREE.BoxGeometry(2.3, 0.06, 1.05), ink, g, -0.95, 2.05, 0.38); for (const lx of [-2.0, 0.1]) mesh(new THREE.BoxGeometry(0.08, 2.05, 0.08), ink, g, lx, 1.02, 0.86);
   for (let k = 0; k < 7; k++) mesh(new THREE.BoxGeometry(0.05, 0.05, 1.0), L('#2a2a2e'), g, -1.95 + k * 0.33, 2.1, 0.38);
   const sign = new THREE.MeshLambertMaterial({ map: textTex('PADA', { bg: PADA.yel, fg: PADA.ink, size: 104, sub: 'MIYAKOJIMA', subSize: 30, w: 512, h: 200 }) });
