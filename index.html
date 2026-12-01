@@ -696,7 +696,7 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
         <li>땅에서 <kbd>Shift</kbd>를 누르고 있으면 달려요. 휴대폰은 조이스틱을 끝까지 밀어요. 오리발을 신고 뛰면 꽈당 넘어져요!</li>
         <li>하늘 사진은 Poly Haven의 무료 공개(CC0) 사진이에요. 바다 지역마다 하늘이 달라요.</li>
         <li><kbd>X</kbd>(휴대폰은 놀기 → 물총)를 누르고 있으면 물총을 쏴요. 친구를 맞히면 친구가 깜짝 놀라요.</li>
-        <li>파다 야비지 투어(파다투어와 함께): 실제 파다 숍(PADA MIYAKOJIMA)이 있는 히라라 시내 파이나가마 비치 앞, 항구 쪽 노란 파다 숍에서 접수부터 해요. 시작 화면의 "파다와 야비지 투어 가기"나 미야코 해변의 투어 버튼을 누르면 파다 숍 앞으로 와요. 파다 가이드(AI)에게 장비를 받고 파다 숍 앞 항구에서 배를 타 일본에서 가장 큰 산호초 야비지로 가요. 가는 길에 파다 가이드가 장비 착용법과 손짓 신호를 알려 주고, 도착하면 가이드를 따라 포인트 세 곳을 돌며 파다 사진 틀이 붙은 수중 · 드론 기념사진을 받아요. 투어가 끝나면 파이나가마 비치로 돌아와요. 지금은 <b>이벤트 기간</b>이라 시간 상관없이 몇 번이든 갈 수 있어요. 실제 투어는 결과 카드의 "파다투어" 버튼에서 볼 수 있어요.</li>
+        <li>파다 야비지 투어(파다투어와 함께): 실제 파다 숍(PADA MIYAKOJIMA)이 있는 미야코지마 시내 히라라 항구 앞, 노란 파다 숍에서만 접수해요. 시작 화면의 "파다와 야비지 투어 가기"나 미야코 바다의 "파다 숍으로" 버튼을 누르면 바로 파다 숍 앞으로 와요. 파다 가이드(AI)에게 장비를 받고 숍 앞 항구에서 배를 타 일본에서 가장 큰 산호초 야비지로 가요. 가는 길에 파다 가이드가 장비 착용법과 손짓 신호를 알려 주고, 도착하면 가이드를 따라 포인트 세 곳을 돌며 파다 사진 틀이 붙은 수중 · 드론 기념사진을 받아요. 투어가 끝나면 히라라 항구로 돌아와요. 지금은 <b>이벤트 기간</b>이라 시간 상관없이 몇 번이든 갈 수 있어요. 실제 투어는 결과 카드의 "파다투어" 버튼에서 볼 수 있어요.</li>
         <li>워터 슬라이드: 사다리 앞에서 타고 꼭대기에서 출발! 끝에서 날아가는 동안 <kbd>W</kbd> 앞구르기 · <kbd>S</kbd> 뒤구르기 · <kbd>A</kbd><kbd>D</kbd> 옆돌기 · <kbd>Space</kbd> 빙글 스핀(휴대폰은 조이스틱을 툭, 위로 버튼). 물에 닿기 전에 다 돌면 깔끔한 입수 점수예요.</li>
         <li>모래 놀이: 마른 모래 위에서 모래성 · 만리장성 쌓기 · 눕기 · 모래찜질. 모래성과 만리장성은 단단해서 못 지나가요. 점프로 넘거나, 가까이 가서 <kbd>E</kbd>(휴대폰은 주황 버튼) "쿵!"으로 와르르 부숴요. 만리장성은 쿵! 할 때마다 한 칸씩 무너져요. 한 칸 구멍은 좁아서 못 지나가고, 이웃한 두 칸을 부숴야 길이 나요. 친구 것을 부수면 친구 화면에서도 무너지고 친구에게 알려 줘요.</li>
         <li>파도: 몇 초마다 물가로 파도가 밀려왔다 빠지고, 지나간 모래는 잠깐 젖은 색이 돼요. 물가에 지은 모래성 · 만리장성은 파도가 닿을 때마다 아래부터 조금씩 깎이고(큰 파도면 스르르 한 번에), 다 깎이면 낮은 모래 더미만 남아요. 물에서 조금 떨어진 곳에 지으면 안전해요. 파도는 서버 시계로 움직여서 친구들도 같은 파도를 봐요.</li>
@@ -2152,7 +2152,6 @@ const GN2_ROCKS = [{ x: -14, z: -14, r: 1.6, h: 5.5 }, { x: -18, z: -8, r: 1.4, 
 const AR_CORAL = scatterRocks(15, 30, -32, 32, -10, 32, 1.4, 2.8, 0.5, 0.9, 4.8);
 const NK_CORAL = scatterRocks(16, 34, -30, 30, -16, 34, 1.4, 3.0, 0.6, 1.2, 4.2);
 const SY_CORAL = scatterRocks(17, 18, -30, 30, -8, 30, 1.4, 2.6, 0.5, 1.0, 5);
-const PG_CORAL = scatterRocks(29, 12, -22, 9, -4, 26, 1.2, 2.3, 0.5, 0.95, 5);
 const coralTerrain = (h, x, z, list, cap, T) => { const B = bumps(x, z, list); if (B.b > 0){ h += Math.min(B.b, Math.max(0, cap - h)); T.rock = Math.max(T.rock, B.rk * 0.6); } return h; };
 const coralBuild = list => { CORALSPOTS = list.map(c => ({ x: c.x, z: c.z, r: c.r })); ANEMS = list.slice(0, 8).map(c => ({ x: c.x + c.r * 0.7, z: c.z + 0.4, r: 0.45 })); ROCKSPOTS = CORALSPOTS.slice(); };
 const OKI_DECOR = (grass = 360) => function(){ weeds(grass, (x, z, h, r) => h < -0.5 && r < 0.2, 'grass'); hardCorals(); anemones(); placeStatic('clam', 14, (x, z, h, r) => r > 0.25 && h < -0.6); placeStatic('blackcuc', 34, (x, z, h, r) => r < 0.15 && h < -0.5); placeStatic('bluestar', 18, (x, z, h, r) => h < -0.6); pebbles(50, (x, z, h, r) => h < -0.4, '#d6cdb8', 0.5, 1.4); };
@@ -2566,48 +2565,55 @@ SPOTS.push(
   jelly: null, octo: 0, turtle: null, staticIds: ['clam', 'blackcuc', 'bluestar', 'table'],
 },
 {
-  /* 파이나가마 비치 · 히라라: 미야코지마 시내(히라라) 바로 앞 작은 해변. 오른쪽(북쪽)은 히라라 항구 부두,
-     길(390번 국도) 건너 항구 쪽에 실제 노란 파다 숍(PADA MIYAKOJIMA)이 있다 → 파다 야비지 투어는 여기서만 접수 */
-  id: 'painagama', short: '파이나가마 · 파다 숍', label: '미야코지마 파이나가마 비치', country: '일본', region: '미야코섬 히라라 시내', mr: 'miyako', type: '시내 해변 · 투어 출발지', drinks: 'oki', ll: [24.8035, 125.273],
-  pada: { x: 22, z: -43 },
-  eyebrow: '아기 스노클링 · 일본 미야코지마', addr: '沖縄県 宮古島市 平良 · 시내 바로 앞 작은 해변 · 히라라 항구 옆 · 길 건너 파다 숍',
-  lead: '미야코지마 시내(히라라)에서 걸어서 갈 수 있는 작고 잔잔한 해변이에요. 바로 옆이 히라라 항구라 투어 배가 드나들고, 길 건너 항구 쪽에 노란 파다 숍이 있어요. 파다 야비지 투어는 여기서 접수해요.',
-  facts: ['시내에서 걸어가는 해변', '히라라 항구 옆', '노란 파다 숍', '잔잔한 만'],
-  tips: ['파다 야비지 투어는 길 건너 노란 파다 숍(PADA MIYAKOJIMA)에서 접수해요.', '오른쪽 항구는 배가 드나들어요. 수영은 해변 안쪽에서만 해요.', '해 질 녘 이라부섬 쪽 노을이 예뻐요.'],
-  edgeMsg: '항구 쪽은 배가 다녀요. 해변 안쪽에서 놀아요',
-  area: { x0: -26, x1: 13, z0: -26, z1: 32 }, bounds: { minX: -46, maxX: 46, minZ: -52, maxZ: 38 }, start: { x: -4, z: -31, yaw: 0 }, cine: { c: [10, 15, -60], r: [12, 3], look: [6, 0, -14] },
-  colors: C_OKI, water: { shallow: '#62e8f6', deep: '#086cd6', sandT: '#fbfffc', under: '#2eb2ea', underTop: '#e0feff', underDeep: '#0d6cc0', fogUnder: 0.032 }, seaName: '히라라 블루',
+  /* 히라라 항구 · 파다 숍: 실제 지도(구글 지도 PADA MIYAKOJIMA 24.8052, 125.2743) 그대로 —
+     북서쪽 히라라항(평량항) 시모자토 배 대는 곳의 넓은 콘크리트 부두와 왼쪽 긴 방파제, 오른쪽 다라마 페리 매표소 부두,
+     부두 앞 항구 길 모퉁이에 노란 파다 숍, 왼쪽 옆 호텔 · 해산물 식당, 오른쪽 골목 건너 크루즈 회사 건물, 뒤로 390번 국도와 시내.
+     해변이 아니라 투어 출발지라 파다 야비지 투어는 여기서만 접수하고, 어느 바다에서든 '파다 숍으로'를 누르면 숍 앞으로 온다 */
+  id: 'hirara', short: '히라라 항구 · 파다 숍', label: '미야코지마 히라라 항구 · 파다 숍', country: '일본', region: '미야코섬 히라라 시내', mr: 'miyako', type: '투어 출발지 · 항구', drinks: 'oki', ll: [24.8052, 125.2743],
+  pada: { x: 0, z: -40 }, noSlide: true,
+  eyebrow: '아기 스노클링 · 일본 미야코지마', addr: '沖縄県 宮古島市 平良 · 히라라항 앞 · 390번 국도 · PADA MIYAKOJIMA',
+  lead: '미야코지마 시내(히라라) 히라라항 바로 앞, 실제 파다 숍(PADA MIYAKOJIMA)이 있는 자리예요. 노란 파다 숍에서 접수하고 장비를 받은 뒤 앞 항구에서 배를 타고 야비지로 가요. 파이나가마 비치는 남서쪽으로 걸어서 몇 분이에요.',
+  facts: ['실제 파다 숍 자리', '히라라항 바로 앞', '야비지 투어 출발지', '390번 국도 옆'],
+  tips: ['파다 야비지 투어는 여기 노란 파다 숍에서만 접수해요.', '항구는 배가 드나들어요. 부두 가장자리는 조심하고, 물에 빠지면 사다리로 올라와요.', '실제 투어는 전날 카카오톡으로 모이는 시간을 알려 줘요.'],
+  edgeMsg: '항구 밖은 배가 다니는 길이에요',
+  area: { x0: -32, x1: 26, z0: -16, z1: 30 }, bounds: { minX: -46, maxX: 46, minZ: -70, maxZ: 38 }, start: { x: 0.5, z: -34, yaw: Math.PI }, cine: { c: [-30, 22, 20], r: [12, 3], look: [0, 0, -38] },
+  colors: C_OKI, water: { shallow: '#3fc7e6', deep: '#0a5fc4', sandT: '#e6f6f4', under: '#2a9fd8', underTop: '#d4f6ff', underDeep: '#0c5aa8', fogUnder: 0.04 }, seaName: '히라라 블루',
   terrain(x, z, T){
-    const top = 1.4, zs = z - Math.min(1, (x / 24) ** 2) * 6;   /* 가운데가 오목한 초승달 해변 */
-    let h = prof(zs, [[-60, top], [-31, top], [-29, 0.9], [-24, 0.35], [-18, -0.25], [-8, -0.95], [6, -1.7], [22, -3.0], [44, -7]]);
-    if (z > -30.6){
-      const hb = sstep(12, 17, x); if (hb > 0) h = lerp(h, -3.6 - fbm(x * 0.1, z * 0.1) * 0.6, hb);   /* 오른쪽: 히라라 항구 물길 */
-      const cp = sstep(-21, -29, x + (vnoise(z * 0.1, 3) - 0.5) * 3); if (cp > 0){ h = lerp(h, 1.5 + fbm(x * 0.22, z * 0.22) * 1.4 - sstep(-14, 30, z) * 5.5, cp); T.rock = cp; }
-    } else if (z < -38) T.grass = 0.75 * sstep(-38, -40, z);
-    h = coralTerrain(h, x, z, PG_CORAL, -0.75, T);
+    const top = 1.4;
+    let h = z < -30.4 ? top : z < -20 ? top - 0.4 : -3.4 - sstep(-20, 36, z) * 2.6 - fbm(x * 0.08, z * 0.08) * 0.6;   /* 부두 밑은 콘크리트 판 아래로 숨김 */
+    if ((x < -36 && z < 33) || (x > 30 && z < 6)) h = Math.min(h, top - 0.4);
+    if (z < -34) T.grass = 0.55 * sstep(-34, -36, z) * (Math.abs(z + 56) > 3 ? 1 : 0);
     T.h = h;
   },
   build(){
-    const top = 1.4;
-    /* 히라라 항구: 길 앞 부두 · 바다로 뻗은 부두 · 묶여 있는 배 */
-    slab(15, 46, -34.4, -30.6, top); slab(18, 27, -30.6, 18, top); roundHead(22.5, 18, 4.5, top);
-    for (const z of [-24, -12, 0, 12]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, 27.3, top + 0.25, z);
-    fishingBoat(32, -20, Math.PI / 2, '#2f6fb5'); fishingBoat(32, -6, Math.PI / 2, '#ffffff'); fishingBoat(33, 8, Math.PI / 2, '#2a9d8f');
-    /* 390번 국도(가운데 노란 선) · 시내 건물 · 야자수 */
-    for (let x = -46; x < 46; x += 8){ const y = top + 0.04; mesh(new THREE.BoxGeometry(8.05, 0.12, 4.6), L('#55595e'), null, x + 4, y, -35); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, y + 0.01, -35); }
-    houses([[-40, -50, '#e9e4d8'], [-31, -51, '#f2d9b8'], [-22, -50, '#e9e4d8'], [-13, -51, '#cfe3e8'], [-4, -50, '#f2d9b8'], [5, -51, '#e9e4d8'], [33, -50, '#cfe3e8'], [42, -51, '#e9e4d8']]);
-    for (const x of [-22, -16, -10, 2, 8]) palm(x, -31.6);
-    for (const x of [14, 30, 38]) palm(x, -39);
-    canopy(-16, -29.4, '#2f7fd0', '파라솔 대여', { poi: 'rental', label: '대여소에서 빌리기' });
-    hut(7, -38.6, '#f6f1e4', '#2fb4a8', '해변 매점', { poi: 'kiosk', label: '매점 메뉴 보기', cups: ['#ff9a2e', '#ffb627', '#5fd3c8', '#9bd34a'] });
-    tubeSeat(-8, -16, '#ff6fa8'); tubeSeat(2, -18, '#3aa0ff'); matSeat(-12, -24.5, '#2f7fd0', '#ffffff'); matSeat(4, -24, '#ff8a2a');
-    signBoard(-13, -32.4, top, Math.PI, '파이나가마 비치', 'パイナガマビーチ · 히라라', '#0a5cb4');
-    signBoard(16.5, -37.6, top, 0, '히라라 항구', '平良港 · 투어 배 타는 곳', '#3a3a40');
-    coralBuild(PG_CORAL); ROCKSPOTS = ROCKSPOTS.concat([[-25, -8], [-25, 6], [-24, 18], [14, -6], [14, 10]].map(([x, z]) => ({ x, z, r: 3 })));
+    const top = 1.4, pave = L('#c9c6bd'), wall = L('#f4f1ea'), glass = L('#5b7f95');
+    /* 히라라항: 넓은 콘크리트 부두(시모자토 배 대는 곳) · 왼쪽 긴 방파제 · 오른쪽 페리 부두 */
+    slab(-46, 46, -30, -20, top); slab(-46, -36, -20, 34, top); slab(30, 46, -20, 6, top); roundHead(-41, 34, 5, top);
+    for (const x of [-30, -18, -6, 8, 20]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, x, top + 0.25, -20.6);
+    for (const z of [-10, 4, 18]) mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.5, 10), dark, null, -35.4, top + 0.25, z);
+    ladder(-12, -20, 'z', 1, top); ladder(14, -20, 'z', 1, top); ladder(-36, 8, 'x', 1, top);
+    fishingBoat(-29, -10, 0, '#ffffff'); fishingBoat(-29, 6, 0, '#2f6fb5'); fishingBoat(24, -10, Math.PI, '#2a9d8f'); fishingBoat(4, -13.5, Math.PI / 2, '#ffd21f');
+    hut(38, -12, '#ffffff', '#2f6fb5', '다라마 페리 매표소');
+    signBoard(-24, -27.6, top, 0, '히라라항', '平良港 · 시모자토 배 대는 곳', '#3a3a40');
+    /* 항구 길(부두 앞) · 파다 숍 오른쪽 골목 · 뒤쪽 390번 국도 */
+    const road = (cx, cz, w, d) => mesh(new THREE.BoxGeometry(w, 0.12, d), L('#55595e'), null, cx, top + 0.04, cz);
+    for (let x = -46; x < 46; x += 8){ road(x + 4, -32.3, 8.05, 4.6); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -32.3); road(x + 4, -56, 8.05, 5.4); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -56); }
+    road(10, -44.2, 4.4, 19.6);
+    signBoard(20, -58.8, top, 0, '390', '국도 · 히라라 시내', '#1f5fae', '#ffffff', 2.2);
+    /* 파다 숍 왼쪽: 호텔 · 해산물 식당 / 오른쪽 골목 건너: 크루즈 회사 큰 건물 */
+    const bld = (x, z, w, d, hgt, col, rows) => { mesh(new THREE.BoxGeometry(w, hgt, d), col, null, x, top + hgt / 2, z); addBlock(x, z, w, d, top + hgt);
+      for (let r = 0; r < rows; r++) mesh(new THREE.BoxGeometry(w * 0.86, 0.5, 0.06), glass, null, x, top + 1.6 + r * (hgt - 1.2) / rows, z + d / 2 + 0.03); };
+    bld(-12.5, -42, 9, 7, 11, wall, 4); signBoard(-12.5, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
+    bld(-25, -41, 7, 6, 3.4, L('#e8dcc8'), 1); signBoard(-25, -37.4, top, 0, '해산물 식당', '海の幸', '#c94a3a', '#ffffff', 2.2);
+    bld(25, -44, 16, 12, 6.5, L('#efe3c4'), 2); signBoard(19, -37.4, top, 0, '크루즈 회사', '미야코지마 크루즈', '#0b4f6c', '#ffffff', 2.4);
+    houses([[-38, -64, '#e9e4d8'], [-28, -65, '#f2d9b8'], [-18, -64, '#cfe3e8'], [-8, -65, '#e9e4d8'], [2, -64, '#f2d9b8'], [12, -65, '#cfe3e8'], [22, -64, '#e9e4d8'], [32, -65, '#f2d9b8'], [-40, -46, '#e9e4d8']]);
+    for (const [x, z] of [[-6, -36.6], [6.2, -36.6], [-19, -36.6], [-33, -36.6], [34, -36.6], [-30, -50], [30, -52]]) palm(x, z);
+    /* 남서쪽 파이나가마 비치 가는 길 안내 */
+    signBoard(-42, -36.4, top, Math.PI / 2, '← 파이나가마 비치', '걸어서 약 5분', '#0a5cb4', '#ffffff', 2.4);
     farHill(-80, 560, 420, 16, 0.22); farBridge(260, 520, 120, 900, 4, 7); farHill(-700, 300, 120, 12, 0.3);
   },
-  decor: OKI_DECOR(140), fish: OKI_FISH,
-  jelly: null, octo: 0, turtle: null, staticIds: ['clam', 'blackcuc', 'bluestar', 'table'],
+  decor: OKI_DECOR(60), fish: OKI_FISH.slice(0, 6),
+  jelly: null, octo: 0, turtle: null, staticIds: ['clam', 'blackcuc'],
 },
 {
   id: 'maehama', short: '마에하마 비치', label: '미야코지마 마에하마 비치', country: '일본', region: '미야코섬 남서쪽', mr: 'miyako', type: '서핑 해변', drinks: 'oki', ll: [24.7345, 125.264],
@@ -2644,9 +2650,9 @@ SPOTS.push(
 /* 기존 6곳에 지도 정보 */
 for (const [id, mr, region, ll] of [['panpo', 'jeju', '제주시 한경', [33.3667, 126.1987]], ['geumneung', 'jeju', '제주시 한림', [33.3897, 126.2353]], ['munseom', 'jeju', '서귀포', [33.2281, 126.5674]], ['jangho', 'gangwon', '삼척', [37.287, 129.315]], ['jukdo', 'gangwon', '양양', [37.9715, 128.761]], ['yoshino', 'miyako', '미야코섬 동쪽', [24.7462, 125.445]]]) Object.assign(SPOTS.find(s => s.id === id), { mr, region, ll });
 /* 지역 순서: 제주 → 강원(북→남) → 미야코지마 */
-const SPOT_ORDER = ['panpo', 'geumneung', 'iho', 'jungmun', 'munseom', 'baekseom', 'cheonjin', 'sokcho', 'surfyy', 'hajodae', 'jukdo', 'jangho', 'galnam', 'aragusuku', 'yoshino', 'sunayama', 'painagama', 'nakanoshima', 'maehama'];
+const SPOT_ORDER = ['panpo', 'geumneung', 'iho', 'jungmun', 'munseom', 'baekseom', 'cheonjin', 'sokcho', 'surfyy', 'hajodae', 'jukdo', 'jangho', 'galnam', 'aragusuku', 'yoshino', 'sunayama', 'hirara', 'nakanoshima', 'maehama'];
 SPOTS.sort((a, b) => SPOT_ORDER.indexOf(a.id) - SPOT_ORDER.indexOf(b.id));
-/* ===== 야비지 (八重干瀬): 목록에는 없고, 히라라 파다 숍(파이나가마 비치)에서 접수하고 배를 타야만 가는 바다 =====
+/* ===== 야비지 (八重干瀬): 목록에는 없고, 히라라 항구 파다 숍에서 접수하고 배를 타야만 가는 바다 =====
    일본에서 가장 큰 산호초 무리. 넓은 산호 평원(얕은 곳 약 2m)과 그 사이 파란 물길(약 10m), 북쪽은 깊은 낭떠러지 */
 const YB_POINTS = [
   { x: -16, z: 4, name: '테이블 산호 정원', say: '여기가 테이블 산호 정원! 🪸\n야비지는 일본에서 테이블 산호가 제일 많아요' },
@@ -7037,6 +7043,7 @@ function slideRunLen(x, z, gh, fx, fz, deep, inB){
     if (wet && groundH(ex + fx * (Lr + 12), ez + fz * (Lr + 12)) < -0.4) return Lr; }
   return 0; }
 function findSlideSpot(){
+  if (SPOT.noSlide) return null;   /* 항구(투어 출발지)엔 미끄럼틀을 두지 않는다 */
   const st = SPOT.start, B = SPOT.bounds, inB = (x, z, m) => x > B.minX + m && x < B.maxX - m && z > B.minZ + m && z < B.maxZ - m; SLIDE.diag = [];
   const clear = (x, z, cl) => !SEATS.some(s => Math.hypot(s.x - x, s.z - z) < cl) && !POIS.some(p => Math.hypot(p.x - x, p.z - z) < cl) && !(SEA.boat && Math.hypot(SEA.boat.x - x, SEA.boat.z - z) < 9) && !SEA.cliffs.some(c => Math.hypot(c.sx - x, c.sz - z) < 9 || Math.hypot(c.ex - x, c.ez - z) < 9);
   for (let lv = 0; lv < SLIDE_LV.length; lv++){ const O = SLIDE_LV[lv];
@@ -8094,7 +8101,7 @@ function ybSay(text, key, hold = 7){ const g = YB.guide; if (!g?.on) return; if 
 function ybBuildBooth(){
   YB.booth = null; YB.poi = null; if (!SPOT || SPOT.mr !== 'miyako' || SPOT.tour) return;
   const s = SPOT.start, rent = POIS.find(p => p.type === 'rental'); let best = null, bs = 1e9;
-  /* 실제 파다 숍은 히라라(파이나가마 비치 앞 항구 쪽)에 하나뿐이라, 그 바다에서만 정해진 자리에 짓는다 */
+  /* 실제 파다 숍은 히라라 항구 앞 하나뿐이라, 그 바다에서만 정해진 자리에 짓는다 */
   if (!SPOT.pada) return; best = { x: SPOT.pada.x, z: SPOT.pada.z, gh: groundH(SPOT.pada.x, SPOT.pada.z) };
   /* 1차: 시작 자리 둘레 평평한 모래 · 2차: 모래언덕 해변처럼 높낮이가 있으면 조금 너그럽게(대여소 둘레까지) */
   for (const [o, rMax, hMax, tol] of [[s, 18, 4, 0.5], ...(rent ? [[rent, 16, 6, 0.85]] : []), [s, 24, 12, 0.6]]){ if (best) break;
@@ -8349,11 +8356,11 @@ function ybCheckIn(from){ const bt = YB.booth;
   YB.greetT = time + 30; ybOpenCard(true); track('pada_checkin');
   if (from === 'start' && !TOUCH) toast('파다 숍에 왔어요! 접수하고 장비를 받으면 파다 요트로 출발해요', 'found');
   return true; }
-/* 어디서든 파다 숍 접수로: 실제 파다 숍이 있는 히라라(파이나가마 비치)로 옮긴 뒤 접수 */
-const PADA_SPOT = 'painagama';
+/* 어디서든 파다 숍 접수로: 실제 파다 숍이 있는 히라라 항구로 옮겨 숍 바로 앞에서 접수 */
+const PADA_SPOT = 'hirara';
 function ybGoCheckIn(from){ if (switching || !SPOT || SPOT.tour || WORLD !== 'sea') return;
   if (SPOT.id === PADA_SPOT){ ybCheckIn(from); return; }
-  switchSpot(PADA_SPOT); let n = 0; const w = () => { if ((switching || SPOT?.id !== PADA_SPOT) && n++ < 60) setTimeout(w, 120); else if (ybCheckIn(from) && !TOUCH) toast('히라라 파다 숍에 왔어요! 실제 파다 숍도 이 자리(파이나가마 비치 앞 항구 쪽)에 있어요', 'found'); }; setTimeout(w, 150); }
+  switchSpot(PADA_SPOT); let n = 0; const w = () => { if ((switching || SPOT?.id !== PADA_SPOT) && n++ < 60) setTimeout(w, 120); else if (ybCheckIn(from) && !TOUCH) toast('히라라 파다 숍에 왔어요! 실제 파다 숍도 바로 이 자리(히라라항 앞)에 있어요', 'found'); }; setTimeout(w, 150); }
 function ybGoBtn(){ if (YB_EVENT){ if (!ybReady()) ybPack(); if (ybReady()) ybDepart(); return; }
   const sl = ybSlot(); if (ybUsed() || !ybReady()) return; if (sl.open){ ybDepart(); return; } YB.resv = sl.key; ybRenderCard(); ybSay(`${sl.s.name} 배 예약 완료!\n시간이 되면 이 바다에서 바로 태워 줄게요`, 'resv', 7); toast(`${sl.tomorrow ? '내일 ' : ''}${sl.s.name} 야비지 배를 예약했어요 · ${ybWait(sl.wait)} 남았어요`, 'found'); }
 function ybDepart(force){
@@ -8482,7 +8489,7 @@ function ybUpdate(dt){
   chip.classList.toggle('hidden', !showChip);
   if (SPOT.tour){ const sk = started && !seaPanel() && ((YB.stage === 'cruise' && YB.t > 3) || YB.stage === 'back'); chip.classList.toggle('hidden', !sk); if (sk){ const t = YB.stage === 'cruise' ? '빨리 도착하기 ›' : '빨리 돌아가기 ›'; if (chip.textContent !== t) chip.textContent = t; chip.classList.remove('ok'); } }
   if (showChip){ const miss = ybMissing(), need = miss.find(i => i.need), sl = ybSlot(), resv = YB.resv && YB.resv === sl.key;
-    const here = SPOT.id === PADA_SPOT, t = YB_EVENT ? (here ? (TOUCH ? '파다 숍 접수 ›' : '파다 야비지 투어 · 누르면 파다 숍에서 접수해요 ›') : (TOUCH ? '히라라 파다 숍으로 ›' : '파다 야비지 투어 · 누르면 히라라 파다 숍으로 가요 ›')) : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
+    const here = SPOT.id === PADA_SPOT, t = YB_EVENT ? (here ? (TOUCH ? '파다 숍 접수 ›' : '파다 야비지 투어 · 누르면 파다 숍에서 접수해요 ›') : (TOUCH ? '파다 숍으로 ›' : '파다 야비지 투어 · 누르면 히라라 항구 파다 숍 앞으로 가요 ›')) : need ? `야비지 준비 ${YB_ITEMS.length - miss.length}/${YB_ITEMS.length} · ${need.name}` : sl.open ? `${sl.s.name} 배 출발! 가이드에게 가요 · ${ybWait(sl.left)}` : resv ? `${sl.s.name} 배 예약 · ${ybWait(sl.wait)} 남음` : `준비 끝! 다음 배 ${sl.s.name} · ${ybWait(sl.wait)}`;
     if (chip.textContent !== t) chip.textContent = t; chip.classList.toggle('ok', !need && sl.open); }
   /* 예약한 배 시간이 되면: 미야코 바다에 있고 준비가 끝났으면 바로 태운다 */
   if (YB.resv && !SPOT.tour && started && !ybUsed()){ const sl = ybSlot();
@@ -8870,13 +8877,13 @@ function q3Tick(dt){
   const title = cur === 1 ? `물고기 3마리 찾기 (${n}/3)` : Q3_STEPS[cur].t;
   const sub = cur === 0 ? (swim ? (TOUCH ? '▼잠수 버튼을 꾹 눌러 물속으로!' : 'Shift를 꾹 눌러 물속으로!') : t ? `노란 화살표를 따라 바다로 · ${Math.round(d)}m` : '바다 쪽으로 걸어가요')
     : cur === 1 ? (t ? (d > 3 ? `화살표 쪽 물속에 물고기가 있어요 · ${Math.round(d)}m` : (swim && !DIVE.on ? '여기 아래! 잠수해서 가까이 가요' : '가까이 가면 도감에 쏙!')) : '물속을 둘러봐요. 다른 바다에도 친구가 많아요')
-    : '히라라 노란 파다 숍(파이나가마 비치 앞)에서 접수하고 장비를 받아 파다 요트를 타요. 언제든 출발!';
+    : '히라라 항구 앞 노란 파다 숍에서 접수하고 장비를 받아 파다 요트를 타요. 언제든 출발!';
   const key = cur + '|' + title + '|' + sub; if (key === Q3.key) return; Q3.key = key;
   w.querySelector('.q3t').textContent = title; w.querySelector('.q3s').textContent = sub; w.querySelector('.q3go').classList.toggle('hidden', cur !== 2);
   w.querySelectorAll('.q3d i').forEach((e, i) => { e.className = Q3.s[i] ? 'ok' : i === cur ? 'cur' : ''; });
 }
-/* 시작 화면 '파다와 야비지 투어 가기': 실제 투어처럼 먼저 히라라(파이나가마 비치 앞 항구 쪽)의 노란 파다 숍 앞에서 시작해 접수(장비 받기)부터 한다.
-   다른 바다를 골랐으면 파이나가마 비치로 옮긴 뒤 시작. 출발은 접수 카드에서, 투어가 끝나면 그 해변으로 돌아온다 */
+/* 시작 화면 '파다와 야비지 투어 가기': 실제 투어처럼 먼저 히라라 항구 앞 노란 파다 숍 앞에서 시작해 접수(장비 받기)부터 한다.
+   다른 바다를 골랐으면 히라라 항구(파다 숍)로 옮긴 뒤 시작. 출발은 접수 카드에서, 투어가 끝나면 그 해변으로 돌아온다 */
 function sEvtGo(){ if (WORLD !== 'sea' || switching || started) return; EVT_GO = true; track('event_btn');
   const begin = () => { if (started) return; startWithNick(false); if (!started){ EVT_GO = false; return; }
     setTimeout(() => { if (!ybCheckIn('start')){ ybPack(); ybDepart(true); } }, 380); };
