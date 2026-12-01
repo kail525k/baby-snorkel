@@ -8405,7 +8405,7 @@ function ybDepart(force){
 function ybBoardStart(){
   if (P.sit) standUp(); P.surf = null; YB.stage = 'board'; ybOpenCard(false);
   const X = HRB_PLANK.x, G0 = ybGuide(), route = [[X, -33.2, 'g'], [X, HRB_PLANK.z0, 'g'], [X, HRB_PLANK.z1, 'p'], [X, -18.4, 'd']];
-  YB.bd = { ph: 'walk', t: 0, u: 0, me: { x: P.x, z: P.z, pts: route.concat([['seat', -0.5, -3.3]]), i: 0 }, gd: { x: G0.x, z: G0.z, pts: route.concat([['seat', 0.6, -3.3]]), i: 0 } };
+  YB.bd = { ph: 'walk', t: 0, u: 0, me: { x: P.x, z: P.z, pts: route.concat([['seat', -0.5, -3.3]]), i: 0 }, gd: { x: G0.x, z: G0.z, pts: [[X + 1.1, -33.2, 'g'], [X + 1.1, HRB_PLANK.z0 - 0.9, 'g']].concat(route.slice(1), [['seat', 0.6, -3.3]]), i: 0 } };   /* 가이드는 오른쪽에서 나란히 걷다가 건널판 앞에서 먼저 건너요 */
   hrBoatAt(0); ybSay(TOUCH ? '배는 숍 앞 부두에 있어요! 따라와요 💛' : '배는 숍 바로 앞 부두에 있어요! 저 따라와요 💛\n건널판은 천천히 건너요', 'board', 6);
 }
 function ybBoardDone(){ if (YB.stage !== 'board') return; YB.stage = 'depart'; YB.bd = null; switchSpot('yabiji'); $('#vSub').textContent = '파다 가이드와 함께 · 히라라항을 떠나 야비지로 가는 중'; }
@@ -8419,7 +8419,7 @@ function ybBoardWalk(o, dt, sp){ let left = sp * dt;
   return o.i >= o.pts.length; }
 function ybBoardStep(dt){ const B = YB.bd, G0 = ybGuide(); if (!B || !HRB){ YB.stage = ''; return; } B.t += dt; hrBoatAt(B.u);
   if (B.ph === 'walk'){
-    const gDone = ybBoardWalk(B.gd, dt, B.t < 0.6 ? 0 : 3.3), mDone = ybBoardWalk(B.me, dt, B.t < 1.2 ? 0 : 3.1);
+    const gDone = ybBoardWalk(B.gd, dt, B.t < 0.9 ? 0 : 3.2), mDone = ybBoardWalk(B.me, dt, B.t < 1.0 ? 0 : 3.0);
     P.x = B.me.x; P.z = B.me.z; P.feet = ybBoardY(P.x, P.z, B.me.m); P.mode = 'land'; P.grounded = true; P.vy = 0; P.moving = !mDone && B.t >= 1.2; if (B.me.yaw != null) P.yaw = lerpAngle(P.yaw, mDone ? HRB.yaw : B.me.yaw, 1 - Math.exp(-dt * 10));
     if (P.moving) CAM.yaw = lerpAngle(CAM.yaw, P.yaw, 1 - Math.exp(-dt * 2.5));
     G0.x = B.gd.x; G0.z = B.gd.z; G0.y = ybBoardY(G0.x, G0.z, B.gd.m) + 0.4; G0.mv = !gDone && B.t >= 0.6; G0.st = G0.mv ? 'walk' : 'idle'; if (B.gd.yaw != null) G0.yaw = gDone ? lerpAngle(G0.yaw, HRB.yaw + Math.PI, 1 - Math.exp(-dt * 6)) : B.gd.yaw;
