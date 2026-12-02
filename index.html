@@ -2587,7 +2587,7 @@ SPOTS.push(
     const top = 1.4;
     let h = z < -30.4 ? top : z < -20 ? top - 0.4 : -3.4 - sstep(-20, 36, z) * 2.6 - fbm(x * 0.08, z * 0.08) * 0.6;   /* 부두 밑은 콘크리트 판 아래로 숨김 */
     if ((x < -36 && z < 33) || (x > 30 && z < 6)) h = Math.min(h, top - 0.4);
-    if (z < -34) T.grass = 0.55 * sstep(-34, -36, z) * (Math.abs(z + 56) > 3 ? 1 : 0);
+    if (z < -34){ T.conc = sstep(-34, -35, z) * 0.9; T.grass = z < -60 ? 0.5 * sstep(-60, -62, z) : 0; }   /* 시내는 포장된 땅 */
     T.h = h;
   },
   build(){
@@ -2606,15 +2606,31 @@ SPOTS.push(
     for (let x = -46; x < 46; x += 8){ road(x + 4, -32.3, 8.05, 4.6); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -32.3); road(x + 4, -56, 8.05, 5.4, asB); mesh(new THREE.BoxGeometry(5, 0.13, 0.18), L('#f2c230'), null, x + 4, top + 0.05, -56); }
     road(-35.5, -44.2, 4.4, 19.6, asC); road(36, -44.2, 4.4, 19.6, asC);
     signBoard(20, -58.8, top, 0, '390', '국도 · 히라라 시내', '#1f5fae', '#ffffff', 2.2);
-    /* 파다 숍(왼쪽 부두 뿌리 앞 모퉁이) 오른쪽으로: 호텔 · 해산물 식당 · 식당 / 왼쪽 골목 건너: 히라라항 터미널 */
+    /* 파다 숍(왼쪽 부두 뿌리 앞 모퉁이) 오른쪽으로: 격자벽 호텔 · 해산물 식당 · 식당 / 숍 뒤: 제3 주차장 / 왼쪽 골목 건너: 수영장 있는 10층 호텔 */
     const bld = (x, z, w, d, hgt, col, rows) => { mesh(new THREE.BoxGeometry(w, hgt, d), col, null, x, top + hgt / 2, z); addBlock(x, z, w, d, top + hgt);
       for (let r = 0; r < rows; r++) mesh(new THREE.BoxGeometry(w * 0.86, 0.5, 0.06), glass, null, x, top + 1.6 + r * (hgt - 1.2) / rows, z + d / 2 + 0.03); };
-    { const f = texMat('facade', 0.9, 1.33), fs = texMat('facade', 0.78, 1.33); bld(-18, -42.5, 8, 7, 11, [fs, fs, wall, wall, f, f], 0); } signBoard(-18, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
+    { const W = L('#f4f4f1'), f = texMat('lattice', 0.8, 0.9), fs = texMat('lattice', 0.7, 0.9); bld(-18, -42.5, 8, 7, 11, [fs, fs, W, W, f, f], 0); } signBoard(-18, -37.6, top, 0, '호텔', 'HOTEL', '#7a5a9a', '#ffffff', 1.8);
     bld(-5, -41, 7, 6, 3.4, L('#e8dcc8'), 1); signBoard(-5, -37.4, top, 0, '해산물 식당', '海の幸', '#c94a3a', '#ffffff', 2.2);
     bld(10, -41.5, 8, 6, 4, L('#f2e6d0'), 1); signBoard(10, -37.6, top, 0, '식당', '食堂', '#d0802a', '#ffffff', 1.6);
-    { const f = texMat('facade', 0.8, 0.7, '#fff6e2'), fs = texMat('facade', 1.1, 0.7, '#fff6e2'); bld(-42, -45, 7, 10, 5, [fs, fs, L('#efe3c4'), L('#efe3c4'), f, f], 0); } signBoard(-42, -38.8, top, 0, '히라라항 터미널', '平良港ターミナル', '#0b4f6c', '#ffffff', 2.4);
+    /* 왼쪽 골목 건너: 수영장 있는 10층 하얀 호텔 + 골목 쪽 야자수 화단 · 가드레일, 그 너머 북쪽에 히라라항 터미널(안내판) */
+    { const W = L('#f4f4f1'), f = texMat('apt', 0.8, 2.2, '#fbfbf8'), f2 = texMat('apt', 1.1, 2.2, '#fbfbf8'); bld(-42.2, -47, 7, 10, 20, [f2, f2, W, W, f, f], 0);
+      mesh(new THREE.BoxGeometry(1.0, 0.35, 9.6), L('#6e8f4a'), null, -38.2, top + 0.18, -46.6);
+      for (let z = -51.2; z <= -42.2; z += 0.9) mesh(new THREE.BoxGeometry(0.08, 0.55, 0.08), W, null, -37.85, top + 0.28, z); mesh(new THREE.BoxGeometry(0.1, 0.18, 9.2), W, null, -37.85, top + 0.52, -46.7); }
+    signBoard(-42.2, -40.6, top, 0, '← 히라라항 터미널', '平良港ターミナル', '#0b4f6c', '#ffffff', 2.4);
+    /* 파다 숍 뒤(육지 쪽) 제3 주차장: 차 · 빨간 줄 말뚝 · P 표지판 */
+    { const W = L('#f4f4f1'); mesh(new THREE.BoxGeometry(10, 0.08, 11), texMat('asphalt', 2.5, 2.8, '#f2f2f0'), null, -28.2, top + 0.05, -48.6);
+      for (let k = 0; k <= 4; k++) mesh(new THREE.BoxGeometry(0.1, 0.02, 2.6), W, null, -32.4 + k * 2.4, top + 0.1, -51.6);
+      const car = (x, z, c) => { const g = new THREE.Group(); g.position.set(x, top + 0.09, z); BUILD.parent.add(g); const m = L(c);
+        mesh(new THREE.BoxGeometry(1.35, 0.62, 2.9), m, g, 0, 0.5, 0); mesh(new THREE.BoxGeometry(1.25, 0.6, 1.7), m, g, 0, 1.1, -0.25); mesh(new THREE.BoxGeometry(1.27, 0.42, 1.55), glass, g, 0, 1.12, -0.25);
+        for (const [wx, wz] of [[-0.66, 0.95], [0.66, 0.95], [-0.66, -0.95], [0.66, -0.95]]){ const w = mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 10), dark, g, wx, 0.28, wz); w.rotation.z = Math.PI / 2; }
+        addBlock(x, z, 1.5, 3, top + 1.4); };
+      car(-31.2, -51.7, '#f2f2f2'); car(-28.8, -51.6, '#2f4fb5'); car(-26.4, -51.7, '#8fc8da'); car(-24.0, -51.6, '#d8bcb2');
+      const pole = L('#f4f4f4'), red = L('#d8443a');
+      for (let x = -32.8; x <= -23.6; x += 1.5){ mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), pole, null, x, top + 0.4, -53.9); mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.12, 8), red, null, x, top + 0.62, -53.9); }
+      const ps = new THREE.Group(); ps.position.set(-23.6, top, -53.6); BUILD.parent.add(ps); mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8), L('#9aa0a6'), ps, 0, 1.3, 0);
+      mesh(new THREE.PlaneGeometry(0.62, 0.74), new THREE.MeshLambertMaterial({ map: textTex('P', { bg: '#1f4fb5', fg: '#ffffff', size: 120, sub: '제3 주차장', subSize: 30, w: 256, h: 300 }), side: THREE.DoubleSide }), ps, 0, 2.3, 0); }
     houses([[-38, -64, '#e9e4d8'], [-28, -65, '#f2d9b8'], [-18, -64, '#cfe3e8'], [-8, -65, '#e9e4d8'], [2, -64, '#f2d9b8'], [12, -65, '#cfe3e8'], [22, -64, '#e9e4d8'], [32, -65, '#f2d9b8'], [24, -44, '#e9e4d8'], [26, -52, '#cfe3e8']]);
-    for (const [x, z] of [[-24, -36.6], [-11.5, -36.6], [3, -36.6], [18, -36.6], [31, -36.6], [-26, -50], [30, -50]]) palm(x, z);
+    for (const [x, z] of [[-24, -36.6], [-11.5, -36.6], [3, -36.6], [18, -36.6], [31, -36.6], [-38.2, -43], [-38.2, -50], [30, -50]]) palm(x, z);
     /* 남서쪽 파이나가마 비치 가는 길 안내 */
     signBoard(-44.5, -35.6, top, Math.PI / 2, '← 파이나가마 비치', '걸어서 약 5분', '#0a5cb4', '#ffffff', 2.4);
     farHill(-80, 560, 420, 16, 0.22); farBridge(260, 520, 120, 900, 4, 7); farHill(-700, 300, 120, 12, 0.3);
