@@ -834,6 +834,26 @@ function gridSample(arr, x, z){
 }
 const terrainH = (x, z) => gridSample(HG, x, z);
 const rockAt = (x, z) => gridSample(RG, x, z);
+/* 물건 자동 충돌: 바다를 지을 때 땅 위에 놓인 물건(기둥 · 표지판 · 상자 · 바위 · 의자 등) 가운데 아직 밟을 자리가 없는 것에
+   상자 모양 자리를 만들어 준다. 낮은 건 올라서고, 높은 건 막히고, 점프로 닿는 높이면 뛰어올라 넘어갈 수 있다.
+   물 위 · 물속 물건, 투명한 것, 공중에 떠 있는 것(지붕 · 잎 · 깃발), 아주 큰 것, noCol 표시한 것은 건너뛴다 */
+const AUTO_COL = { added: 0, list: [] }; window.__autoCol = AUTO_COL;
+function autoSolid(root){
+  root.updateMatrixWorld(true); const bb = new THREE.Box3(), list = [];
+  root.traverse(o => {
+    if (!o.isMesh || !o.visible) return; for (let a = o; a; a = a.parent) if (a.userData?.noCol) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material]; if (ms.some(m => !m || m.transparent || m.opacity < 1 || m.depthWrite === false)) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+    const w = bb.max.x - bb.min.x, d = bb.max.z - bb.min.z, h = bb.max.y - bb.min.y, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+    if (h < 0.35 || w > 9 || d > 9 || w * d > 25 || (w < 0.05 && d < 0.05)) return;   /* 큰 것(지붕 · 큰 바위 · 다리)은 따로 지은 자리를 씀 */
+    if (/Tube|Torus|Plane|Ring|Circle|Shape/.test(o.geometry.type)) return;   /* 휘거나 얇은 면은 상자로 막으면 어색해서 건너뜀 */
+    if (terrainH(cx, cz) < -0.3) return;   /* 물 위 · 물속은 건너뜀(배는 따로) */
+    const g = groundH(cx, cz), ix = w * 0.4, iz = d * 0.4, gmin = Math.min(g, groundH(cx - ix, cz - iz), groundH(cx + ix, cz - iz), groundH(cx - ix, cz + iz), groundH(cx + ix, cz + iz));
+    if (bb.min.y > gmin + 0.4 || bb.max.y < g + 0.35 || g >= bb.max.y - 0.15) return;   /* 바닥에 닿아 있는 것만(지붕처럼 벽 위에 얹힌 건 제외) */
+    list.push([cx, cz, Math.max(0.24, w), Math.max(0.24, d), bb.max.y, o.geometry.type + ':' + (ms[0].color ? ms[0].color.getHexString() : ''), +(bb.max.y - g).toFixed(2)]);
+  });
+  for (const b of list) addBlock(b[0], b[1], b[2], b[3], b[4]); AUTO_COL.added = list.length; AUTO_COL.list = list;
+}
 function addBlock(cx, cz, w, d, top){ COL.blocks.push({ x0: cx - w / 2, x1: cx + w / 2, z0: cz - d / 2, z1: cz + d / 2, top }); }
 function groundH(x, z){
   let h = terrainH(x, z);
@@ -2694,7 +2714,11 @@ function hrPadaBoat(){
   /* 건널판: 부두 → 배 */
   const pk = mesh(new THREE.BoxGeometry(0.9, 0.08, HRB_PLANK.z1 - HRB_PLANK.z0 + 0.3), L('#b07a48'), null, HRB_PLANK.x, (1.4 + HRB_DECK) / 2, (HRB_PLANK.z0 + HRB_PLANK.z1) / 2); pk.rotation.x = Math.atan2(1.4 - HRB_DECK, HRB_PLANK.z1 - HRB_PLANK.z0);
   HRB = { g, plank: pk, x: 0, z: 0, yaw: 0, curve: new THREE.CatmullRomCurve3(HRB_PATH.map(([x, z]) => new THREE.Vector3(x, 0, z))) };
-  hrBoatAt(0); }
+  hrBoatAt(0); g.userData.noCol = true;
+  /* 매여 있는 동안은 밟을 수 있게: 갑판 · 선실(지붕까지 점프로 올라감) — 부두에서 뛰어내려도 물에 안 빠져요 */
+  const box = (x0, x1, z0, z1, top) => { const cs = [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].map(([a, b]) => hrLocal(a, b)), xs = cs.map(c => c.x), zs = cs.map(c => c.z);
+    addBlock((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2, Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), top); };
+  box(-1.6, 2.05, -4.2, 3.4, HRB_DECK);   /* 부두 쪽 틈(0.4m)도 메워 걸어서 넘어가도 안 빠지게 */ box(-1.0, 1.0, 3.4, 5.0, HRB_DECK - 0.05); box(-1.1, 1.1, 0.1, 2.5, HRB_DECK + 1.42); }
 function hrBoatAt(u){ const c = HRB.curve, p = c.getPointAt(u), t = c.getTangentAt(Math.min(0.999, Math.max(0.001, u))); HRB.x = p.x; HRB.z = p.z; HRB.yaw = Math.atan2(t.x, t.z);
   HRB.g.position.set(p.x, Math.sin(time * 1.6) * 0.05, p.z); HRB.g.rotation.set(Math.sin(time * 1.3) * 0.02, HRB.yaw, Math.sin(time * 1.1) * 0.025); }
 /* 배 기준 자리(lx: 왼쪽(-)/오른쪽(+), lz: 고물(-)/이물(+)) → 바다 위 자리 */
@@ -2825,7 +2849,7 @@ function buildSpot(id){
   reseed(hashStr(def.id));
   try {
     rebuildGrid(); buildTerrainMesh(); updateDepthTex();
-    def.build(); def.decor(); buildMore(def); ensureStatics(def); buildTreasure(def); markBuild();
+    def.build(); def.decor(); autoSolid(SG); buildMore(def); ensureStatics(def); buildTreasure(def); markBuild();
     buildFish(def); buildJellies(def.jelly); buildOctos(def.octo || 0); buildTurtle(def.turtle);
     if (SURF) buildSurf();
     seaFunBuild();
