@@ -2681,8 +2681,8 @@ for (const [id, mr, region, ll] of [['panpo', 'jeju', '제주시 한경', [33.36
 let HRB = null;
 const HRB_PATH = [[-28, -18], [-18, -18], [-8, -6], [-2, 22]], HRB_DECK = 0.9, HRB_PLANK = { x: -30.6, z0: -20.6, z1: -19.0 };
 function hrPadaBoat(){
-  const g = new THREE.Group(); BUILD.parent.add(g); const yel = L(PADA.yel), wh = L('#fbfbf8'), ink = L(PADA.ink), deck = L('#c8a070'), gl = new THREE.MeshPhongMaterial({ color: '#233848', specular: '#b8e2ff', shininess: 80 });
-  mesh(new THREE.BoxGeometry(3.2, 1.3, 7.6), wh, g, 0, 0.25, -0.4); { const bow = mesh(new THREE.CylinderGeometry(0.01, 1.6, 2.2, 3, 1), wh, g, 0, 0.25, 4.4); bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI; bow.scale.set(1, 1, 0.55); }
+  const g = new THREE.Group(); BUILD.parent.add(g); const yel = L(PADA.yel), wh = L('#fbfbf8'), ink = L(PADA.ink), deck = new THREE.MeshLambertMaterial({ color: '#c8a070', polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), gl = new THREE.MeshPhongMaterial({ color: '#233848', specular: '#b8e2ff', shininess: 80 });
+  mesh(new THREE.BoxGeometry(3.2, 1.24, 7.6), wh, g, 0, 0.22, -0.4); { const bow = mesh(new THREE.CylinderGeometry(0.01, 1.6, 2.2, 3, 1), wh, g, 0, 0.25, 4.4); bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI; bow.scale.set(1, 1, 0.55); }
   mesh(new THREE.BoxGeometry(3.26, 0.26, 7.66), yel, g, 0, 0.55, -0.4); mesh(new THREE.BoxGeometry(3.0, 0.06, 7.4), deck, g, 0, HRB_DECK - 0.03, -0.4);
   for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.08, 0.5, 7.2), wh, g, sx * 1.55, HRB_DECK + 0.25, -0.4);
   mesh(new THREE.BoxGeometry(2.2, 1.3, 2.4), wh, g, 0, HRB_DECK + 0.65, 1.3); mesh(new THREE.BoxGeometry(2.3, 0.12, 2.6), yel, g, 0, HRB_DECK + 1.36, 1.3); mesh(new THREE.BoxGeometry(2.0, 0.5, 0.05), gl, g, 0, HRB_DECK + 0.9, 2.52);
@@ -6673,7 +6673,7 @@ function makeBoat(parent){
   const hull = (sh, depth, y, mat, sc = 1) => { const hg = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 4, curveSegments: 14 }); hg.rotateX(Math.PI / 2); hg.scale(sc, 1, sc);
     const m = new THREE.Mesh(hg, mat); m.position.y = y; g.add(m); return m; };
   hull(top, 0.36, 0.08, SEAM.coral, 0.94); hull(rimS, 0.12, 0.34, SEAM.white, 1.0);
-  const deck = new THREE.Mesh(new THREE.ShapeGeometry(top, 14), new THREE.MeshLambertMaterial({ color: '#d9a46c' })); deck.rotation.set(-Math.PI / 2, 0, Math.PI); deck.scale.set(0.84, 0.84, 1); deck.position.y = 0.37; g.add(deck);
+  const deck = new THREE.Mesh(new THREE.ShapeGeometry(top, 14), new THREE.MeshLambertMaterial({ color: '#d9a46c', polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); deck.rotation.set(-Math.PI / 2, 0, Math.PI); deck.scale.set(0.84, 0.84, 1); deck.position.y = 0.37; g.add(deck);
   mesh(new THREE.BoxGeometry(1.2, 0.1, 0.36), SEAM.wood, g, 0, 0.45, -0.32); mesh(new THREE.BoxGeometry(1.0, 0.1, 0.3), SEAM.wood, g, 0, 0.45, 0.6);
   for (const [x, z] of [[-0.55, -0.02], [0.55, -0.02], [-0.42, 0.98], [0.42, 0.98]]) mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.35, 6), SEAM.white, g, x, 1.08, z);
   const stripe = canvasStripes(); const aw = mesh(new THREE.BoxGeometry(1.26, 0.05, 1.22), new THREE.MeshLambertMaterial({ map: stripe }), g, 0, 1.78, 0.48); aw.rotation.x = -0.05;
@@ -8223,11 +8223,11 @@ function ybBuildBoat(){
   const bx = YB_MOOR.x, bz = YB_MOOR.z, D = YB_DECK, T = YC_TOP, b = new THREE.Group(); b.position.set(bx, 0, bz); BUILD.parent.add(b);
   const hullW = L('#fbfbf8'), navy = L('#14284a'), gold = L('#e2b04a'), cush = L('#ffffff'), pil = L('#1f5d9e'), pil2 = L('#ff8a5a');
   const glass = new THREE.MeshPhongMaterial({ color: '#1c3244', specular: '#a8dcff', shininess: 90 }), chrome = new THREE.MeshPhongMaterial({ color: '#e4ebef', specular: '#ffffff', shininess: 80 });
-  const clear = new THREE.MeshPhongMaterial({ color: '#c8ecff', transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }), teak = new THREE.MeshLambertMaterial({ map: ycPlankTex() });
+  const clear = new THREE.MeshPhongMaterial({ color: '#c8ecff', transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }), teak = new THREE.MeshLambertMaterial({ map: ycPlankTex(), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });   /* 바닥이 선체 · 지붕 윗면과 겹쳐 깜빡이지 않게 앞으로 */
   /* 선체: 뾰족하게 들린 뱃머리 · 아래로 갈수록 좁아지는 V자 바닥 */
   { const g = new THREE.BoxGeometry(5.0, 2.0, 16.8, 2, 2, 20), p = g.attributes.position;
     for (let i = 0; i < p.count; i++){ let x = p.getX(i), y = p.getY(i); const z = p.getZ(i); if (z > 4.0){ const t = (z - 4.0) / 4.4; x *= Math.max(0.03, 1 - Math.pow(t, 1.4)); if (y > 0) y += t * 0.32; } if (y < 0) x *= 0.7; p.setXYZ(i, x, y, z); }
-    g.computeVertexNormals(); mesh(g, navy, b, 0, D - 1.02, 0); }
+    g.computeVertexNormals(); mesh(g, navy, b, 0, D - 1.06, 0); }
   for (const s of [-1, 1]){ mesh(new THREE.BoxGeometry(0.04, 0.16, 12.2), hullW, b, s * 2.505, 0.1, -2.2); mesh(new THREE.BoxGeometry(0.035, 0.4, 5.6), chrome, b, s * 2.5, 0.6, 0.6); mesh(new THREE.BoxGeometry(0.045, 0.32, 5.45), glass, b, s * 2.505, 0.6, 0.6); mesh(new THREE.BoxGeometry(0.03, 0.12, 12.2), L(PADA.yel), b, s * 2.51, 0.86, -2.2);
     mesh(new THREE.BoxGeometry(0.14, 0.06, 12.4), hullW, b, s * 2.45, D - 0.0, -2.0);
     for (let k = 0; k < 4; k++){ const ph = mesh(new THREE.TorusGeometry(0.09, 0.022, 6, 14), chrome, b, s * 2.51, 0.55, -6.9 + k * 0.85); ph.rotation.y = Math.PI / 2; sph(glass, b, s * 2.5, 0.55, -6.9 + k * 0.85, 0.02, 0.08, 0.08); }
