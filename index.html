@@ -252,6 +252,24 @@ body.touch .t{font-size:14.5px;padding:8px 14px;border-radius:12px;max-width:min
 .sti .btn{padding:8px 12px;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .stnote{margin:0;font-size:13px;line-height:1.55;color:#5f5546}
 .stnote.safe{background:#fff3e6;border-radius:12px;padding:9px 11px;color:#6b4a2a}
+/* 수익화 슬롯: 매점 협찬 카드 · 시작 화면 여행 제휴 한 줄 · 부모 확인 창 */
+#sponsorCard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(135deg,#fff6e6,#f2fffb);border-radius:14px;padding:9px 11px;box-shadow:inset 0 0 0 2px #eadcc0}
+#sponsorCard .spBadge{font-size:11px;font-weight:700;color:#8a7a5c;background:#fff;border:1px solid #e0d3b4;border-radius:99px;padding:3px 8px;white-space:nowrap}
+#sponsorCard .w{display:grid;gap:2px;min-width:0}
+#sponsorCard .w b{font-family:var(--display);font-weight:400;font-size:15px}
+#sponsorCard .w small{font-size:12px;color:#7a6f5c;line-height:1.4}
+#sponsorCard .btn{padding:7px 11px;font-size:13px;white-space:nowrap}
+#travelLine{margin:2px 4px 0;font-size:12.5px;line-height:1.55;color:#dfeef2}
+#travelLine button{border:0;background:none;color:#9fe3d2;text-decoration:underline;padding:0;font:inherit;cursor:pointer}
+#pgate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(7,48,66,.45);padding:16px}
+#pgate .box{width:min(340px,100%);background:var(--sand);border-radius:20px;padding:18px;display:grid;gap:10px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.28)}
+#pgate h3{font-family:var(--display);font-weight:400;font-size:19px;margin:0}
+#pgate p{margin:0;font-size:13.5px;line-height:1.55;color:#5f5546}
+#pgate .q{font-family:var(--display);font-size:22px}
+#pgate input{width:110px;margin:0 auto;padding:9px 10px;border-radius:12px;border:2px solid #eadcc0;font:inherit;font-size:18px;text-align:center}
+#pgate .row{display:flex;gap:8px;justify-content:center}
+#pgate .row button{padding:9px 14px;font-size:14px}
+#pgate .bad{color:#c0392b;font-size:12.5px;min-height:1em;margin:0}
 .held{display:flex;align-items:center;gap:7px;border-radius:14px;padding:5px 11px 5px 5px;background:#fff;font-size:14.5px;box-shadow:inset 0 0 0 2px var(--emerald);flex:none}
 .held canvas{width:32px;height:32px;border-radius:9px;background:#fff6e6}
 .held small{font-size:12px;color:#7a6f5c}
@@ -630,6 +648,7 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
   <header><h2><span id="stT">매점</span><small id="stSub"></small></h2><span class="pearl" title="내 진주"><i></i><b class="pearlN">0</b></span><button class="x" id="stClose">닫기</button></header>
   <div class="tabs" id="stTabs" role="tablist"></div>
   <div class="stbody" id="stBody"></div>
+  <div id="sponsorCard" hidden></div>
 </section>
 <section id="bagSheet" class="sheet hidden" aria-label="해녀 망사리">
   <header><h2><span>해녀 망사리</span><small id="bgSub"></small></h2><button class="x" id="bgClose">닫기</button></header>
@@ -766,6 +785,7 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
     <p class="nkmsg" id="sNickMsg">친구들 머리 위 이름표와 순위표에 보여요 · 8자까지</p>
     <div class="cta"><button class="btn primary" id="sGo">바다로 들어가기</button><button class="btn ghost" id="sGear"><span class="gl">장비 먼저 꾸미기</span><span class="gs">장비</span></button></div>
     <div class="next" id="sNext"></div>
+    <p id="travelLine" hidden></p>
   </div>
   <div id="sLook">
     <button type="button" class="slk" id="sLookL" aria-label="왼쪽 둘러보기"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -775,6 +795,18 @@ body.touch #bDown .ic svg{width:23px;height:23px}body.touch #bDown .ic span{font
 </div>
 <div id="fatal" class="hidden"></div>
 <div id="veil" class="hidden"><div><b id="vName"></b><small id="vSub"></small></div></div>
+
+<!-- 부모 확인 게이트: 아동용 앱에서 바깥 링크를 열 때 보호자가 직접 눌렀는지 가볍게 확인해요 -->
+<div id="pgate" class="hidden" role="dialog" aria-modal="true" aria-label="보호자 확인">
+  <div class="box">
+    <h3>보호자 확인이 필요해요</h3>
+    <p id="pgateDesc"></p>
+    <div class="q" id="pgateQ"></div>
+    <input id="pgateA" type="text" inputmode="numeric" autocomplete="off" aria-label="정답 입력">
+    <p class="bad" id="pgateMsg"></p>
+    <div class="row"><button type="button" class="btn" id="pgateNo">그만두기</button><button type="button" class="btn primary" id="pgateOk">열어 보기</button></div>
+  </div>
+</div>
 
 <script>
   // 3D 라이브러리를 못 불러오면 안내
@@ -812,6 +844,68 @@ const netNow = () => Date.now() + SRV.off;
 (async () => { if (!/^https?:$/.test(location.protocol)) return; try { const t0 = Date.now(), r = await fetch(location.pathname || '/', { method: 'HEAD', cache: 'no-store' }), t1 = Date.now(), d = Date.parse(r.headers.get('date') || '');
   if (!isFinite(d) || t1 - t0 > 3000) return; const off = d + 500 - (t0 + t1) / 2; SRV.ok = true; if (Math.abs(off) > 1500) SRV.off = Math.round(off); } catch (e){} })();
 document.body.classList.toggle('touch', TOUCH);
+
+/* ============================== 수익화 슬롯 ==============================
+   지금은 스폰서 문의(mailto)와 템플스테이 포털 같은 기본값만 보여요.
+   협찬이나 제휴가 정해지면 아래 두 줄만 바꾸면 돼요:
+     · SPONSOR:url → 토스 송금 링크나 카카오페이 링크로 바꾸면 그 주소로 열어요
+     · PARTNER.url → 아고다 제휴(어필리에이트) 링크로 바꾸면 그 주소로 열어요
+   링크가 비어 있으면('') 그 슬롯은 화면에 아예 안 나가요. */
+const MONETIZATION_CONFIG = {
+  store: {  /* 매점(#store) 아래 협찬 카드. 지역 상품 협찬이 정해지면 여기만 바꾸면 돼요 */
+    label: '협찬',
+    name: '이 바다 지역 상품 협찬 자리',
+    desc: '우리 매점에 여러분의 상품을 소개할게요. 협찬 문의는 아래 버튼으로',
+    url: '' + `mailto:kail525k@gmail.com?subject=${encodeURIComponent('[아기 스노클링] 매점 협찬 문의')}&body=${encodeURIComponent('매점 협찬 문의드립니다.\n· 서비스: baby-snorkel (아기 스노클링 바다 여행)\n· 협찬 상품:\n· 연락처:')}` || '',
+    newTab: false, gate: true, /* 아동용 앱이라 바깥 링크는 부모 확인 게이트를 지나요 */
+  },
+  travel: { /* 시작 화면 여행·숙소 제휴 한 줄. 아고다 등 제휴 링크가 정해지면 여기만 바꾸면 돼요 */
+    label: '바다로 떠나는 여행',
+    text: '이 바다로 실제 여행을 떠나시나요? 숙소는 여기서 찾아 보세요',
+    cta: '숙소 찾기',
+    url: '' + `mailto:kail525k@gmail.com?subject=${encodeURIComponent('[아기 스노클링] 여행·숙소 제휴 문의')}&body=${encodeURIComponent('여행·숙소 제휴 문의드립니다.\n· 서비스: baby-snorkel (아기 스노클링 바다 여행)\n· 제휴 내용:')}` || '',
+    newTab: false, gate: true,
+  },
+};
+const MAILTO_SPONSOR_INQUIRY = 'mailto:kail525k@gmail.com?subject=' + encodeURIComponent('[아기 스노클링] 스폰서·제휴 문의');
+/* 부모 게이트: 곱셈 한 문제로 보호자 확인. 맞으면 그 순간만 열어 줘요 */
+function parentGate(target, cb){
+  if (!target || !target.url){ if (cb) cb(false); return; }
+  const gate = $('#pgate'), a = $('#pgateA'), msg = $('#pgateMsg');
+  const A = 2 + Math.floor(Math.random() * 8), B = 2 + Math.floor(Math.random() * 8);
+  $('#pgateDesc').textContent = `아래 버튼을 누르면 바깥 사이트(${target.newTab ? '새 창' : '같은 창'})로 나가요. 아이 혼자 나가지 않게, 보호자께서 문제를 맞혀 주세요.`;
+  $('#pgateQ').textContent = `${A} × ${B} = ?`;
+  msg.textContent = ''; a.value = '';
+  const close = () => { gate.classList.add('hidden'); ok.onclick = no.onclick = a.onkeydown = null; };
+  const go = () => { close(); if (target.newTab) window.open(target.url, '_blank', 'noopener'); else location.href = target.url; if (cb) cb(true); };
+  const ok = $('#pgateOk'), no = $('#pgateNo');
+  ok.onclick = () => { if (parseInt(a.value, 10) === A * B) go(); else { msg.textContent = '정답이 아니에요. 보호자분이 직접 맞혀 주세요'; a.select(); } };
+  no.onclick = () => { close(); if (cb) cb(false); };
+  a.onkeydown = e => { if (e.key === 'Enter') ok.onclick(); };
+  gate.classList.remove('hidden'); a.focus();
+}
+/* 매점(#store) 협찬 슬롯: renderStore()이 몸을 다시 그려도 이 카드는 그대로 남아요 */
+function renderSponsorSlot(){
+  const c = MONETIZATION_CONFIG.store, card = $('#sponsorCard');
+  if (!card || !c || !c.name || !c.url){ if (card) card.hidden = true; return; }
+  card.innerHTML = '';
+  const badge = el('span', 'spBadge', c.label || '협찬');
+  const w = el('div', 'w'); w.appendChild(el('b', '', c.name)); w.appendChild(el('small', '', c.desc || ''));
+  const b = el('button', 'btn primary'); b.type = 'button'; b.textContent = '문의하기';
+  b.onclick = () => parentGate(c, ok => { if (ok) track('sponsor_click'); });
+  card.append(badge, w, b); card.hidden = false;
+}
+{ const r0 = renderStore; renderStore = function(){ r0(); renderSponsorSlot(); }; }
+/* 시작 화면 여행·숙소 제휴 한 줄 */
+(function initTravelLine(){
+  const p = $('#travelLine'), t = MONETIZATION_CONFIG.travel;
+  if (!p || !t || !t.url){ if (p) p.hidden = true; return; }
+  p.innerHTML = '';
+  const span = el('span', '', `✈ ${t.label || '여행'} · ${t.text} `);
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = t.cta || '자세히';
+  b.onclick = () => parentGate(t, ok => { if (ok) track('travel_partner_click'); });
+  p.appendChild(span); p.appendChild(b); p.hidden = false;
+})();
 
 /* ============================== 바다(스팟) 공통 ==============================
    바다 하나 = SPOTS의 한 항목(지형 높이 함수·색·구조물·물고기 구성·물멍자리·서핑 여부).
